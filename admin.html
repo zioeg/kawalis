@@ -99,10 +99,29 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
     if (/NAME/i.test(m)) return "اكتب اسم المحل";
     if (/PASSSHORT/i.test(m)) return "الباسورد 8 حروف على الأقل";
     if (/SETUPDONE/i.test(m)) return "الإعداد خلص — ادخل بالباسورد";
-    return m || "حصلت مشكلة — جرّب تاني";
+    if (/ADMINSESSION/i.test(m)) return "الجلسة انتهت — ادخل تاني";
+    if (/SCOPE/i.test(m)) return "مش مسموح";
+    return m.replace(/^[A-Z_]+\s*/, "") || "حصلت مشكلة — جرّب تاني";
   }
   function rpc(fn, args) {
-    return SB.rpc(fn, args || {}).catch(function (e) { throw new Error(errMsg(e)); });
+    var url = SB.cfg.url + "/rest/v1/rpc/" + fn;
+    return fetch(url, {
+      method: "POST",
+      headers: { apikey: SB.cfg.anon, Authorization: "Bearer " + SB.cfg.anon, "content-type": "application/json" },
+      body: JSON.stringify(args || {})
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        if (!r.ok) {
+          var m = t;
+          try { var j = JSON.parse(t); m = j.message || j.hint || t; } catch (e) {}
+          throw new Error(errMsg({ message: m }));
+        }
+        return t ? JSON.parse(t) : null;
+      });
+    }).catch(function (e) {
+      if (e && e.message) throw e;
+      throw new Error("مش قادرين نوصل للسيرفر — اتأكد من النت");
+    });
   }
 
   /* ---------- الشاشة ---------- */
