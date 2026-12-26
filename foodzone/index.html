@@ -1994,7 +1994,100 @@ document.addEventListener("click", function (ev) {
   else setTimeout(boot,400);
 })();
 </script>
-<script id="fzerrjs">/* رسائل الخطأ بالعربي — أي فشل من السيرفر يطلع رسالة مفهومة، مش نص إنجليزي تقني */
+<script id="fzfeatjs">/* مزايا المحل — بتقرا من السيرفر وتخفي اللي مقفول (والسيرفر بيرفض أوامره كمان) */
+(function () {
+  "use strict";
+  if (!window.SB) return;
+  function q(s, r) { return (r || document).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function hide(el) { if (!el) return; if (el.length !== undefined && !el.nodeType) { Array.prototype.forEach.call(el, hide); return; } el.style.display = "none"; el.setAttribute("data-fz-hidden", "1"); }
+  function rid() { try { return SB.cfg.restaurant; } catch (e) { return ""; } }
+
+  function isCustomerPage() { return !!document.getElementById("cartbar") || !!document.getElementById("isBody"); }
+  function isShopPage() { return !!document.getElementById("tabs") && !!document.getElementById("pane-board"); }
+
+  function apply(f) {
+    if (!f) return;
+    window.__fzFeat = f;
+    var menuOnly = (f.mode === "menu");
+
+    if (isCustomerPage()) {
+      if (menuOnly) {
+        hide(q("#cartbar"));
+        document.body.classList.remove("has-cart");
+        qa("[data-cart], #cartBtn, .cart-btn").forEach(hide);
+        var note = document.createElement("div");
+        note.id = "fzMenuOnly";
+        note.style.cssText = "margin:12px 16px 0;padding:10px 14px;border-radius:12px;background:rgba(214,169,61,.14);" +
+          "border:1px solid rgba(214,169,61,.5);font-size:12.5px;font-weight:800;text-align:center";
+        note.textContent = "المحل ده للعرض بس — القايمة والأسعار، والطلب من الفرع";
+        var host = q("#menu") || q("main") || document.body;
+        if (host && !q("#fzMenuOnly")) host.parentNode.insertBefore(note, host);
+      }
+      if (f.modes) {
+        qa(".seg [data-mode]").forEach(function (b) {
+          var m = b.getAttribute("data-mode");
+          if (f.modes[m] === false) hide(b);
+        });
+      }
+      if (f.marketing && f.marketing.coupons === false) hide(q(".fz-code"));
+      if (f.orders && f.orders.scheduled === false) hide(q(".fz-when"));
+      if (f.customer && f.customer.account === false) hide(q("#accPill"));
+      if (f.orders && f.orders.zones === false) { /* المناطق بتختفي مع وضع الاستلام */ }
+    }
+
+    if (isShopPage()) {
+      if (f.ops) {
+        if (f.ops.kitchen === false) hide(q("#fzkBtn"));
+        if (f.ops.print === false) hide(q("#fzPrintBtn"));
+        if (f.ops.sound === false) hide(q("#fzNotifBtn"));
+        if (f.ops.board === false) hide(q('.tabs [data-tab="board"]'));
+      }
+      if (f.admin && f.admin.dashboard === false) hide(q('.tabs [data-tab="dash"]'));
+      if (f.admin && f.admin.users === false) hide(q('#admTabs2 [data-adm="users"]'));
+      if (f.admin && f.admin.backup === false) hide(q("#fzBackupPanel"));
+    }
+  }
+
+  /* منيو بس: نمنع الإضافة للسلة من الشيت */
+  function guardSheet() {
+    document.addEventListener("click", function (e) {
+      var f = window.__fzFeat;
+      if (!f || f.mode !== "menu") return;
+      var add = e.target.closest && e.target.closest("#isAdd");
+      if (add) {
+        e.preventDefault(); e.stopPropagation();
+        add.textContent = "الطلب من الفرع";
+        add.disabled = true;
+        return;
+      }
+    }, true);
+    var obs = new MutationObserver(function () {
+      var f = window.__fzFeat;
+      if (!f || f.mode !== "menu") return;
+      var b = q("#isAdd");
+      if (b && !b.disabled) { b.textContent = "الطلب من الفرع"; b.disabled = true; }
+      hide(q("#isFoot .step"));
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function load() {
+    var r = rid();
+    if (!r) return;
+    SB.rpc("shop_features", { p_restaurant: r }).then(apply).catch(function () {});
+    /* لو المحل اتغير من لوحة الإدارة وانت فاتح الصفحة */
+    setInterval(function () {
+      SB.rpc("shop_features", { p_restaurant: r }).then(function (f) {
+        if (JSON.stringify(f) !== JSON.stringify(window.__fzFeat)) apply(f);
+      }).catch(function () {});
+    }, 60000);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { load(); guardSheet(); });
+  else { load(); guardSheet(); }
+})();
+</script><script id="fzerrjs">/* رسائل الخطأ بالعربي — أي فشل من السيرفر يطلع رسالة مفهومة، مش نص إنجليزي تقني */
 (function () {
   "use strict";
 
