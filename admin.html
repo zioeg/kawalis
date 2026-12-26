@@ -47,6 +47,13 @@ label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 td,th{text-align:start;padding:6px 4px;border-bottom:1px dashed var(--line);vertical-align:top}
 th{color:var(--muted);font-weight:700;font-size:11.5px}
+.fz-mode{display:flex;gap:6px;margin:10px 0}
+.fz-mode button{flex:1}
+.fz-g{margin:10px 0 0}
+.fz-gt{font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:800}
+.fz-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fz-sw{font-size:12px;padding:7px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.fz-sw.on{border-color:var(--gold);background:rgba(214,169,61,.18);color:var(--ink);font-weight:800}
 @media(max-width:520px){.wrap{padding:12px}}
 </style>
 </head>
@@ -261,12 +268,14 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
         '</div>' +
         '<div class="acts">' +
           '<button class="primary" data-enter="' + esc(s.restaurant_id) + '">ادخل المحل</button>' +
+          '<button data-feat="' + esc(s.restaurant_id) + '">المزايا</button>' +
           '<button data-edit="' + esc(s.restaurant_id) + '">تعديل</button>' +
           '<button data-copy="' + esc(shopLink(s.restaurant_id, s.custom_domain)) + '">انسخ اللينك</button>' +
         '</div></div>';
     }).join("");
     qa("[data-enter]", box).forEach(function (b) { b.onclick = function () { enter(b.getAttribute("data-enter")); }; });
     qa("[data-edit]", box).forEach(function (b) { b.onclick = function () { openEdit(b.getAttribute("data-edit")); }; });
+    qa("[data-feat]", box).forEach(function (b) { b.onclick = function () { openFeatures(b.getAttribute("data-feat")); }; });
     qa("[data-copy]", box).forEach(function (b) {
       b.onclick = function () {
         var v = b.getAttribute("data-copy");
@@ -358,6 +367,92 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
       }).then(function () { toast("اتحفظ"); closeSheet(); loadShops(); loadStats(); })
         .catch(function (e) { btn.disabled = false; btn.textContent = "حفظ"; er.textContent = e.message; er.hidden = false; });
     };
+  }
+
+
+  /* ---------- مزايا المحل ---------- */
+  var FEAT_GROUPS = [
+    { k: "modes", t: "أنواع الطلب", items: [["delivery", "توصيل"], ["pickup", "استلام من المحل"], ["dinein", "ترابيزة"]] },
+    { k: "orders", t: "الطلبات", items: [["receive", "استقبال أوردرات"], ["scheduled", "أوردر مجدول"], ["minOrder", "حد أدنى للأوردر"], ["zones", "مناطق التوصيل"]] },
+    { k: "pay", t: "الدفع", items: [["cash", "كاش عند الاستلام"], ["online", "أونلاين (لسه مش متاح)"]] },
+    { k: "ops", t: "التشغيل", items: [["kitchen", "شاشة مطبخ"], ["courier", "شاشة طيار"], ["print", "طباعة تيكت"], ["sound", "صوت تنبيه"], ["board", "بورد الحالات"]] },
+    { k: "customer", t: "العميل", items: [["account", "حساب العميل"], ["addresses", "عناوين محفوظة"], ["repeat", "كرر الطلب"], ["topItems", "الأكثر طلبًا"]] },
+    { k: "marketing", t: "التسويق", items: [["coupons", "أكواد خصم"], ["firstOrder", "خصم أول طلب"]] },
+    { k: "admin", t: "الإدارة", items: [["dashboard", "داشبورد"], ["reports", "تقارير"], ["backup", "نسخة احتياطية"], ["users", "مستخدمين وصلاحيات"]] }
+  ];
+  var PRESETS = {
+    menu: { label: "منيو بس", f: { mode: "menu", orders: { receive: false, scheduled: false, minOrder: false, zones: false } } },
+    full: { label: "طلبات كاملة", f: { mode: "order", orders: { receive: true, scheduled: true, minOrder: true, zones: true }, modes: { delivery: true, pickup: true, dinein: true } } },
+    delivery: { label: "توصيل فقط", f: { mode: "order", modes: { delivery: true, pickup: false, dinein: false } } }
+  };
+
+  function featSheet(rid, f) {
+    var html = '<h2>مزايا المحل</h2><p class="hint mono">' + esc(rid) + '</p>' +
+      '<div class="row" style="gap:6px;margin-bottom:6px">' +
+      Object.keys(PRESETS).map(function (k) { return '<button data-preset="' + k + '">' + PRESETS[k].label + '</button>'; }).join("") +
+      '</div><p class="hint">القوالب بتظبط السويتشات مرة واحدة، وبعدها تعدّل براحتك.</p>' +
+      '<div class="fz-mode"><button data-mode="order" class="' + (f.mode !== "menu" ? "primary" : "") + '">منيو + طلب</button>' +
+      '<button data-mode="menu" class="' + (f.mode === "menu" ? "primary" : "") + '">منيو بس (بدون طلب)</button></div>';
+    FEAT_GROUPS.forEach(function (g) {
+      html += '<div class="fz-g"><div class="fz-gt">' + g.t + '</div><div class="fz-chips">' +
+        g.items.map(function (it) {
+          var on = f[g.k] && f[g.k][it[0]] === true;
+          return '<button class="fz-sw' + (on ? " on" : "") + '" data-fk="' + g.k + '" data-fv="' + it[0] + '">' + it[1] + '</button>';
+        }).join("") + '</div></div>';
+    });
+    html += '<div class="err" id="fErr" hidden></div>' +
+      '<div class="row" style="margin-top:16px"><button class="primary" id="fSave">حفظ المزايا</button>' +
+      '<button class="ghost" id="fNo">إغلاق</button></div>';
+    openSheet(html);
+    var work = JSON.parse(JSON.stringify(f));
+    function repaint() {
+      qa("[data-mode]").forEach(function (b) {
+        var on = (b.getAttribute("data-mode") === "menu") === (work.mode === "menu");
+        b.className = on ? "primary" : "";
+      });
+      qa("[data-fk]").forEach(function (b) {
+        var k = b.getAttribute("data-fk"), v = b.getAttribute("data-fv");
+        b.className = "fz-sw" + (work[k] && work[k][v] === true ? " on" : "");
+      });
+    }
+    qa("[data-mode]").forEach(function (b) {
+      b.onclick = function () { work.mode = b.getAttribute("data-mode"); repaint(); };
+    });
+    qa("[data-fk]").forEach(function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute("data-fk"), v = b.getAttribute("data-fv");
+        if (!work[k]) work[k] = {};
+        work[k][v] = !(work[k][v] === true);
+        repaint();
+      };
+    });
+    qa("[data-preset]").forEach(function (b) {
+      b.onclick = function () {
+        var pr = PRESETS[b.getAttribute("data-preset")];
+        work.mode = pr.f.mode;
+        Object.keys(pr.f).forEach(function (k) {
+          if (k === "mode") return;
+          if (!work[k]) work[k] = {};
+          Object.keys(pr.f[k]).forEach(function (v) { work[k][v] = pr.f[k][v]; });
+        });
+        repaint();
+      };
+    });
+    q("#fNo").onclick = closeSheet;
+    q("#fSave").onclick = function () {
+      var btn = this, er = q("#fErr"); er.hidden = true;
+      btn.disabled = true; btn.textContent = "بيحفظ…";
+      rpc("admin_shop_features_set", { p_token: T, p_restaurant: rid, p_features: work })
+        .then(function () { toast("المزايا اتحفظت"); closeSheet(); })
+        .catch(function (e) { btn.disabled = false; btn.textContent = "حفظ المزايا"; er.textContent = e.message; er.hidden = false; });
+    };
+  }
+
+  function openFeatures(rid) {
+    openSheet('<h2>المزايا</h2><p class="hint">بيحمّل…</p>');
+    rpc("admin_shop_features", { p_token: T, p_restaurant: rid })
+      .then(function (f) { featSheet(rid, f || {}); })
+      .catch(function (e) { openSheet('<h2>المزايا</h2><p class="err">' + esc(e.message) + '</p>'); });
   }
 
   function openSettings() {
