@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>كواليس — إدارة</title>
+<style>
+:root{--bg:#141210;--card:#1E1B17;--ink:#F4EADA;--muted:#A79C8C;--gold:#D6A93D;--line:rgba(244,234,218,.14);--ok:#5BBE7A;--bad:#E4635A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;font-size:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+header b{font-size:17px}
+header .who{font-size:12px;color:var(--muted)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 12px}
+button.primary{background:var(--gold);border-color:var(--gold);color:#141210;font-weight:800}
+button.ghost{color:var(--muted)}
+button:disabled{opacity:.5;cursor:default}
+input,select{font:inherit;width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:#151311;color:var(--ink);padding:0 12px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:20px;font-weight:900}
+.kpi span{font-size:11.5px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.shop{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#191612}
+.shop h3{margin:0;font-size:15px}
+.shop .meta{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.7;word-break:break-word}
+.shop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;border-radius:99px;padding:2px 8px;border:1px solid var(--line);color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:rgba(91,190,122,.4)}
+.pill.bad{color:var(--bad);border-color:rgba(228,99,90,.4)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
+.ov.on{display:flex}
+.sheet{background:var(--card);border:1px solid var(--gold);border-radius:16px;width:100%;max-width:460px;max-height:90vh;overflow:auto;padding:16px}
+.sheet h2{margin:0 0 6px;font-size:17px}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.7}
+.err{color:var(--bad);font-size:12.5px;margin-top:8px}
+.toast{position:fixed;inset-inline:14px;bottom:16px;background:#F4EADA;color:#141210;border-radius:12px;padding:10px 14px;font-weight:800;text-align:center;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:99}
+.toast.on{opacity:1;transform:none}
+.login{max-width:380px;margin:8vh auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td,th{text-align:start;padding:6px 4px;border-bottom:1px dashed var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:11.5px}
+@media(max-width:520px){.wrap{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header>
+    <div><b>كواليس — إدارة</b><div class="who" id="who"></div></div>
+    <div class="row" id="headActs"></div>
+  </header>
+  <div id="main"></div>
+</div>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/api.js"></script>
+<script>
+(function () {
+  "use strict";
+  var KEY = "kawalis_admin_v1";
+  var T = "";            /* توكن السوبر أدمن */
+  var ME = null;
+  var SHOPS = [];
+  var FILTER = "";
+  var MAIN_DOMAIN = "";
+  var BASE = location.origin + location.pathname.replace(/admin\.html.*$/, "");
+
+  function q(s, r) { return (r || document).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function toast(m) { var n = q("#toast"); n.textContent = m; n.classList.add("on"); clearTimeout(n._t); n._t = setTimeout(function () { n.classList.remove("on"); }, 2600); }
+  function day(iso) { if (!iso) return "—"; var d = new Date(iso); if (isNaN(d)) return "—"; return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function dtime(iso) { if (!iso) return "—"; var d = new Date(iso); if (isNaN(d)) return "—"; var h = d.getHours(), ap = h < 12 ? "ص" : "م", h12 = h % 12; if (!h12) h12 = 12; return day(iso) + " · " + h12 + ":" + ("0" + d.getMinutes()).slice(-2) + " " + ap; }
+  function saveTok(t) { try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch (e) {} }
+  function loadTok() { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
+
+  function shopLink(rid, dom) {
+    if (dom) return "https://" + dom + "/index.html";
+    return BASE + rid + "/index.html";
+  }
+  function panelLink(rid, dom) {
+    if (dom) return "https://" + dom + "/shop.html";
+    return BASE + rid + "/shop.html";
+  }
+  function errMsg(e) {
+    var m = String((e && (e.message || e.error_description)) || e || "");
+    if (/ADMINSESSION|SESSION/i.test(m)) return "الجلسة انتهت — ادخل تاني";
+    if (/Failed to fetch|NetworkError/i.test(m)) return "مش قادرين نوصل للسيرفر — اتأكد من النت";
+    if (/BADLOGIN/i.test(m)) return "اسم المستخدم أو الباسورد غلط";
+    if (/DOMAIN/i.test(m)) return "الدومين ده مربوط بمحل تاني";
+    if (/EXISTS/i.test(m)) return "اللينك ده مستخدم قبل كده";
+    if (/SLUG/i.test(m)) return "اللينك: حروف إنجليزي صغيرة وأرقام وشرطة بس";
+    if (/NAME/i.test(m)) return "اكتب اسم المحل";
+    if (/PASSSHORT/i.test(m)) return "الباسورد 8 حروف على الأقل";
+    if (/SETUPDONE/i.test(m)) return "الإعداد خلص — ادخل بالباسورد";
+    return m || "حصلت مشكلة — جرّب تاني";
+  }
+  function rpc(fn, args) {
+    return SB.rpc(fn, args || {}).catch(function (e) { throw new Error(errMsg(e)); });
+  }
+
+  /* ---------- الشاشة ---------- */
+  function render() {
+    if (!T || !ME) return renderLogin();
+    q("#who").textContent = (ME.name || ME.username) + " · سوبر أدمن";
+    q("#headActs").innerHTML = '<button class="ghost" id="btnSettings">الإعدادات</button>' +
+      '<button class="ghost" id="btnLog">السجل</button>' +
+      '<button class="ghost" id="btnOut">خروج</button>';
+    q("#btnOut").onclick = logout;
+    q("#btnSettings").onclick = openSettings;
+    q("#btnLog").onclick = openLog;
+    q("#main").innerHTML =
+      '<div class="kpis" id="kpis"><div class="kpi"><b>…</b><span>بيحمّل</span></div></div>' +
+      '<div class="card">' +
+        '<div class="row" style="justify-content:space-between">' +
+          '<input id="q" placeholder="دوّر على محل…" style="max-width:260px" value="' + esc(FILTER) + '">' +
+          '<button class="primary" id="btnNew">+ محل جديد</button>' +
+        '</div>' +
+        '<div id="shops" style="margin-top:12px"></div>' +
+      '</div>';
+    q("#q").addEventListener("input", function () { FILTER = this.value; paintShops(); });
+    q("#btnNew").onclick = openNew;
+    loadStats();
+    loadShops();
+  }
+
+  function renderLogin() {
+    q("#who").textContent = "دخول";
+    q("#headActs").innerHTML = "";
+    q("#main").innerHTML = '<div class="card login" id="loginBox"><h2 style="margin:0 0 4px">دخول الإدارة</h2>' +
+      '<p class="hint">مساحة صاحب النظام — مش بتاعة أي محل.</p><div id="loginInner"></div></div>';
+    rpc("admin_need_setup").then(function (need) {
+      if (need) return setupForm();
+      loginForm();
+    }).catch(function (e) {
+      q("#loginInner").innerHTML = '<p class="err">' + esc(e.message) + '</p>';
+    });
+  }
+
+  function setupForm() {
+    q("#loginInner").innerHTML =
+      '<p class="hint">أول مرة: اعمل باسورد السوبر أدمن. هيتخزن مشفّر على السيرفر ومش هيتعرض تاني.</p>' +
+      '<label>الباسورد (8 حروف على الأقل)</label><input type="password" id="sPass" autocomplete="new-password">' +
+      '<label>تأكيد الباسورد</label><input type="password" id="sPass2" autocomplete="new-password">' +
+      '<div class="err" id="sErr" hidden></div>' +
+      '<button class="primary" id="sGo" style="width:100%;margin-top:12px">اعمل الباسورد وادخل</button>';
+    q("#sGo").onclick = function () {
+      var a = q("#sPass").value, b = q("#sPass2").value, er = q("#sErr");
+      er.hidden = true;
+      if (a.length < 8) { er.textContent = "الباسورد 8 حروف على الأقل"; er.hidden = false; return; }
+      if (a !== b) { er.textContent = "الباسوردين مش زي بعض"; er.hidden = false; return; }
+      var btn = this; btn.disabled = true; btn.textContent = "بيحفظ…";
+      rpc("admin_setup", { p_pass: a }).then(function () {
+        return rpc("admin_login", { p_username: "zizo", p_pass: a });
+      }).then(function (r) {
+        T = r.token; ME = r; saveTok(T); render();
+      }).catch(function (e) {
+        btn.disabled = false; btn.textContent = "اعمل الباسورد وادخل";
+        er.textContent = e.message; er.hidden = false;
+      });
+    };
+  }
+
+  function loginForm() {
+    q("#loginInner").innerHTML =
+      '<label>اسم المستخدم</label><input id="lUser" value="zizo" autocomplete="username">' +
+      '<label>الباسورد</label><input type="password" id="lPass" autocomplete="current-password">' +
+      '<div class="err" id="lErr" hidden></div>' +
+      '<button class="primary" id="lGo" style="width:100%;margin-top:12px">دخول</button>';
+    q("#lGo").onclick = function () {
+      var er = q("#lErr"); er.hidden = true;
+      var btn = this; btn.disabled = true; btn.textContent = "بيدخل…";
+      rpc("admin_login", { p_username: q("#lUser").value.trim(), p_pass: q("#lPass").value })
+        .then(function (r) { T = r.token; ME = r; saveTok(T); render(); })
+        .catch(function (e) { btn.disabled = false; btn.textContent = "دخول"; er.textContent = e.message; er.hidden = false; });
+    };
+    q("#lPass").addEventListener("keydown", function (e) { if (e.key === "Enter") q("#lGo").click(); });
+  }
+
+  function logout() {
+    rpc("admin_logout", { p_token: T }).catch(function () {});
+    T = ""; ME = null; saveTok(""); render();
+  }
+
+  function loadStats() {
+    rpc("admin_stats", { p_token: T }).then(function (s) {
+      q("#kpis").innerHTML =
+        '<div class="kpi"><b>' + (s.shops || 0) + '</b><span>محل</span></div>' +
+        '<div class="kpi"><b>' + (s.active_shops || 0) + '</b><span>شغّال</span></div>' +
+        '<div class="kpi"><b>' + (s.orders || 0) + '</b><span>أوردر</span></div>' +
+        '<div class="kpi"><b>' + Math.round(+s.revenue || 0) + ' ج.م</b><span>إيراد</span></div>' +
+        '<div class="kpi"><b>' + (s.customers || 0) + '</b><span>عميل</span></div>' +
+        '<div class="kpi"><b>' + esc(s.top_shop || "—") + '</b><span>أعلى محل</span></div>';
+    }).catch(function (e) { q("#kpis").innerHTML = '<div class="kpi"><b>!</b><span>' + esc(e.message) + '</span></div>'; });
+    rpc("admin_main_domain", { p_token: T }).then(function (d) { MAIN_DOMAIN = d || ""; }).catch(function () {});
+  }
+
+  function loadShops() {
+    rpc("admin_shops", { p_token: T }).then(function (list) {
+      SHOPS = list || [];
+      paintShops();
+    }).catch(function (e) { q("#shops").innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
+  }
+
+  function subState(s) {
+    if (!s.active) return { t: "موقوف", c: "bad" };
+    if (!s.subscription_until) return { t: "مفتوح", c: "ok" };
+    var u = new Date(s.subscription_until), now = new Date();
+    if (u < now) return { t: "اشتراكه خلص " + day(s.subscription_until), c: "bad" };
+    return { t: "اشتراك لحد " + day(s.subscription_until), c: "ok" };
+  }
+
+  function paintShops() {
+    var box = q("#shops"); if (!box) return;
+    var f = (FILTER || "").trim().toLowerCase();
+    var list = SHOPS.filter(function (s) {
+      if (!f) return true;
+      return (s.name || "").toLowerCase().indexOf(f) > -1 || (s.restaurant_id || "").toLowerCase().indexOf(f) > -1 ||
+        (s.custom_domain || "").toLowerCase().indexOf(f) > -1;
+    });
+    if (!list.length) { box.innerHTML = '<p class="hint">مفيش محل بالاسم ده.</p>'; return; }
+    box.innerHTML = list.map(function (s) {
+      var st = subState(s);
+      return '<div class="shop">' +
+        '<div class="row" style="justify-content:space-between">' +
+          '<h3>' + esc(s.name) + ' <span class="mono">' + esc(s.restaurant_id) + '</span></h3>' +
+          '<span class="pill ' + st.c + '">' + esc(st.t) + '</span>' +
+        '</div>' +
+        '<div class="meta">' +
+          'لينك: <span class="mono">' + esc(shopLink(s.restaurant_id, s.custom_domain)) + '</span>' +
+          (s.custom_domain ? ' · دومين مخصص' : '') + '<br>' +
+          'أوردرات: <b>' + (s.orders || 0) + '</b> · آخر أوردر: ' + (s.last_order ? dtime(s.last_order) : "—") +
+          ' · أصناف: ' + (s.items || 0) + ' · اتفتح: ' + day(s.created_at) +
+        '</div>' +
+        '<div class="acts">' +
+          '<button class="primary" data-enter="' + esc(s.restaurant_id) + '">ادخل المحل</button>' +
+          '<button data-edit="' + esc(s.restaurant_id) + '">تعديل</button>' +
+          '<button data-copy="' + esc(shopLink(s.restaurant_id, s.custom_domain)) + '">انسخ اللينك</button>' +
+        '</div></div>';
+    }).join("");
+    qa("[data-enter]", box).forEach(function (b) { b.onclick = function () { enter(b.getAttribute("data-enter")); }; });
+    qa("[data-edit]", box).forEach(function (b) { b.onclick = function () { openEdit(b.getAttribute("data-edit")); }; });
+    qa("[data-copy]", box).forEach(function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute("data-copy");
+        try { navigator.clipboard.writeText(v); toast("اتنسخ"); } catch (e) { toast(v); }
+      };
+    });
+  }
+
+  function enter(rid) {
+    rpc("admin_impersonate", { p_token: T, p_restaurant: rid }).then(function (r) {
+      try {
+        localStorage.setItem("zizo_shop_v1:" + rid, JSON.stringify({ token: r.token, restaurant_id: rid, name: "إدارة كواليس" }));
+        localStorage.setItem("zizo_shop_tips_v1:" + rid, "1");
+      } catch (e) {}
+      toast("فاتح لوحة " + rid);
+      window.open(BASE + rid + "/shop.html", "_blank");
+    }).catch(function (e) { toast(e.message); });
+  }
+
+  /* ---------- شيت ---------- */
+  function openSheet(html) { q("#sheet").innerHTML = html; q("#ov").classList.add("on"); }
+  function closeSheet() { q("#ov").classList.remove("on"); }
+  q("#ov").addEventListener("click", function (e) { if (e.target.id === "ov") closeSheet(); });
+
+  function openNew() {
+    openSheet('<h2>محل جديد</h2><p class="hint">اللينك (slug) بيبقى جزء من عنوان صفحة العميل. الأصناف والصور بتتضاف من لوحة المحل بعد كده.</p>' +
+      '<label>اسم المحل</label><input id="nName" placeholder="فود زون">' +
+      '<label>اللينك (إنجليزي صغير)</label><input id="nSlug" placeholder="foodzone" dir="ltr">' +
+      '<label>تليفون المحل</label><input id="nPhone" placeholder="01xxxxxxxxx" dir="ltr">' +
+      '<label>العنوان / المنطقة</label><input id="nAddr" placeholder="الهرم · شارع ...">' +
+      '<label>الدومين المخصص (اختياري)</label><input id="nDomain" placeholder="foodzone.kawalis.com" dir="ltr">' +
+      '<label>الاشتراك لحد (اختياري)</label><input id="nSub" type="date">' +
+      '<p class="hint">الدومين لازم يتظبط في DNS الأول.</p>' +
+      '<div class="err" id="nErr" hidden></div>' +
+      '<div class="row" style="margin-top:14px"><button class="primary" id="nGo">اعمل المحل</button><button class="ghost" id="nNo">إلغاء</button></div>');
+    q("#nNo").onclick = closeSheet;
+    q("#nGo").onclick = function () {
+      var er = q("#nErr"); er.hidden = true;
+      var btn = this; btn.disabled = true; btn.textContent = "بيعمل…";
+      var payload = {
+        name: q("#nName").value.trim(), slug: q("#nSlug").value.trim().toLowerCase(),
+        phone: q("#nPhone").value.trim(), address: q("#nAddr").value.trim(),
+        custom_domain: q("#nDomain").value.trim(), subscription_until: q("#nSub").value || ""
+      };
+      rpc("admin_shop_create", { p_token: T, p_payload: payload }).then(function (r) {
+        openSheet('<h2>المحل اتعمل ✓</h2>' +
+          '<p class="hint">دي البيانات اللي تتبعت لصاحب المحل — كود الدخول بيظهر مرة واحدة بس.</p>' +
+          '<label>اللينك</label><input value="' + esc(shopLink(r.restaurant_id, r.custom_domain)) + '" readonly dir="ltr">' +
+          '<label>كود دخول صاحب المحل</label><input value="' + esc(r.access_code) + '" readonly dir="ltr" style="font-weight:900;letter-spacing:2px">' +
+          '<p class="hint">يدخل بيه من صفحة اللوحة، وبعدها يغيّر الباسورد من الإعدادات.</p>' +
+          '<div class="row" style="margin-top:14px"><button class="primary" id="nDone">تمام</button></div>');
+        q("#nDone").onclick = function () { closeSheet(); loadShops(); loadStats(); };
+      }).catch(function (e) {
+        btn.disabled = false; btn.textContent = "اعمل المحل";
+        er.textContent = e.message; er.hidden = false;
+      });
+    };
+  }
+
+  function openEdit(rid) {
+    var s = SHOPS.filter(function (x) { return x.restaurant_id === rid; })[0];
+    if (!s) return;
+    openSheet('<h2>' + esc(s.name) + '</h2><p class="hint mono">' + esc(s.restaurant_id) + '</p>' +
+      '<label>اسم المحل</label><input id="eName" value="' + esc(s.name) + '">' +
+      '<label>تليفون المحل</label><input id="ePhone" value="' + esc(s.phone || "") + '" dir="ltr">' +
+      '<label>الدومين المخصص</label><input id="eDomain" value="' + esc(s.custom_domain || "") + '" dir="ltr" placeholder="foodzone.kawalis.com">' +
+      '<p class="hint">الدومين لازم يتظبط في DNS الأول. اللينك الافتراضي شغال دايمًا.</p>' +
+      '<label>الاشتراك لحد</label><input id="eSub" type="date" value="' + (s.subscription_until ? day(s.subscription_until) : "") + '">' +
+      '<label style="margin-top:14px">حالة المحل</label>' +
+      '<div class="row"><button id="eActive" class="' + (s.active ? "primary" : "") + '">' + (s.active ? "شغّال" : "موقوف") + '</button>' +
+      '<span class="hint">دوس للتبديل</span></div>' +
+      '<div class="err" id="eErr" hidden></div>' +
+      '<div class="row" style="margin-top:16px"><button class="primary" id="eSave">حفظ</button>' +
+      '<button id="eEnter">ادخل المحل</button><button class="ghost" id="eNo">إغلاق</button></div>');
+    var active = !!s.active;
+    q("#eActive").onclick = function () { active = !active; this.textContent = active ? "شغّال" : "موقوف"; this.className = active ? "primary" : ""; };
+    q("#eNo").onclick = closeSheet;
+    q("#eEnter").onclick = function () { closeSheet(); enter(rid); };
+    q("#eSave").onclick = function () {
+      var er = q("#eErr"); er.hidden = true;
+      var btn = this; btn.disabled = true; btn.textContent = "بيحفظ…";
+      rpc("admin_shop_update", {
+        p_token: T, p_restaurant: rid,
+        p_patch: {
+          name: q("#eName").value.trim(), phone: q("#ePhone").value.trim(),
+          custom_domain: q("#eDomain").value.trim(),
+          subscription_until: q("#eSub").value || "", active: active
+        }
+      }).then(function () { toast("اتحفظ"); closeSheet(); loadShops(); loadStats(); })
+        .catch(function (e) { btn.disabled = false; btn.textContent = "حفظ"; er.textContent = e.message; er.hidden = false; });
+    };
+  }
+
+  function openSettings() {
+    openSheet('<h2>إعدادات الإدارة</h2>' +
+      '<label>الدومين الرئيسي لكواليس</label><input id="mDom" value="' + esc(MAIN_DOMAIN) + '" dir="ltr" placeholder="kawalis.com">' +
+      '<p class="hint">بيستخدم في النصوص والفوتر. لازم يتظبط في DNS الأول.</p>' +
+      '<div class="err" id="mErr" hidden></div>' +
+      '<div class="row" style="margin-top:14px"><button class="primary" id="mSave">حفظ</button><button class="ghost" id="mNo">إغلاق</button></div>');
+    q("#mNo").onclick = closeSheet;
+    q("#mSave").onclick = function () {
+      var btn = this; btn.disabled = true; btn.textContent = "بيحفظ…";
+      rpc("admin_set_main_domain", { p_token: T, p_domain: q("#mDom").value.trim() }).then(function () {
+        MAIN_DOMAIN = q("#mDom").value.trim(); toast("اتحفظ"); closeSheet();
+      }).catch(function (e) { btn.disabled = false; btn.textContent = "حفظ"; var er = q("#mErr"); er.textContent = e.message; er.hidden = false; });
+    };
+  }
+
+  var ACT = { login: "دخول", setup: "إعداد أول مرة", shop_create: "محل جديد", shop_update: "تعديل محل", impersonate: "دخول لمحل", main_domain: "الدومين الرئيسي" };
+
+  function openLog() {
+    openSheet('<h2>السجل</h2><div id="logBox" class="hint">بيحمّل…</div><div class="row" style="margin-top:12px"><button class="ghost" id="lgNo">إغلاق</button></div>');
+    q("#lgNo").onclick = closeSheet;
+    rpc("admin_audit_list", { p_token: T, p_limit: 120 }).then(function (rows) {
+      if (!rows || !rows.length) { q("#logBox").innerHTML = "مفيش حركات لسه."; return; }
+      q("#logBox").innerHTML = '<table><tr><th>الوقت</th><th>مين</th><th>إيه</th><th>المحل</th></tr>' +
+        rows.map(function (r) {
+          return '<tr><td>' + dtime(r.at) + '</td><td>' + esc(r.admin || "—") + '</td><td>' +
+            esc(ACT[r.action] || r.action) + '</td><td class="mono">' + esc(r.restaurant_id || "—") + '</td></tr>';
+        }).join("") + '</table>';
+    }).catch(function (e) { q("#logBox").innerHTML = '<span class="err">' + esc(e.message) + '</span>'; });
+  }
+
+  /* ---------- بدء ---------- */
+  T = loadTok();
+  if (!T) { renderLogin(); return; }
+  rpc("admin_me", { p_token: T }).then(function (me) { ME = me; render(); })
+    .catch(function () { T = ""; saveTok(""); renderLogin(); });
+})();
+</script>
+</body>
+</html>
