@@ -2098,6 +2098,7 @@ document.addEventListener("click", function (ev) {
         if (F.customer && F.customer.account === false) { hide(q("#fzAccBtn")); hide(q("#accPill")); }
         if (F.marketing && F.marketing.coupons === false) { hide(q("#fzCode")); hide(q("#fzCodeBtn")); }
       }
+      if (isShop()) applyShop(F);
     });
     mo.observe(document.body, { childList: true, subtree: true });
   }
