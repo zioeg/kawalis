@@ -163,12 +163,21 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
     q("#headActs").innerHTML = "";
     q("#main").innerHTML = '<div class="card login" id="loginBox"><h2 style="margin:0 0 4px">دخول الإدارة</h2>' +
       '<p class="hint">مساحة صاحب النظام — مش بتاعة أي محل.</p><div id="loginInner"></div></div>';
-    rpc("admin_need_setup").then(function (need) {
-      if (need) return setupForm();
+    rpc("admin_setup_state").then(function (st) {
+      st = st || {};
+      if (st.need && st.locked) return setupClosed();
+      if (st.need) return setupForm();
       loginForm();
     }).catch(function (e) {
       q("#loginInner").innerHTML = '<p class="err">' + esc(e.message) + '</p>';
     });
+  }
+
+  function setupClosed() {
+    q("#loginInner").innerHTML =
+      '<div style="padding:14px;border-radius:14px;border:1px solid rgba(214,169,61,.55);background:rgba(214,169,61,.12)">' +
+      '<b>الإعداد مقفول دلوقتي.</b><p class="hint" style="margin:6px 0 0">صاحب النظام بس اللي بيفتح إنشاء الحساب، وده بيحصل من السيرفر. ' +
+      'لو انت صاحب النظام، كلّم اللي بيدير النظام وهو هيفتحه لك.</p></div>';
   }
 
   function setupForm() {
