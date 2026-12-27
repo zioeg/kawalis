@@ -184,9 +184,20 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
     q("#loginInner").innerHTML =
       '<p class="hint">أول مرة: اعمل باسورد السوبر أدمن. هيتخزن مشفّر على السيرفر ومش هيتعرض تاني.</p>' +
       '<label>الباسورد (8 حروف على الأقل)</label><input type="password" id="sPass" autocomplete="new-password">' +
+      '<p class="hint" id="sCount" style="margin:4px 0 0">0 من 8</p>' +
       '<label>تأكيد الباسورد</label><input type="password" id="sPass2" autocomplete="new-password">' +
+      '<p class="hint" id="sMatch" style="margin:4px 0 0;display:none">التأكيد مش مطابق</p>' +
       '<div class="err" id="sErr" hidden></div>' +
       '<button class="primary" id="sGo" style="width:100%;margin-top:12px">اعمل الباسورد وادخل</button>';
+    q("#sPass").addEventListener("input", function () {
+      var n = this.value.length, c = q("#sCount");
+      c.textContent = n + " من 8" + (n >= 8 ? " ✓" : "");
+      c.style.color = n >= 8 ? "var(--ok, #2e7d32)" : "";
+    });
+    q("#sPass2").addEventListener("input", function () {
+      var m = q("#sMatch");
+      m.style.display = (this.value && this.value !== q("#sPass").value) ? "block" : "none";
+    });
     q("#sGo").onclick = function () {
       var a = q("#sPass").value, b = q("#sPass2").value, er = q("#sErr");
       er.hidden = true;
@@ -199,7 +210,12 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
         T = r.token; ME = r; saveTok(T); render();
       }).catch(function (e) {
         btn.disabled = false; btn.textContent = "اعمل الباسورد وادخل";
-        er.textContent = e.message; er.hidden = false;
+        var m = (e && e.message) || "";
+        if (/PASSSHORT/i.test(m)) m = "الباسورد قصير — لازم ٨ حروف على الأقل";
+        else if (/SETUPDONE/i.test(m)) m = "فيه حساب موجود بالفعل — اقفل الصفحة وافتحها تاني وادخل بالباسورد";
+        else if (/SETUPLOCKED|permission denied/i.test(m)) m = "إنشاء الحساب مقفول دلوقتي — كلّم مدير النظام";
+        else if (/مش قادرين نوصل/i.test(m)) m = "مش قادرين نوصل للسيرفر — اتأكد من النت وجرب تاني";
+        er.textContent = "ماحصلش حفظ: " + m; er.hidden = false;
       });
     };
   }
