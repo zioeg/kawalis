@@ -2346,15 +2346,15 @@ document.addEventListener('click',function(e){
 
   function btn() {
     if (document.getElementById("fzkBtn")) return;
-    /* الأولوية: شريط أيقونات الهيدر (#bars) لأنه موجود من أول لحظة، وبعده زرار الإشعارات */
-    var bars = document.getElementById("bars");
+    /* الأولوية: شريط التابات (موجود وظاهر من أول لحظة) — وبعده زرار الإشعارات */
+    var tabsBar = document.getElementById("tabs");
     var nb = document.getElementById("fzBlkBtn") || document.getElementById("fzPrintBtn") || document.getElementById("fzNotifBtn");
-    var host = bars || (nb ? nb.parentNode : document.getElementById("fzSw"));
+    var host = tabsBar || (nb ? nb.parentNode : document.getElementById("fzSw"));
     if (!host) return;
     var b = document.createElement("button");
-    b.type = "button"; b.id = "fzkBtn"; b.title = "شاشة المطبخ";
-    b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v8a3 3 0 0 0 6 0V3"/><path d="M9 11v10"/><path d="M17 3c-1.5 2-2 4-2 6s.5 3 2 3 2-1 2-3-.5-4-2-6z"/><path d="M17 12v9"/></svg>';
-    if (!bars && nb && nb.nextSibling) host.insertBefore(b, nb.nextSibling); else host.appendChild(b);
+    b.type = "button"; b.id = "fzkBtn"; b.title = "شاشة المطبخ"; b.className = "fz-tab";
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v8a3 3 0 0 0 6 0V3"/><path d="M9 11v10"/><path d="M17 3c-1.5 2-2 4-2 6s.5 3 2 3 2-1 2-3-.5-4-2-6z"/><path d="M17 12v9"/></svg><span>المطبخ</span>';
+    if (!tabsBar && nb && nb.nextSibling) host.insertBefore(b, nb.nextSibling); else host.appendChild(b);
   }
   document.addEventListener("DOMContentLoaded", btn);
   /* يظهر مع التابات على طول: نراقب الدوم لحد ما الزرار اللي جنبه يتولد */
