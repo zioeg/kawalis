@@ -2345,7 +2345,13 @@ document.addEventListener('click',function(e){
   }, true);
 
   function btn() {
-    if (document.getElementById("fzkBtn")) return;
+    var _ex = document.getElementById("fzkBtn");
+    if (_ex) {
+      /* الصفحة بتخفي أي زرار مش تاب في شريط التابات — بنفكّ الإخفاء كل مرة */
+      if (_ex.hasAttribute("hidden")) _ex.removeAttribute("hidden");
+      if (_ex.style.display === "none") _ex.style.display = "";
+      return;
+    }
     /* الأولوية: شريط التابات (موجود وظاهر من أول لحظة) — وبعده زرار الإشعارات */
     var tabsBar = document.getElementById("tabs");
     var nb = document.getElementById("fzBlkBtn") || document.getElementById("fzPrintBtn") || document.getElementById("fzNotifBtn");
@@ -2353,6 +2359,7 @@ document.addEventListener('click',function(e){
     if (!host) return;
     var b = document.createElement("button");
     b.type = "button"; b.id = "fzkBtn"; b.title = "شاشة المطبخ"; b.className = "fz-tab";
+    b.style.cssText = "display:inline-flex;align-items:center;gap:6px;padding:0 12px;height:100%;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer;white-space:nowrap";
     b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v8a3 3 0 0 0 6 0V3"/><path d="M9 11v10"/><path d="M17 3c-1.5 2-2 4-2 6s.5 3 2 3 2-1 2-3-.5-4-2-6z"/><path d="M17 12v9"/></svg><span>المطبخ</span>';
     if (!tabsBar && nb && nb.nextSibling) host.insertBefore(b, nb.nextSibling); else host.appendChild(b);
   }
