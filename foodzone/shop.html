@@ -2433,15 +2433,38 @@ document.addEventListener('click',function(e){
   setTimeout(btn, 1800); setTimeout(btn, 5000);
   window.FZBLK = { open: sheet, reload: load };
 })();
-</script><script id="fzprintjs">/* ===== طباعة تيكت الأوردر (80مم حراري / A4) ===== */
+</script><script id="fzprintjs">/* ===== طباعة تيكت الأوردر — مقاسات ٥٨ / 80 مم / A5 / A4، أبيض وأسود، عبر حوار المتصفح ===== */
 (function () {
   "use strict";
   var KEY = "fz_print_v1";
-  var D = { auto: false, size: "80", shop: true, no: true, time: true, items: true, address: true, phone: true, note: true, shopnote: true, total: true };
+  var D = {
+    auto: false, size: "80", copies: 1, font: "m", margin: "n",
+    cut: true, shop: true, no: true, time: true, items: true,
+    address: true, phone: true, note: true, shopnote: true, total: true
+  };
   var PRINTED = "fz_printed_v1";
   var S = { busy: false };
 
-  function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in D) if (v[k] !== undefined) D[k] = v[k]; } catch (e) {} }
+  /* مقاس الورق: @page + عرض المحتوى + الهوامش + حجم الخط الأساسي */
+  var SIZES = {
+    "58": { label: "٥٨ مم", page: "58mm auto", width: "48mm", pad: [2, 3, 4], base: 9.5, big: 22 },
+    "80": { label: "80 مم (٧٨)", page: "80mm auto", width: "72mm", pad: [3, 4, 6], base: 11.5, big: 30 },
+    "a5": { label: "A5", page: "A5", width: "auto", pad: [8, 8, 8], base: 11, big: 34 },
+    "a4": { label: "A4", page: "A4", width: "auto", pad: [12, 12, 12], base: 13, big: 40 }
+  };
+  var FONTS = { s: 0.88, m: 1, l: 1.16 };
+  var MARGINS = { n: 1, w: 1.6, t: 0.6 };
+
+  function load() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || "{}");
+      for (var k in D) if (v[k] !== undefined) D[k] = v[k];
+    } catch (e) {}
+    if (!SIZES[D.size]) D.size = "80";
+    if (!FONTS[D.font]) D.font = "m";
+    if (!MARGINS[D.margin]) D.margin = "n";
+    D.copies = (D.copies === 2) ? 2 : 1;
+  }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
   function printed() { try { return JSON.parse(localStorage.getItem(PRINTED) || "[]"); } catch (e) { return []; } }
   function markPrinted(id) { var a = printed(); a.push(id); try { localStorage.setItem(PRINTED, JSON.stringify(a.slice(-300))); } catch (e) {} }
@@ -2462,6 +2485,7 @@ document.addEventListener('click',function(e){
     return ar(d.getDate()) + "/" + ar(d.getMonth() + 1) + "/" + ar(d.getFullYear());
   }
 
+  /* ---------- التيكت ---------- */
   function ticket(o) {
     var lines = [];
     if (D.shop) lines.push('<div class="sh">' + esc(shopName()) + "</div>");
@@ -2487,145 +2511,45 @@ document.addEventListener('click',function(e){
     if (D.note && o.note) lines.push('<div class="nt"><span>ملاحظة العميل</span>' + esc(o.note) + "</div>");
     if (D.shopnote && o.notes_shop) lines.push('<div class="nt"><span>ملاحظات المحل</span>' + esc(o.notes_shop) + "</div>");
     if (D.total) lines.push('<div class="tt"><span>الإجمالي</span>' + money(o.total) + "</div>");
+    if (D.cut) lines.push('<div class="cut">✂ - - - - - - - - - - - -</div>');
     return lines.join("");
   }
 
-  var CSS80 = '@page{size:80mm auto;margin:0}html,body{margin:0;padding:0;background:#fff;color:#000}' +
-    'body{width:72mm;padding:3mm 4mm 6mm;font-family:"SF Arabic","Geeza Pro",Tahoma,Arial,sans-serif;font-size:11.5pt;line-height:1.45}' +
-    '.sh{font-size:14pt;font-weight:800;text-align:center;margin-bottom:1mm}' +
-    '.no{font-size:30pt;font-weight:900;text-align:center;letter-spacing:1px;margin:1mm 0}' +
-    '.tm,.md{text-align:center;font-size:10pt;margin-bottom:1mm}' +
-    '.items{margin:2mm 0;border-top:1px dashed #000;border-bottom:1px dashed #000;padding:2mm 0}' +
-    '.it{font-size:12.5pt;font-weight:700;margin-bottom:1.5mm}.it b{font-weight:900}' +
-    '.sb{font-size:9.5pt;font-weight:400;margin-inline-start:5mm}' +
-    '.ad,.nt{font-size:10.5pt;margin:1mm 0}.ad span,.nt span{font-weight:800;display:block;font-size:9pt}' +
-    '.tt{margin-top:2mm;border-top:1px solid #000;padding-top:1.5mm;font-size:14pt;font-weight:900;display:flex;justify-content:space-between}';
-
-  var CSSA4 = '@page{size:A4;margin:14mm}html,body{margin:0;background:#fff;color:#000}' +
-    'body{font-family:"SF Arabic","Geeza Pro",Tahoma,Arial,sans-serif;font-size:13pt;line-height:1.6}' +
-    '.sh{font-size:20pt;font-weight:800;margin-bottom:4mm}.no{font-size:40pt;font-weight:900;margin:2mm 0}' +
-    '.tm,.md{font-size:12pt;color:#333}.items{margin:6mm 0;border-top:2px solid #000;border-bottom:2px solid #000;padding:4mm 0}' +
-    '.it{font-size:14pt;font-weight:700;margin-bottom:3mm}.sb{font-size:11pt;font-weight:400;margin-inline-start:8mm;color:#333}' +
-    '.ad,.nt{font-size:12pt;margin:2mm 0}.ad span,.nt span{font-weight:800;display:block;font-size:10pt}' +
-    '.tt{margin-top:5mm;border-top:2px solid #000;padding-top:3mm;font-size:18pt;font-weight:900;display:flex;justify-content:space-between}';
-
-  function openPrint(html, css) {
-    var f = document.getElementById("fzPrintFrame");
-    if (f) f.remove();
-    f = document.createElement("iframe");
-    f.id = "fzPrintFrame";
-    f.style.cssText = "position:fixed;left:-9999px;top:0;width:80mm;height:200mm;border:0";
-    document.body.appendChild(f);
-    var doc = f.contentDocument || f.contentWindow.document;
-    doc.open();
-    doc.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><style>' + css + "</style></head><body>" + html + "</bo'+'dy></html>");
-    doc.close();
-    setTimeout(function () {
-      try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {}
-    }, 220);
+  /* ---------- CSS لكل مقاس ---------- */
+  function cssFor(sizeKey, fontKey, marginKey) {
+    var sz = SIZES[sizeKey] || SIZES["80"];
+    var fs = FONTS[fontKey] || 1;
+    var mg = MARGINS[marginKey] || 1;
+    var p = sz.pad.map(function (v) { return (v * mg).toFixed(2) + "mm"; });
+    var b = (sz.base * fs).toFixed(2);
+    var big = (sz.big * fs).toFixed(2);
+    var roll = (sizeKey === "58" || sizeKey === "80");
+    return '@page{size:' + sz.page + ';margin:0}' +
+      'html,body{margin:0;padding:0;background:#fff;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      'body{width:' + (roll ? sz.width : "auto") + ';padding:' + p.join(" ") + ';' +
+      'font-family:"SF Arabic","Geeza Pro",Tahoma,Arial,sans-serif;font-size:' + b + 'pt;line-height:1.42;font-weight:600}' +
+      '.tk{page-break-after:always;break-after:page}.tk:last-child{page-break-after:auto;break-after:auto}' +
+      '.sh{font-size:' + (b * 1.25).toFixed(1) + 'pt;font-weight:900;text-align:center;margin:0 0 1mm}' +
+      '.no{font-size:' + big + 'pt;font-weight:900;text-align:center;letter-spacing:.5px;margin:1mm 0;line-height:1.05}' +
+      '.tm,.md{text-align:center;font-size:' + (b * 0.9).toFixed(1) + 'pt;margin:0 0 1mm;font-weight:700}' +
+      '.items{margin:2mm 0;border-top:1.2pt dashed #000;border-bottom:1.2pt dashed #000;padding:2mm 0}' +
+      '.it{font-size:' + (b * 1.08).toFixed(1) + 'pt;font-weight:800;margin:0 0 1.4mm}' +
+      '.it b{font-weight:900}.sb{font-size:' + (b * 0.84).toFixed(1) + 'pt;font-weight:600;margin-inline-start:4mm}' +
+      '.ad,.nt{font-size:' + (b * 0.92).toFixed(1) + 'pt;margin:1mm 0;font-weight:700}' +
+      '.ad span,.nt span{font-weight:900;display:block;font-size:' + (b * 0.8).toFixed(1) + 'pt}' +
+      '.tt{margin-top:2mm;border-top:1.2pt solid #000;padding-top:1.5mm;font-size:' + (b * 1.2).toFixed(1) + 'pt;font-weight:900;display:flex;justify-content:space-between}' +
+      '.cut{margin-top:2mm;font-size:' + (b * 0.85).toFixed(1) + 'pt;text-align:center;letter-spacing:1px;color:#000}' +
+      (roll ? '' : '.sh{font-size:' + (b * 1.5).toFixed(1) + 'pt}.no{font-size:' + (big * 1.2).toFixed(1) + 'pt}.items{margin:6mm 0;padding:4mm 0}.it{margin-bottom:3mm}');
   }
 
-  function printOrder(o) {
-    if (!o) return;
-    var html = ticket(o);
-    openPrint(html, D.size === "a4" ? CSSA4 : CSS80);
-    if (o.id) markPrinted(o.id);
-  }
-  /* لو المتصفح مش عارف يطبع، بنفتح نفس التيكت PDF في تاب جديد */
-  function pdfFallback(o) {
-    var html = ticket(o);
-    var w = window.open("", "_blank");
-    if (!w) { alert("المتصفح منع فتح تاب الطباعة — اسمح بالنوافذ المنبثقة"); return; }
-    w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>#' + esc(o.order_no) + '</title><style>' + (D.size === "a4" ? CSSA4 : CSS80) + '</style></head><body>' + html +
-      '<script>setTimeout(function(){try{window.print()}catch(e){}},400)</scr'+'ipt></bo'+'dy></html>');
-    w.document.close();
-  }
-
-  /* بيتنادى من البورد بعد كل تحديث: يطبع الأوردرات الجديدة لو «اطبع تلقائي» شغال */
-  function feed(rows) {
-    if (!D.auto || S.busy) return;
-    var list = Array.isArray(rows) ? rows : [];
-    var done = printed();
-    var todo = list.filter(function (o) { return o && o.stage === "new" && o.status !== "cancelled" && o.status !== "done" && done.indexOf(o.id) === -1; });
-    if (!todo.length) return;
-    S.busy = true;
-    var i = 0;
-    (function next() {
-      if (i >= todo.length) { S.busy = false; return; }
-      printOrder(todo[i++]);
-      setTimeout(next, 1400);
-    })();
-  }
-
-  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function sheet() {
-    var ov = document.getElementById("fzPrintOv");
-    if (!ov) {
-      ov = el("div"); ov.id = "fzPrintOv";
-      ov.innerHTML = '<div id="fzPrintCard"><h3>الطباعة</h3>' +
-        '<label class="fz-nr"><span>اطبع تلقائي عند وصول أوردر</span><input type="checkbox" id="pAuto"></label>' +
-        '<div class="fz-nf"><span>مقاس التيكت</span><select id="pSize"><option value="80">80 مم حراري</option><option value="a4">A4</option></select></div>' +
-        '<p class="fz-ph">اللي يطلع في التيكت</p>' +
-        '<label class="fz-nr"><span>اسم المحل</span><input type="checkbox" id="pShop"></label>' +
-        '<label class="fz-nr"><span>رقم الأوردر</span><input type="checkbox" id="pNo"></label>' +
-        '<label class="fz-nr"><span>الوقت والتاريخ</span><input type="checkbox" id="pTime"></label>' +
-        '<label class="fz-nr"><span>الأصناف بالكميات</span><input type="checkbox" id="pItems"></label>' +
-        '<label class="fz-nr"><span>العنوان</span><input type="checkbox" id="pAddress"></label>' +
-        '<label class="fz-nr"><span>تليفون العميل</span><input type="checkbox" id="pPhone"></label>' +
-        '<label class="fz-nr"><span>ملاحظة العميل</span><input type="checkbox" id="pNote"></label>' +
-        '<label class="fz-nr"><span>ملاحظات المحل</span><input type="checkbox" id="pShopnote"></label>' +
-        '<label class="fz-nr"><span>الإجمالي</span><input type="checkbox" id="pTotal"></label>' +
-        '<div class="fz-nb"><button type="button" id="pTest">تيكت تجريبي</button><button type="button" id="pClose">تمام</button></div>' +
-        '</div>';
-      document.body.appendChild(ov);
-    }
-    var q = function (s) { return ov.querySelector(s); };
-    var map = { "#pAuto": "auto", "#pShop": "shop", "#pNo": "no", "#pTime": "time", "#pItems": "items", "#pAddress": "address", "#pPhone": "phone", "#pNote": "note", "#pShopnote": "shopnote", "#pTotal": "total" };
-    Object.keys(map).forEach(function (sel) {
-      var i = q(sel), k = map[sel];
-      i.checked = !!D[k];
-      i.onchange = function () { D[k] = this.checked; save(); };
-    });
-    q("#pSize").value = D.size === "a4" ? "a4" : "80";
-    q("#pSize").onchange = function () { D.size = this.value; save(); };
-    q("#pTest").onclick = function () {
-      printOrder({ order_no: "0000", created_at: new Date().toISOString(), mode: "delivery", items: [{ name: "صنف تجريبي", qty: 1, size: "وسط", addons: ["جبنة"] }], zone: "المطبعة", street: "شارع تجريبي", building: "١٢", phone: "01000000000", note: "من غير بصل", total: 220 });
-    };
-    q("#pClose").onclick = function () { ov.classList.remove("on"); };
-    ov.classList.add("on");
-  }
-
-  window.FZP = { feed: feed, print: printOrder, pdf: pdfFallback, sheet: sheet, cfg: D };
-
-  document.addEventListener("click", function (e) {
-    if (e.target.closest("#fzPrintBtn")) { sheet(); return; }
-    var pb = e.target.closest("[data-print]");
-    if (pb) {
-      var id = pb.getAttribute("data-print");
-      var rows = (window.FZB && window.FZB.data) ? window.FZB.data() : [];
-      var o = rows.filter(function (x) { return x.id === id; })[0];
-      if (o) printOrder(o); else alert("مش لاقي الأوردر");
-      return;
-    }
-    var ov = document.getElementById("fzPrintOv");
-    if (ov && ov.classList.contains("on") && e.target === ov) ov.classList.remove("on");
-  }, true);
-
-  function pbtn(){
-    var nb = document.getElementById("fzNotifBtn");
-    var host = nb ? nb.parentNode : document.getElementById("fzSw");
-    if (!host || document.getElementById("fzPrintBtn")) return;
-    var b = document.createElement("button");
-    b.type = "button"; b.id = "fzPrintBtn"; b.title = "إعدادات الطباعة";
-    b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>';
-    if (nb && nb.nextSibling) host.insertBefore(b, nb.nextSibling); else host.appendChild(b);
-  }
-  document.addEventListener("DOMContentLoaded", pbtn);
-  setTimeout(pbtn, 1600); setTimeout(pbtn, 4500);
-
-  load();
-})();
-</script><script id="fznotifjs">/* ===== تنبيهات لوحة المحل: صوت + عنوان التاب + فلاش ===== */
+  /* ---------- المستند الكامل (بيتستخدم للطباعة وللاختبار) ---------- */
+  function docHtml(o, sizeKey, fontKey, marginKey, copies) {
+    var n = copies || D.copies || 1;
+    var one = ticket(o);
+    var body = "";
+    for (var i = 0; i < n; i++) body += '<div class="tk">' + one + "</div>";
+    return '<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>#' + esc(o && o.order_no) + "</title><style>" +
+      cssFor(sizeKey || D.size, fontKey || D.font, marginKey || D.margin) + "</style></head><body>" + body + "<script id="fznotifjs">/* ===== تنبيهات لوحة المحل: صوت + عنوان التاب + فلاش ===== */
 (function () {
   "use strict";
   var KEY = "fz_notif_v1";
@@ -2772,6 +2696,150 @@ document.addEventListener('click',function(e){
 
   load();
   document.title = S.baseTitle;
+})();
+</script></body></html>";
+  }
+
+  function openPrint(html) {
+    var f = document.getElementById("fzPrintFrame");
+    if (f) f.remove();
+    f = document.createElement("iframe");
+    f.id = "fzPrintFrame";
+    f.style.cssText = "position:fixed;left:-9999px;top:0;width:80mm;height:200mm;border:0";
+    document.body.appendChild(f);
+    var doc = f.contentDocument || f.contentWindow.document;
+    doc.open(); doc.write(html); doc.close();
+    setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {} }, 240);
+  }
+
+  function printOrder(o) {
+    if (!o) return;
+    openPrint(docHtml(o));
+    if (o.id) markPrinted(o.id);
+  }
+  function pdfFallback(o) {
+    var w = window.open("", "_blank");
+    if (!w) { alert("المتصفح منع فتح تاب الطباعة — اسمح بالنوافذ المنبثقة"); return; }
+    w.document.write(docHtml(o) + '<scr' + 'ipt>setTimeout(function(){try{window.print()}catch(e){}},400)</scr' + 'ipt>');
+    w.document.close();
+  }
+
+  function feed(rows) {
+    if (!D.auto || S.busy) return;
+    var list = Array.isArray(rows) ? rows : [];
+    var done = printed();
+    var todo = list.filter(function (o) { return o && o.stage === "new" && o.status !== "cancelled" && o.status !== "done" && done.indexOf(o.id) === -1; });
+    if (!todo.length) return;
+    S.busy = true;
+    var i = 0;
+    (function next() {
+      if (i >= todo.length) { S.busy = false; return; }
+      printOrder(todo[i++]);
+      setTimeout(next, 1500);
+    })();
+  }
+
+  /* ---------- شيت الإعدادات ---------- */
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+
+  function testTicket() {
+    return {
+      order_no: "١٢٣", created_at: new Date().toISOString(), mode: "delivery",
+      items: [
+        { name: "تشيز كينج", qty: 2, size: "وسط", addons: ["جبنة زيادة", "بدون بصل"] },
+        { name: "برايم أوفر", qty: 1 },
+        { name: "بيبسي", qty: 3, size: "علبة" }
+      ],
+      zone: "الدقي", street: "شارع التحرير", building: "١٢",
+      phone: "01000000000", note: "من غير بصل — تيكت تجريبي",
+      total: 675
+    };
+  }
+
+  function sheet() {
+    var ov = document.getElementById("fzPrintOv");
+    if (!ov) {
+      ov = el("div"); ov.id = "fzPrintOv";
+      ov.innerHTML = '<div id="fzPrintCard"><h3>الطباعة</h3>' +
+        '<div class="fz-nf"><span>مقاس الورق</span><select id="pSize">' +
+        '<option value="58">٥٨ مم</option><option value="80">80 مم (٧٨)</option><option value="a5">A5</option><option value="a4">A4</option></select></div>' +
+        '<div class="fz-nf"><span>عدد النسخ</span><select id="pCopies"><option value="1">١</option><option value="2">٢</option></select></div>' +
+        '<div class="fz-nf"><span>حجم الخط</span><select id="pFont"><option value="s">صغير</option><option value="m">متوسط</option><option value="l">كبير</option></select></div>' +
+        '<div class="fz-nf"><span>الهوامش</span><select id="pMargin"><option value="t">ضيقة</option><option value="n">عادية</option><option value="w">واسعة</option></select></div>' +
+        '<label class="fz-nr"><span>اطبع تلقائي عند وصول أوردر</span><input type="checkbox" id="pAuto"></label>' +
+        '<label class="fz-nr"><span>خط قص بين الأوردرات</span><input type="checkbox" id="pCut"></label>' +
+        '<p class="fz-ph">اللي يطلع في التيكت</p>' +
+        '<label class="fz-nr"><span>اسم المحل</span><input type="checkbox" id="pShop"></label>' +
+        '<label class="fz-nr"><span>رقم الأوردر</span><input type="checkbox" id="pNo"></label>' +
+        '<label class="fz-nr"><span>الوقت والتاريخ</span><input type="checkbox" id="pTime"></label>' +
+        '<label class="fz-nr"><span>الأصناف بالكميات</span><input type="checkbox" id="pItems"></label>' +
+        '<label class="fz-nr"><span>العنوان</span><input type="checkbox" id="pAddress"></label>' +
+        '<label class="fz-nr"><span>تليفون العميل</span><input type="checkbox" id="pPhone"></label>' +
+        '<label class="fz-nr"><span>ملاحظة العميل</span><input type="checkbox" id="pNote"></label>' +
+        '<label class="fz-nr"><span>ملاحظات المحل</span><input type="checkbox" id="pShopnote"></label>' +
+        '<label class="fz-nr"><span>الإجمالي</span><input type="checkbox" id="pTotal"></label>' +
+        '<p class="fz-ph" style="margin-top:10px">الطباعة بتطلع من حوار الطباعة بتاع المتصفح — الطباعة الصامتة مش متاحة من صفحة ويب. اختار الطابعة مرة واحدة من الحوار، وبعدها المتصفح بيفتكرها.</p>' +
+        '<div class="fz-nb"><button type="button" id="pTest">اطبع تيكت تجريبي</button><button type="button" id="pClose">تمام</button></div>' +
+        '</div>';
+      document.body.appendChild(ov);
+    }
+    var q = function (s) { return ov.querySelector(s); };
+    var map = {
+      "#pAuto": "auto", "#pCut": "cut", "#pShop": "shop", "#pNo": "no", "#pTime": "time",
+      "#pItems": "items", "#pAddress": "address", "#pPhone": "phone", "#pNote": "note",
+      "#pShopnote": "shopnote", "#pTotal": "total"
+    };
+    Object.keys(map).forEach(function (sel) {
+      var i = q(sel), k = map[sel];
+      i.checked = !!D[k];
+      i.onchange = function () { D[k] = this.checked; save(); };
+    });
+    q("#pSize").value = D.size;
+    q("#pSize").onchange = function () { D.size = this.value; save(); };
+    q("#pCopies").value = String(D.copies);
+    q("#pCopies").onchange = function () { D.copies = this.value === "2" ? 2 : 1; save(); };
+    q("#pFont").value = D.font;
+    q("#pFont").onchange = function () { D.font = this.value; save(); };
+    q("#pMargin").value = D.margin;
+    q("#pMargin").onchange = function () { D.margin = this.value; save(); };
+    q("#pTest").onclick = function () { printOrder(testTicket()); };
+    q("#pClose").onclick = function () { ov.classList.remove("on"); };
+    ov.classList.add("on");
+  }
+
+  window.FZP = {
+    feed: feed, print: printOrder, pdf: pdfFallback, sheet: sheet, cfg: D,
+    /* للاختبار والقياس */
+    docHtml: docHtml, cssFor: cssFor, testTicket: testTicket
+  };
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#fzPrintBtn")) { sheet(); return; }
+    var pb = e.target.closest("[data-print]");
+    if (pb) {
+      var id = pb.getAttribute("data-print");
+      var rows = (window.FZB && window.FZB.data) ? window.FZB.data() : [];
+      var o = rows.filter(function (x) { return x.id === id; })[0];
+      if (o) printOrder(o); else alert("مش لاقي الأوردر");
+      return;
+    }
+    var ov = document.getElementById("fzPrintOv");
+    if (ov && ov.classList.contains("on") && e.target === ov) ov.classList.remove("on");
+  }, true);
+
+  function pbtn() {
+    var nb = document.getElementById("fzNotifBtn");
+    var host = nb ? nb.parentNode : document.getElementById("fzSw");
+    if (!host || document.getElementById("fzPrintBtn")) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.id = "fzPrintBtn"; b.title = "إعدادات الطباعة";
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>';
+    if (nb && nb.nextSibling) host.insertBefore(b, nb.nextSibling); else host.appendChild(b);
+  }
+  document.addEventListener("DOMContentLoaded", pbtn);
+  setTimeout(pbtn, 1600); setTimeout(pbtn, 4500);
+
+  load();
 })();
 </script><script id="fzmenujs">/* أحجام وإضافات مدفوعة للأصناف — بتتظبط من تاب «القايمة» جوه الإدارة */
 (function () {
