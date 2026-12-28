@@ -2354,7 +2354,13 @@ document.addEventListener('click',function(e){
     if (nb && nb.nextSibling) host.insertBefore(b, nb.nextSibling); else host.appendChild(b);
   }
   document.addEventListener("DOMContentLoaded", btn);
-  setTimeout(btn, 2000); setTimeout(btn, 5200);
+  /* يظهر مع التابات على طول: نراقب الدوم لحد ما الزرار اللي جنبه يتولد */
+  try {
+    var _mo = new MutationObserver(function () { if (!document.getElementById("fzkBtn")) btn(); });
+    _mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { _mo.disconnect(); }, 20000);
+  } catch (e) {}
+  setTimeout(btn, 0); setTimeout(btn, 300);
   window.FZK = { open: open, close: close, reload: load };
 })();
 </script><script id="fzblockjs">/* ===== الأرقام المحظورة: عرض + فك الحظر ===== */
