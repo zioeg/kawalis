@@ -1,0 +1,292 @@
+{
+ "shop": {
+  "name": "ركنة كافيه",
+  "tagline": "كافيه · شاورما · كريب",
+  "phone": "",
+  "address": "نزلة السمان، الهرم",
+  "theme": {
+   "brand": "#1F2A24",
+   "accent": "#C98B3E",
+   "surface": "#FBF6EC",
+   "ink": "#1F2A24",
+   "paper": "#FFFDF7",
+   "muted": "#6B6257",
+   "line": "#E3D8C6",
+   "accentInk": "#8A5A18",
+   "secondary": "#8A5A18"
+  },
+  "monogram": "ر"
+ },
+ "items": [
+  {
+   "id": "r1",
+   "cat": "hot",
+   "name": "قهوة تركي",
+   "price": 25
+  },
+  {
+   "id": "r2",
+   "cat": "hot",
+   "name": "تركي دبل",
+   "price": 40
+  },
+  {
+   "id": "r3",
+   "cat": "hot",
+   "name": "فرنساوي",
+   "price": 50
+  },
+  {
+   "id": "r4",
+   "cat": "hot",
+   "name": "قهوة بندق",
+   "price": 50
+  },
+  {
+   "id": "r5",
+   "cat": "hot",
+   "name": "سنجل",
+   "price": 30
+  },
+  {
+   "id": "r6",
+   "cat": "hot",
+   "name": "دبل",
+   "price": 40
+  },
+  {
+   "id": "r7",
+   "cat": "hot",
+   "name": "ميكاتو",
+   "price": 30
+  },
+  {
+   "id": "r8",
+   "cat": "hot",
+   "name": "ميكاتو كراميل",
+   "price": 30
+  },
+  {
+   "id": "r9",
+   "cat": "hot",
+   "name": "موكا",
+   "price": 70
+  },
+  {
+   "id": "r10",
+   "cat": "hot",
+   "name": "فانيليا",
+   "price": 70
+  },
+  {
+   "id": "r11",
+   "cat": "hot",
+   "name": "كراميل",
+   "price": 70
+  },
+  {
+   "id": "r12",
+   "cat": "juice",
+   "name": "ليمون",
+   "price": 45
+  },
+  {
+   "id": "r13",
+   "cat": "juice",
+   "name": "ليمون نعناع",
+   "price": 50
+  },
+  {
+   "id": "r14",
+   "cat": "juice",
+   "name": "مانجو",
+   "price": 70
+  },
+  {
+   "id": "r15",
+   "cat": "juice",
+   "name": "فراولة",
+   "price": 60
+  },
+  {
+   "id": "r16",
+   "cat": "juice",
+   "name": "اناناس",
+   "price": 60
+  },
+  {
+   "id": "r17",
+   "cat": "juice",
+   "name": "بطيخ",
+   "price": 60
+  },
+  {
+   "id": "r18",
+   "cat": "juice",
+   "name": "مانجو",
+   "price": 60
+  },
+  {
+   "id": "r19",
+   "cat": "juice",
+   "name": "ليمون",
+   "price": 60
+  },
+  {
+   "id": "r20",
+   "cat": "juice",
+   "name": "ليمون نعناع",
+   "price": 60
+  },
+  {
+   "id": "r21",
+   "cat": "juice",
+   "name": "فراولة",
+   "price": 60
+  },
+  {
+   "id": "r22",
+   "cat": "crepe",
+   "name": "استربس",
+   "price": 110
+  },
+  {
+   "id": "r23",
+   "cat": "crepe",
+   "name": "بانيه",
+   "price": 110
+  },
+  {
+   "id": "r24",
+   "cat": "crepe",
+   "name": "زنجر",
+   "price": 110
+  },
+  {
+   "id": "r25",
+   "cat": "crepe",
+   "name": "كريب شاورما",
+   "price": 120
+  },
+  {
+   "id": "r26",
+   "cat": "crepe",
+   "name": "شطشوطة",
+   "price": 120
+  },
+  {
+   "id": "r27",
+   "cat": "crepe",
+   "name": "كريب نوتيلا",
+   "price": 75
+  },
+  {
+   "id": "r28",
+   "cat": "crepe",
+   "name": "كريب نوتيلا موز",
+   "price": 90
+  },
+  {
+   "id": "r29",
+   "cat": "crepe",
+   "name": "كريب نوتيلا أوريو",
+   "price": 80
+  },
+  {
+   "id": "r30",
+   "cat": "sand",
+   "name": "شاورما فراخ",
+   "price": 70
+  },
+  {
+   "id": "r31",
+   "cat": "sand",
+   "name": "شاورما فراخ صاروخ",
+   "price": 130
+  },
+  {
+   "id": "r32",
+   "cat": "sand",
+   "name": "شاورما فراخ بطاطس",
+   "price": 80
+  },
+  {
+   "id": "r33",
+   "cat": "sand",
+   "name": "شاورما موتزريلا",
+   "price": 80
+  },
+  {
+   "id": "r34",
+   "cat": "sand",
+   "name": "شاورما بطاطس موتزريلا",
+   "price": 90
+  },
+  {
+   "id": "r35",
+   "cat": "sweet",
+   "name": "نوتيلا",
+   "price": 80
+  },
+  {
+   "id": "r36",
+   "cat": "sweet",
+   "name": "لوتس",
+   "price": 80
+  },
+  {
+   "id": "r37",
+   "cat": "sweet",
+   "name": "فتة وافل",
+   "price": 80
+  },
+  {
+   "id": "r38",
+   "cat": "sweet",
+   "name": "شوكولاتة",
+   "price": 75
+  },
+  {
+   "id": "r39",
+   "cat": "sweet",
+   "name": "فراولة",
+   "price": 75
+  },
+  {
+   "id": "r40",
+   "cat": "sweet",
+   "name": "كراميل",
+   "price": 75
+  }
+ ],
+ "zones": [],
+ "addons": [],
+ "offers": [],
+ "categories": [
+  {
+   "id": "hot",
+   "name": "قهوة ومشروبات ساخنة"
+  },
+  {
+   "id": "juice",
+   "name": "عصائر وموهيتو"
+  },
+  {
+   "id": "crepe",
+   "name": "كريب"
+  },
+  {
+   "id": "sand",
+   "name": "ساندوتش شاورما"
+  },
+  {
+   "id": "sweet",
+   "name": "حلويات"
+  }
+ ],
+ "texts": {
+  "cartTitle": "سلة الطلب",
+  "minOrder": "الحد الأدنى للطلب"
+ },
+ "photos": {}
+}
