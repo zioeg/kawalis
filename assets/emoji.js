@@ -32,7 +32,7 @@
     try{
       var C=(typeof CONFIG!=="undefined")?CONFIG:(window.CONFIG||null);
       if(C&&C.shop&&C.shop.usePhotos===false)return "";
-      return (it&&it.img)||(C&&C.photos&&C.photos[it.cat])||"";
+      return (it&&it.img)||"";
     }catch(e){return (it&&it.img)||"";}
   };
 })();
