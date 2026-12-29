@@ -8,6 +8,13 @@
 window.KW_SITE = (window.KW_CONFIG && window.KW_CONFIG.brand && window.KW_CONFIG.brand.siteUrl)
   || "https://zioeg.github.io/";
 
+/* مسار الأصول — يشتغل من جوه أي صفحة في الريبو (الصفحة الرئيسية أو مجلد محل) */
+var KW_BASE = (function () {
+  var s = document.currentScript;
+  if (!s || !s.src) return "";
+  return s.src.replace(/assets\/api\.js.*$/, "");
+})();
+
 window.SB = (function () {
   var CFG = {
     url: "https://agskgtkzbvqehyptymuf.supabase.co",
@@ -169,7 +176,7 @@ window.SB = (function () {
     if (!el || el.dataset.done) return;
     el.dataset.done = "1";
     el.innerHTML = '<a href="' + (window.KW_SITE || "#") + '" target="_blank" rel="noopener">' +
-      '<img src="assets/brand/svg/kawalis-icon-mono.svg" alt="" width="13" height="13">' +
+      '<img src="' + KW_BASE + 'assets/brand/svg/kawalis-icon-mono.svg" alt="" width="13" height="13">' +
       '<span>صُنع بواسطة كواليس</span></a>';
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", paint);
