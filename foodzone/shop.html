@@ -726,7 +726,7 @@ html[data-kw-theme="dark"] #fzMenuCard{background:#1E1B17}
 </div>
 
 <script src="../assets/api.js"></script>
-<script>try{SB.cfg.restaurant="foodzone"}catch(e){}</script>
+<script>try{SB.cfg.restaurant="foodzone"}catch(e){}</script><script id="fzshopid">window.FZSHOPID=(function(){try{return (window.SB&&SB.cfg&&SB.cfg.restaurant)||"foodzone"}catch(e){return "foodzone"}})();window.FZKEY=function(){return "zizo_shop_v1:"+window.FZSHOPID;};</script>
 <script src="../assets/auth.js"></script>
 <script src="../assets/brand.js"></script>
 <script src="../assets/shop.js"></script>
@@ -994,7 +994,7 @@ document.addEventListener('click',function(e){
       /* الحساب: تغيير كلمة السر (لو مسموح) */
       if(!q("#fzAccount")){
         var s0 = {};
-        try { s0 = JSON.parse(localStorage.getItem("zizo_shop_v1:foodzone")||"{}"); } catch(e){}
+        try { s0 = JSON.parse(localStorage.getItem(window.FZKEY())||"{}"); } catch(e){}
         var allowed = (s0.role === "manager") || !!(s0.perms && (s0.perms.passwd === true || s0.perms.passwd === "true"));
         if(allowed){
           var accPanel = el("div","panel","<div class='panel-h'>الحساب</div>" +
@@ -1101,7 +1101,7 @@ document.addEventListener('click',function(e){
     busy = false;
   }
 
-  function tok(){ try{ return JSON.parse(localStorage.getItem("zizo_shop_v1:foodzone")||"{}").token||""; }catch(e){ return ""; } }
+  function tok(){ try{ return JSON.parse(localStorage.getItem(window.FZKEY())||"{}").token||""; }catch(e){ return ""; } }
   function money2(n){ return String(Math.round((+n||0)*100)/100); }
   function esc2(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
 
@@ -1153,7 +1153,7 @@ document.addEventListener('click',function(e){
           var blob = new Blob([json], { type: "application/json" });
           var url = URL.createObjectURL(blob);
           var a = document.createElement("a");
-          a.href = url; a.download = "kawalis-foodzone-"+stamp+".json";
+          a.href = url; a.download = "kawalis-"+window.FZSHOPID+"-"+stamp+".json";
           document.body.appendChild(a); a.click(); a.remove();
           setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 5000);
           var mm = (data.menu && data.menu.menu) || {};
@@ -1521,7 +1521,7 @@ document.addEventListener('click',function(e){
 
   /* ================= الداشبورد ================= */
   var range = { from: startOf(new Date()), to: new Date(), label: "النهاردة" };
-  var TOK = function(){ try { return JSON.parse(localStorage.getItem("zizo_shop_v1:foodzone")||"{}").token || ""; } catch(e){ return ""; } };
+  var TOK = function(){ try { return JSON.parse(localStorage.getItem(window.FZKEY())||"{}").token || ""; } catch(e){ return ""; } };
 
   function fmtMoney(n){ return (Math.round((+n||0)*100)/100).toLocaleString("en-EG"); }
   function rangeLabel(){
@@ -1670,7 +1670,7 @@ document.addEventListener('click',function(e){
   var HASPOS = null, busy = false;
   function q(s,r){ return (r||document).querySelector(s); }
   function qa(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
-  function tok(){ try { return JSON.parse(localStorage.getItem("zizo_shop_v1:foodzone")||"{}").token || ""; } catch(e){ return ""; } }
+  function tok(){ try { return JSON.parse(localStorage.getItem(window.FZKEY())||"{}").token || ""; } catch(e){ return ""; } }
   function hdr(){ return { apikey: window.SB.cfg.anon, Authorization: "Bearer " + window.SB.cfg.anon }; }
   function loadFlag(cb){
     if(HASPOS !== null) return cb(HASPOS);
@@ -1772,7 +1772,7 @@ document.addEventListener('click',function(e){
   "use strict";
   var off = null;   // فرق ساعة السيرفر عن الجهاز
   function q(s,r){ return (r||document).querySelector(s); }
-  function sess(){ try { return JSON.parse(localStorage.getItem("zizo_shop_v1:foodzone")||"{}"); } catch(e){ return {}; } }
+  function sess(){ try { return JSON.parse(localStorage.getItem(window.FZKEY())||"{}"); } catch(e){ return {}; } }
   function ar(v){ return String(v).replace(/[0-9]/g, function(x){ return x; }); }
   function timeStr(d){
     var h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? "ص" : "م", h12 = h % 12;
@@ -1844,7 +1844,7 @@ document.addEventListener('click',function(e){
   var DEFAULT_REASONS = ["العميل غيّر رأيه","مفيش أوردر من العميل","صنف خلص","تأخير","عنوان غلط","طلب مكرر"];
   function q(s,r){ return (r||document).querySelector(s); }
   function qa(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
-  function tok(){ try { return JSON.parse(localStorage.getItem("zizo_shop_v1:foodzone")||"{}").token || ""; } catch(e){ return ""; } }
+  function tok(){ try { return JSON.parse(localStorage.getItem(window.FZKEY())||"{}").token || ""; } catch(e){ return ""; } }
   function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function ar(v){ return String(v).replace(/[0-9]/g, function(x){ return x; }); }
   function money(n){ return ar(Math.round((+n||0)*100)/100); }
@@ -2204,7 +2204,7 @@ document.addEventListener('click',function(e){
 </script><script id="fzsubjs">/* ===== قفل الاشتراك ===== */
 (function () {
   "use strict";
-  function tok() { try { return JSON.parse(localStorage.getItem("zizo_shop_v1:foodzone") || "{}").token || ""; } catch (e) { return ""; } }
+  function tok() { try { return JSON.parse(localStorage.getItem(window.FZKEY()) || "{}").token || ""; } catch (e) { return ""; } }
   function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return d; }); }
   var SHOWN = false;
 
@@ -2226,7 +2226,7 @@ document.addEventListener('click',function(e){
       '<button type="button" class="fz-sub-x" id="fzSubOut">خروج</button></div>';
     ov.classList.add("on");
     var out = document.getElementById("fzSubOut");
-    if (out) out.onclick = function () { try { localStorage.removeItem("zizo_shop_v1:foodzone"); } catch (e) {} location.reload(); };
+    if (out) out.onclick = function () { try { localStorage.removeItem(window.FZKEY()); } catch (e) {} location.reload(); };
   }
 
   function check() {
@@ -2265,7 +2265,7 @@ document.addEventListener('click',function(e){
 (function () {
   "use strict";
   var T = null, OPEN = false;
-  function tok() { try { return JSON.parse(localStorage.getItem("zizo_shop_v1:foodzone") || "{}").token || ""; } catch (e) { return ""; } }
+  function tok() { try { return JSON.parse(localStorage.getItem(window.FZKEY()) || "{}").token || ""; } catch (e) { return ""; } }
   function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return d; }); }
   function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function mins(iso) {
@@ -2367,7 +2367,7 @@ document.addEventListener('click',function(e){
 </script><script id="fzblockjs">/* ===== الأرقام المحظورة: عرض + فك الحظر ===== */
 (function () {
   "use strict";
-  function tok() { try { return JSON.parse(localStorage.getItem("zizo_shop_v1:foodzone") || "{}").token || ""; } catch (e) { return ""; } }
+  function tok() { try { return JSON.parse(localStorage.getItem(window.FZKEY()) || "{}").token || ""; } catch (e) { return ""; } }
   function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return d; }); }
   function clock(iso) {
     if (!iso) return "";
