@@ -6,7 +6,7 @@
   var C = (typeof CONFIG !== "undefined") ? CONFIG : null;
   if (!C || !window.SB) return;
 
-  var keys = ["shop", "items", "zones", "addons", "offers", "categories", "texts", "photos"];
+  var keys = ["shop", "hours", "items", "zones", "addons", "offers", "categories", "texts", "photos"];
   var CACHE_KEY = "kw_menu_cache_v1:" + SB.cfg.restaurant;
   var NET_TIMEOUT = 6000;
 
