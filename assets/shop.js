@@ -9,8 +9,8 @@
   var SHOP = (SB.cfg && SB.cfg.restaurant) || "crepe-new";
   var KEY = "zizo_shop_v1:" + SHOP;     // جلسة كل محل لوحده
   var sess = S.get(KEY, null);          // {token, restaurant_id, name}
-  // جلسة محل تاني مش بتشتغل على اللينك ده
-  if (sess && sess.restaurant_id && sess.restaurant_id !== SHOP) { S.del(KEY); sess = null; }
+  /* الجلسة مربوطة بالمحل: أي جلسة من غير محل أو من محل تاني بتتشال قبل أي حاجة */
+  if (sess && sess.restaurant_id !== SHOP) { S.del(KEY); sess = null; }
   var state = { tab: "board", orders: [], open: [], stats: null, crm: [], hist: [], stages: {},
                 sound: S.get("zizo_shop_sound", true),
                 offline: false, savedAt: null, queue: [] };
@@ -948,7 +948,13 @@
   if (sess && sess.token) {
     SB.rpc("shop_me", { p_token: sess.token })
       .then(function (r) {
+        /* السيرفر بيقول المحل بتاع الجلسة — لو مش محل اللينك، الجلسة بتتشال */
+        if (r && r.restaurant_id && r.restaurant_id !== SHOP) {
+          sess = null; S.del(KEY); logout("الجلسة دي لمحل تاني — ادخل بحساب المحل ده");
+          return;
+        }
         sess.name = r.name; sess.role = r.role; sess.who = r.who; sess.perms = r.perms;
+        sess.restaurant_id = r.restaurant_id || sess.restaurant_id;
         sess.job_title = r.job_title || sess.job_title; sess.role_name = r.role_name || sess.role_name;
         S.set(KEY, sess); start();
       })
