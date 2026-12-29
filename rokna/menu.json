@@ -16,7 +16,8 @@
    "secondary": "#8A5A18"
   },
   "monogram": "ر",
-  "currency": "ج.م"
+  "currency": "ج.م",
+  "logo": ""
  },
  "items": [
   {
@@ -292,5 +293,20 @@
   "cartTitle": "سلة الطلب",
   "orderWord": "طلبك"
  },
- "photos": {}
+ "photos": {},
+ "hours": [
+  {
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "from": "10:00",
+   "to": "02:00"
+  }
+ ]
 }
