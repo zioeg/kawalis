@@ -31,7 +31,12 @@
     keys.forEach(function (k) {
       if (m[k] === undefined || m[k] === null) return;
       if (k === "shop" && typeof m.shop === "object") {
-        Object.keys(m.shop).forEach(function (p) { C.shop[p] = m.shop[p]; });
+        Object.keys(m.shop).forEach(function (p) {
+          var v = m.shop[p];
+          /* فاضي في الداتابيز مش معناه امسح اللي متسجل في الصفحة */
+          if (v === "" && C.shop[p]) return;
+          C.shop[p] = v;
+        });
       } else {
         C[k] = m[k];
       }
