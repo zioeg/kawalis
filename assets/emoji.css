@@ -1,0 +1,9 @@
+/* إيموجي الصنف — الشكل الافتراضي لما مفيش صورة */
+html .card-emo{width:30px;height:30px;flex:none;display:inline-flex;align-items:center;justify-content:center;
+  font-size:16px;line-height:1;border-radius:10px;
+  background:color-mix(in srgb, var(--gold) 13%, var(--card));
+  border:1px solid color-mix(in srgb, var(--gold) 22%, transparent)}
+html .card.hasimg .card-emo{display:none}
+html .is-band .emo{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+  height:100%;font-size:52px;line-height:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+html .is-band.has-photo .emo{display:none}
