@@ -189,7 +189,7 @@
     var b=this; b.disabled=true; b.textContent="بيعمل المحل…";
     msg("#m3","");
     var payload={ name:DATA.name, slug:DATA.code, phone:DATA.phone||"", address:DATA.address||"", custom_domain:"", subscription_until:"" };
-    rpc("admin_shop_create",{p_token:T,p_payload:payload})
+    rpc("admin_shop_provision",{p_token:T,p_payload:payload})
       .catch(function(e){
         if(/EXIST|duplicate|23505/i.test(e.message)){
           return rpc("admin_shop_update",{p_token:T,p_restaurant:DATA.code,p_patch:{name:DATA.name,phone:DATA.phone||"",address:DATA.address||"",active:true}})
@@ -199,13 +199,13 @@
       })
       .then(function(r){
         var rid=(r&&r.restaurant_id)||DATA.code;
-        return rpc("admin_shop_menu_set",{p_token:T,p_restaurant:rid,p_menu:MENU}).then(function(m){ return {rid:rid, version:m.version, code:(r&&r.code)||"", existing:!!(r&&r.existing)}; });
+        return rpc("admin_shop_menu_set",{p_token:T,p_restaurant:rid,p_menu:MENU}).then(function(m){ return {rid:rid, version:m.version, code:(r&&r.code)||"", existing:!!(r&&r.existing), username:(r&&r.username)||"", shop_code:(r&&r.shop_code)||""}; });
       })
       .then(function(o){
         var link=location.origin+location.pathname.replace(/new\/?$/,"")+"c/?c="+encodeURIComponent(o.rid);
         q("#out").innerHTML="<div class='msg ok' style='display:block'>المحل اتعمل ✓ — نسخة القايمة "+ar(o.version)+(o.existing?" (المحل كان موجود، اتحدّث)":"")+"</div>"+
           "<div style='margin-top:8px'><b>لينك الصفحة:</b><br><a href='"+link+"' target='_blank' rel='noopener'>"+link+"</a></div>"+
-          (o.code?"<div style='margin-top:6px'><b>كود دخول المحل (مرة واحدة):</b> <code>"+o.code+"</code></div>":"");
+          (o.shop_code?"<div style='margin-top:6px'><b>كود دخول المحل:</b> <code style='font-size:15px'>"+o.username+" / "+o.shop_code+"</code><div class='hint' style='margin-top:4px'>نفس الكود ظاهر في لوحة الأدمن تحت «كود الدخول».</div></div>":"");
         msg("#m3","تمام ✓","ok");
       })
       .catch(function(e){ msg("#m3",e.message||"حصل خطأ"); })
