@@ -206,7 +206,7 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
       if (a !== b) { er.textContent = "الباسوردين مش زي بعض"; er.hidden = false; return; }
       var btn = this; btn.disabled = true; btn.textContent = "بيحفظ…";
       rpc("admin_setup", { p_pass: a }).then(function () {
-        return rpc("admin_login", { p_username: "zizo", p_pass: a });
+        return rpc("admin_login", { p_username: "ZIO", p_pass: a });
       }).then(function (r) {
         T = r.token; ME = r; saveTok(T); render();
       }).catch(function (e) {
@@ -223,7 +223,7 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
 
   function loginForm() {
     q("#loginInner").innerHTML =
-      '<label>اسم المستخدم</label><input id="lUser" value="zizo" autocomplete="username">' +
+      '<label>اسم المستخدم</label><input id="lUser" value="ZIO" autocomplete="username">' +
       '<label>الباسورد</label><input type="password" id="lPass" autocomplete="current-password">' +
       '<div class="err" id="lErr" hidden></div>' +
       '<button class="primary" id="lGo" style="width:100%;margin-top:12px">دخول</button>';
