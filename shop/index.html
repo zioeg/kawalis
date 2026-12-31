@@ -1,0 +1,3383 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script id="fztheme-init">try{document.documentElement.setAttribute("data-kw-theme",localStorage.getItem("kw_shop_theme")==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-kw-theme","dark")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#20121F">
+<meta name="robots" content="noindex">
+<title>شاشة الطلبات</title>
+<link rel="icon" type="image/png" sizes="any" href="img/logo.jpg">
+<link rel="apple-touch-icon" href="img/logo.jpg">
+<link rel="preload" href="../assets/brand/fonts/kawalis-display-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/config.js"></script>
+<link rel="stylesheet" href="../assets/brand/tokens.css">
+<link rel="stylesheet" href="../assets/brand/typography.css">
+
+<link rel="stylesheet" href="../assets/shop.css">
+<style id="kwbrand">
+:root{--kw-page-font:var(--kw-font-body)}
+html body{font-family:var(--kw-font-body)}
+html h1,html h2,html h3,html .hero h1,html .sec-h h2,html .sheet-h h3,html .done h2{font-family:var(--kw-font-display);letter-spacing:0}
+html .kw-mark{display:inline-flex;align-items:center;flex:none;margin-inline-start:10px;opacity:.92}
+html .kw-lockup{height:20px;width:auto}
+html .kw-icon{display:none;height:22px;width:22px}
+@media (max-width:560px){html .kw-lockup{display:none}html .kw-icon{display:block}}
+html .num{font-variant-numeric:tabular-nums}
+html .kw-lat{font-family:var(--kw-font-label);font-weight:600;letter-spacing:.18em;font-size:11px;text-transform:uppercase;opacity:.7;margin-inline-start:8px;color:var(--kw-cream)}
+.warn-default{background:#FFF4E5;border:1px solid #E9B872;color:#7A4A00;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6;margin:0 0 14px}
+.pwmodal{position:fixed;inset:0;background:rgba(23,19,16,.45);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
+.pwmodal[hidden]{display:none}
+.pwcard{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:380px}
+.pwcard h3{margin:0 0 12px;font-size:17px}
+.pwbtns{display:flex;gap:8px;margin-top:12px}
+.kw-credit{margin:14px 0 4px;text-align:center;font-size:11.5px;opacity:.6}
+.kw-credit a{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none}
+.kw-credit img{width:13px;height:13px;opacity:.85}
+</style>
+<style id="fzbrand">
+.login{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;overflow:hidden}
+.login-card{position:relative;z-index:2;width:90%;max-width:420px;margin:0 auto;box-shadow:0 26px 60px -22px rgba(0,0,0,.35),0 2px 0 rgba(255,255,255,.6) inset}
+@media (min-width:768px){.login-card{width:420px}}
+/* شاشة الدخول: من غير سطور زايدة + كريديت كواليس تحت */
+.login-card h1,.login-sub,.login-note{display:none!important}
+.fz-login-foot{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:16px;
+  font-size:11px;line-height:1.6;opacity:.72;color:var(--kw-text,#141210)}
+.fz-login-foot img{width:14px;height:14px;opacity:.9;display:block}
+.fz-login-foot a{color:inherit;text-decoration:none;font-weight:800;border-bottom:1px dotted currentColor}
+/* منع الزوم + سكرول عادي */
+html,body{-webkit-text-size-adjust:100%;touch-action:manipulation}
+input,textarea,select{font-size:16px!important}
+button,a,.ic,.btn,.card,.tab{touch-action:manipulation}
+/* هيدر شاشة المحل: صف واحد مرتب، لوجو محدد الحجم، مفيش تراكب ولا نص متقطع */
+.top{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto}
+.brand>div{min-width:0}
+.brand .logo{width:40px;height:40px;min-width:40px;flex:none;display:grid;place-items:center;overflow:hidden;
+  border-radius:12px;background:#fff;padding:3px;box-sizing:border-box}
+.brand .logo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:9px}
+.brand b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw;line-height:1.2}
+.brand small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw;line-height:1.3}
+.kw-mark{flex:none}
+.top-actions{display:flex;align-items:center;gap:6px;margin-inline-start:auto;flex:none}
+.top-actions .ic{white-space:nowrap;flex:none}
+@media (max-width:420px){
+  .top{gap:6px;padding-inline:10px}
+  .brand{gap:8px;flex:1 1 auto;min-width:0}
+  .brand .logo{width:34px;height:34px;min-width:34px;border-radius:10px}
+  .brand b{font-size:13.5px;max-width:none}
+  .brand small{font-size:10px;max-width:none}
+  .kw-mark{display:none!important}
+  .top-actions{gap:4px;flex:0 0 auto}
+  .top-actions .ic{font-size:11px;padding:0 6px;height:30px}
+  .live{font-size:10.5px;padding:0 7px;height:30px}
+}
+.login-logo{background:#fff;padding:6px;box-sizing:border-box;overflow:hidden}
+.login-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.fz-name{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  letter-spacing:.01em;word-spacing:.12em;font-size:21px;line-height:1.05;margin:10px 0 2px;color:var(--ink,#111);
+  -webkit-text-stroke:.5px currentColor}
+.fz-tag{font-size:11px;letter-spacing:.22em;color:#C8892A;margin:0 0 14px;font-weight:700}
+</style>
+<style id="fzdark">
+/* الوضع الغامق: نفس الهوية بالعكس — كريمي/برقوقي بقوا سطح غامق ونص فاتح */
+html[data-kw-theme="dark"]{
+  /* brand.js بيحط الباليت inline على <html>، فالغامق لازم يغلبها بـ!important */
+  --kw-cream:#141210!important; --kw-paper:#1E1B17!important; --kw-plum:#F4EADA!important;
+  --kw-line:rgba(244,234,218,.15)!important; --kw-muted:#AC9F89!important;
+  --kw-wine:#D6A93D!important; --kw-amber:#E9B45B!important;
+  --kw-success:#6FBF93!important; --kw-danger:#F08A7A!important;
+  color-scheme:dark;
+}
+html[data-kw-theme="dark"] .top{background:rgba(20,18,16,.97);border-bottom-color:rgba(214,169,61,.18);color:#F4EADA}
+html[data-kw-theme="dark"] .top .ic{color:#F4EADA;border-color:rgba(244,234,218,.18);background:rgba(244,234,218,.06)}
+html[data-kw-theme="dark"] .tabs{background:rgba(20,18,16,.94)}
+html[data-kw-theme="dark"] .adm-tabs2{background:rgba(20,18,16,.96)}
+html[data-kw-theme="dark"] .card[data-oid]{color:#F4EADA}
+html[data-kw-theme="dark"] .col-body:empty::after{background:rgba(255,255,255,.03)}
+html[data-kw-theme="dark"] .search,
+html[data-kw-theme="dark"] .ed-hours input[type=time],
+html[data-kw-theme="dark"] .ed-row-item .ed-desc,
+html[data-kw-theme="dark"] .u-f input,
+html[data-kw-theme="dark"] .u-f select,
+html[data-kw-theme="dark"] .st-name,
+html[data-kw-theme="dark"] .pwcard{background:#151311;color:#F4EADA;border-color:rgba(244,234,218,.18)}
+html[data-kw-theme="dark"] .login{background:radial-gradient(120% 80% at 50% 0%,#1B1916 0%,#141210 60%)}
+html[data-kw-theme="dark"] .login::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:url("../assets/brand/svg/kawalis-icon-mono.svg");background-repeat:repeat;background-size:96px 96px;
+  opacity:.055;filter:sepia(1) saturate(6) hue-rotate(3deg) brightness(1.25)}
+html[data-kw-theme="dark"] .login::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(214,169,61,.10) 0%,rgba(20,18,16,0) 55%)}
+html[data-kw-theme="dark"] .login-card{background:#1E1B17;border-color:rgba(214,169,61,.22);
+  box-shadow:0 26px 60px -22px rgba(0,0,0,.85),inset 0 2px 0 rgba(214,169,61,.35)}
+html[data-kw-theme="dark"] .fz-login-foot{color:#AC9F89}
+html[data-kw-theme="dark"] .fz-login-foot img,html[data-kw-theme="dark"] .kw-credit img{filter:brightness(0) invert(1);opacity:.7}
+html[data-kw-theme="dark"] .fz-name{color:#F4EADA}
+html[data-kw-theme="dark"] .fz-tag{color:#E9B45B}
+html[data-kw-theme="dark"] .shop-tips{background:rgba(233,161,59,.1);border-color:rgba(233,161,59,.4);color:#F4EADA}
+html[data-kw-theme="dark"] .net-bar{background:rgba(233,161,59,.14);border-color:rgba(233,161,59,.45);color:#F4EADA}
+html[data-kw-theme="dark"] .net-line{color:rgba(244,234,218,.38)}
+html[data-kw-theme="dark"] .c-cust a{border-bottom-color:rgba(244,234,218,.3)}
+html[data-kw-theme="dark"] .c-stage.s-preparing,html[data-kw-theme="dark"] .u-role.r-cashier{color:#E9B45B}
+html[data-kw-theme="dark"] .u-role.r-menu{color:#9FB4EE}
+html[data-kw-theme="dark"] .u-role.r-reports{color:#C9A6E6}
+html[data-kw-theme="dark"] .u-av{background:rgba(244,234,218,.08)}
+html[data-kw-theme="dark"] .cust .av{background:rgba(214,169,61,.14)}
+html[data-kw-theme="dark"] .acc-or::before,html[data-kw-theme="dark"] .acc-or::after{background:rgba(244,234,218,.12)}
+html[data-kw-theme="dark"] .btn.ghost{background:#1E1B17;color:#F4EADA;border-color:rgba(244,234,218,.2)}
+html[data-kw-theme="dark"] .empty-board b{color:#F4EADA}
+/* زرار التبديل */
+.kw-theme-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;padding:0;
+  border-radius:10px;border:1px solid rgba(244,234,218,.18);background:rgba(244,234,218,.06);color:inherit;cursor:pointer}
+.kw-theme-btn svg{width:17px;height:17px;display:block}
+#btnTheme{color:#D6A93D;margin-inline-end:2px}
+#loginTheme{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:6;
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(244,234,218,.22);
+  background:rgba(20,18,16,.35);color:#D6A93D;backdrop-filter:blur(6px)}
+html[data-kw-theme="light"] #loginTheme{background:rgba(255,255,255,.75);border-color:rgba(20,18,16,.14);color:#7A5A12}
+@media (max-width:420px){.kw-theme-btn{width:30px;height:30px;border-radius:9px}.kw-theme-btn svg{width:15px;height:15px}}
+/* كارت الأوردر: إطار دهبي رفيع وخلفية خفيفة — في الوضعين */
+.card[data-oid]{border:1px solid rgba(214,169,61,.55)!important;
+  background:color-mix(in srgb, #D6A93D 6%, var(--kw-paper))!important}
+.card[data-oid].new{border-color:#D6A93D!important;
+  background:color-mix(in srgb, #D6A93D 11%, var(--kw-paper))!important;
+  box-shadow:0 0 0 1px rgba(214,169,61,.18)!important}
+.card[data-oid] .c-head{border-bottom:1px dashed rgba(214,169,61,.5)!important}
+/* مفيش اهتزاز في كارت الأوردر: وقّفنا أنيميشن الدخول والفلاش (بيعيدوا الرسم كل ثانية) */
+.card,.card[data-oid],.card.new,.card.stale,.card.flash{animation:none!important}
+.card.stale{box-shadow:0 0 0 2px rgba(214,169,61,.35),0 1px 2px rgba(23,19,16,.04)!important}
+/* شريط KAWALIS: ثابت تحت خالص، رفيع */
+.zio-card{position:fixed!important;left:0!important;right:0!important;bottom:0!important;margin:0!important;
+  border-radius:0!important;border:0!important;border-top:1px solid rgba(214,169,61,.35)!important;
+  padding:6px 12px!important;display:flex!important;align-items:center;justify-content:center;gap:10px;z-index:45;
+  background:color-mix(in srgb, var(--kw-paper) 96%, transparent)!important;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 -6px 18px -12px rgba(0,0,0,.4)!important}
+.zio-card .zc-t{font-size:9.5px!important;margin:0!important;line-height:1.2!important}
+.zio-card .zc-s{display:none!important}
+.zio-card .zc-a{margin:0!important;font-size:10.5px!important;border:0!important;padding:0!important;line-height:1.2!important}
+.zio-card .kw-credit{margin:0!important;font-size:10px!important;opacity:.7}
+.zio-card .kw-credit img{width:11px!important;height:11px!important}
+body{padding-bottom:46px!important}
+/* البورد: قايمة واحدة مضغوطة بعرض 900px بدل الأعمدة الواسعة */
+#board{display:block!important;max-width:900px;margin:0 auto}
+#board .col{display:block!important;width:auto!important;max-width:900px;margin:0 auto 14px}
+#board .col-body{display:block!important}
+#board .col-body .card{margin:0 0 8px}
+.card[data-oid]{cursor:pointer;padding:10px 12px!important}
+.card[data-oid] .c-items,.card[data-oid] .c-addr,.card[data-oid] .c-note,.card[data-oid] .c-by{display:none!important}
+.card[data-oid].kw-exp{padding:13px 14px!important}
+.card[data-oid].kw-exp .c-items,.card[data-oid].kw-exp .c-addr,.card[data-oid].kw-exp .c-note,.card[data-oid].kw-exp .c-by{display:block!important}
+.card[data-oid] .c-head{margin-bottom:5px}
+.card[data-oid].kw-exp .c-head{margin-bottom:10px}
+.card[data-oid]:not(.kw-exp) .c-cust{margin-bottom:2px}
+/* شاشة الإعدادات: هينتات + لوجو + ألوان + مواعيد */
+.fz-hint{margin:6px 0 0;font-size:11.5px;line-height:1.6;color:var(--kw-muted)}
+.fz-ro-v{display:flex;align-items:baseline;gap:8px;min-height:44px;padding:10px 12px;border:1px dashed var(--line);
+  border-radius:11px;background:var(--paper-2);font-weight:800;font-size:15px}
+.fz-ro-v span{font-size:11px;font-weight:600;color:var(--kw-muted)}
+.fz-sec{margin-top:10px}
+.fz-pick{width:100%;height:44px;margin-bottom:10px}
+.fz-mini{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--paper-2)}
+.fz-mini-logo{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none;padding:3px;box-sizing:border-box}
+.fz-mini-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.fz-mini-txt b{display:block;font-size:14px}
+.fz-mini-txt span{display:block;font-size:11px;color:var(--kw-muted)}
+.fz-modes{display:flex;gap:6px;margin-bottom:10px}
+.fz-mode{flex:1;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--kw-paper);font:inherit;
+  font-size:12.5px;font-weight:800;color:var(--kw-muted);cursor:pointer}
+.fz-mode.on{background:var(--ink);border-color:var(--ink);color:var(--kw-paper)}
+.fz-sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fz-swatch{width:34px;height:34px;border-radius:10px;border:2px solid transparent;box-shadow:0 0 0 1px rgba(23,19,16,.15);cursor:pointer;padding:0}
+.fz-swatch.on{border-color:#D6A93D;box-shadow:0 0 0 2px rgba(214,169,61,.45)}
+.fz-picker{width:46px;height:34px;padding:2px;border:1px solid var(--line);border-radius:10px;background:none}
+.fz-chip{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--kw-muted)}
+.fz-chip span{width:22px;height:22px;border-radius:7px;box-shadow:0 0 0 1px rgba(23,19,16,.15)}
+.fz-switch{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:800}
+.fz-same{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.fz-same input[type=time]{flex:1;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--kw-paper);padding:0 8px;font:inherit;font-size:13px}
+html[data-kw-theme="dark"] .fz-mode{background:#1E1B17;color:#AC9F89}
+html[data-kw-theme="dark"] .fz-mode.on{background:#F4EADA;border-color:#F4EADA;color:#141210}
+html[data-kw-theme="dark"] .fz-mini,html[data-kw-theme="dark"] .fz-ro-v{background:#151311;border-color:rgba(244,234,218,.18)}
+/* البورد: الأقسام التلاتة جنب بعض بسكرول أفقي + صف أوردر مضغوط */
+#board{display:flex!important;flex-direction:row!important;gap:12px;max-width:1120px;margin:0 auto;
+  overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;padding-bottom:10px}
+#board .col{flex:0 0 340px!important;width:340px!important;max-width:340px!important;margin:0!important;
+  scroll-snap-align:start;display:block!important}
+#board .col-body{display:block!important}
+@media (max-width:480px){#board .col{flex:0 0 86vw!important;width:86vw!important;max-width:86vw!important}}
+.card[data-oid]:not(.kw-exp){display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 10px!important;min-height:56px}
+.card[data-oid]:not(.kw-exp) .c-head{flex:1 1 auto;margin:0!important;border:0!important;padding:0!important;min-width:0}
+.card[data-oid]:not(.kw-exp) .c-cust{flex:0 1 auto;margin:0!important;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card[data-oid]:not(.kw-exp) .c-foot{display:none!important}
+.card[data-oid]:not(.kw-exp) .c-cust a{white-space:nowrap}
+/* ===== التقويم العربي ===== */
+.fzcal{position:fixed;inset:0;z-index:120;background:rgba(12,10,8,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.fzcal[hidden]{display:none!important}
+.fzcal-box{width:100%;max-width:360px;background:var(--kw-paper);border:1px solid var(--line);border-radius:18px;
+  padding:12px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);direction:rtl}
+.fzcal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.fzcal-top b{font-size:14px}
+.fzcal-top button{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--kw-paper);
+  color:var(--ink);font-size:17px;line-height:1;cursor:pointer}
+.fzcal-quick{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.fzcal-quick button{height:28px;padding:0 9px;border:1px solid var(--line);border-radius:99px;background:var(--kw-paper);
+  color:var(--kw-muted);font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.fzcal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:4px}
+.fzcal-dow span{text-align:center;font-size:10.5px;font-weight:800;color:var(--kw-muted);opacity:.85}
+.fzcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.fzcal-d,.fzcal-mut{height:38px;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink);
+  border-radius:9px;cursor:pointer;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.fzcal-d:hover{background:rgba(214,169,61,.16)}
+.fzcal-d.today{box-shadow:inset 0 0 0 1px rgba(214,169,61,.9)}
+.fzcal-d.in{background:rgba(214,169,61,.16)}
+.fzcal-d.from,.fzcal-d.to{background:var(--ink);color:var(--kw-paper)}
+.fzcal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:11.5px;color:var(--kw-muted)}
+.fzcal-ok{height:34px;padding:0 16px;border:0;border-radius:10px;background:var(--kw-amber);color:#141210;font:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
+html[data-kw-theme="dark"] .fzcal-box{background:#1E1B17;border-color:rgba(244,234,218,.2)}
+html[data-kw-theme="dark"] .fzcal-top button,html[data-kw-theme="dark"] .fzcal-quick button{background:#151311;border-color:rgba(244,234,218,.18);color:#F4EADA}
+html[data-kw-theme="dark"] .fzcal-d.from,html[data-kw-theme="dark"] .fzcal-d.to{background:#F4EADA;color:#141210}
+/* ===== الداشبورد ===== */
+.fzr-bar{display:flex;gap:8px;margin-bottom:10px}
+.fzr-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:42px;border:1px solid var(--line);
+  border-radius:12px;background:var(--kw-paper);color:var(--ink);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.fzr-x{height:42px;padding:0 14px;border:0;border-radius:12px;background:var(--ink);color:var(--kw-paper);
+  font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.fzr-x[disabled]{opacity:.6}
+.fzk{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+.fzbars{display:flex;align-items:flex-end;gap:6px;height:110px;overflow-x:auto;padding-top:18px}
+.fzb{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.fzb .b{width:100%;max-width:34px;background:linear-gradient(180deg,#D6A93D,#B5342A);border-radius:7px 7px 3px 3px;position:relative;min-height:6px}
+.fzb .b span{position:absolute;top:-16px;inset-inline:0;text-align:center;font-size:10.5px;font-weight:800;color:var(--ink)}
+.fzb .d{font-size:10px;color:var(--kw-muted);font-weight:700;white-space:nowrap}
+.fzrow{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:7px 0;border-top:1px dashed var(--line)}
+.fzrow:first-child{border-top:0}
+.fzrow .v{margin-inline-start:auto;font-weight:800}
+.fz-reason{font-size:11px;color:var(--kw-muted);background:rgba(181,52,42,.08);border-radius:7px;padding:2px 7px}
+.fz-badge{display:inline-block;min-width:18px;padding:0 6px;border-radius:99px;background:rgba(181,52,42,.12);
+  color:#B5342A;font-size:11px;line-height:18px;text-align:center;margin-inline-start:6px}
+/* الصلاحيات: تشيك بوكس بوصف قصير */
+#uFPerms{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+#uFPerms .chip.fz-perm{height:auto;min-height:0;padding:9px 10px;border-radius:11px;display:flex;align-items:flex-start;
+  gap:9px;text-align:start;white-space:normal;line-height:1.35;background:var(--kw-paper);border:1px solid var(--line);color:var(--ink)}
+#uFPerms .chip.fz-perm.on{border-color:rgba(214,169,61,.75);background:rgba(214,169,61,.10)}
+#uFPerms .fz-cb{width:19px;height:19px;flex:none;margin-top:1px;border-radius:6px;border:1.5px solid var(--line);
+  background:#fff;position:relative}
+#uFPerms .chip.fz-perm.on .fz-cb{background:#D6A93D;border-color:#D6A93D}
+#uFPerms .chip.fz-perm.on .fz-cb::after{content:"";position:absolute;inset-inline-start:5px;top:2px;width:5px;height:9px;
+  border:solid #141210;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#uFPerms .fz-perm-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+#uFPerms .fz-perm-t b{font-size:12.5px;font-weight:800;color:var(--ink)}
+#uFPerms .fz-perm-t small{font-size:10.5px;font-weight:600;color:var(--kw-muted);line-height:1.5}
+html[data-kw-theme="dark"] #uFPerms .chip.fz-perm{background:#1E1B17;border-color:rgba(244,234,218,.18)}
+html[data-kw-theme="dark"] #uFPerms .fz-cb{background:#151311;border-color:rgba(244,234,218,.28)}
+/* مفيش أي كلام عن النت أو النسخة المحفوظة */
+.net-bar,.net-line{display:none!important}
+/* «سجّل في السيستم» + شارة التسجيل */
+.fz-pos-btn{height:34px;padding:0 11px;border:1px solid rgba(214,169,61,.6);border-radius:10px;
+  background:rgba(214,169,61,.12);color:#8A6A16;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.fz-pos-btn.done{background:rgba(47,125,90,.12);border-color:rgba(47,125,90,.4);color:#2F7D5A}
+.fz-pos-badge{font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:rgba(23,19,16,.07);
+  color:var(--kw-muted);white-space:nowrap}
+.fz-pos-badge.ok{background:rgba(47,125,90,.14);color:#2F7D5A}
+html[data-kw-theme="dark"] .fz-pos-btn{color:#E9B45B}
+html[data-kw-theme="dark"] .fz-pos-btn.done{color:#7FD6A5;border-color:rgba(127,214,165,.4);background:rgba(47,125,90,.18)}
+html[data-kw-theme="dark"] .fz-pos-badge{background:rgba(244,234,218,.08);color:#AC9F89}
+html[data-kw-theme="dark"] .fz-pos-badge.ok{background:rgba(47,125,90,.22);color:#7FD6A5}
+/* اسم المستخدم + وقت السيرفر في الهيدر */
+.fz-clock{display:flex;flex-direction:column;line-height:1.15;margin-inline-end:4px;text-align:start;max-width:34vw}
+.fz-clock b{font-size:11px;font-weight:800;color:var(--kw-paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fz-clock span{font-size:9.5px;opacity:.62;color:var(--kw-paper);white-space:nowrap}
+@media (max-width:420px){.fz-clock{max-width:26vw}.fz-clock b{font-size:10px}.fz-clock span{font-size:9px}}
+/* شريط الشفت: رقمين وبس */
+.fz-shift{font-size:12px;font-weight:800;color:var(--ink)}
+#shiftLine{padding:8px 12px!important;font-size:12px!important}
+/* ===== بورد بالحالات: سويتشر + قايمة ===== */
+#fzBoard{max-width:900px;margin:0 auto}
+.fz-sw{display:flex;gap:4px;background:var(--kw-cream);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 12px;overflow:auto}
+.fz-sw button{flex:1 0 auto;height:38px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--kw-muted);
+  font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.fz-sw button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(23,19,16,.14)}
+.fz-sw button b{display:inline-block;min-width:17px;margin-inline-start:4px;border-radius:99px;background:rgba(214,169,61,.22);
+  color:#8A6A16;font-size:10.5px;line-height:17px;text-align:center;padding:0 4px}
+.fz-list{display:flex;flex-direction:column;gap:8px}
+.fz-card{background:var(--card);border:1px solid rgba(214,169,61,.45);border-radius:12px;padding:9px 11px;cursor:pointer}
+.fz-card.isnew{border-color:#D6A93D;background:color-mix(in srgb,#D6A93D 9%,var(--kw-paper))}
+.fz-r1{display:flex;align-items:center;gap:8px}
+.fz-no{font-size:13px}
+.fz-time{font-size:11px;color:var(--kw-muted)}
+.fz-st{margin-inline-start:auto;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(23,19,16,.06);color:var(--kw-muted)}
+.fz-st.st-new{background:rgba(214,169,61,.18);color:#8A6A16}
+.fz-st.st-prep{background:rgba(184,121,31,.14);color:#8a5f10}
+.fz-st.st-road{background:rgba(60,90,160,.14);color:#3b5aa0}
+.fz-st.st-done{background:rgba(47,125,90,.14);color:#2F7D5A}
+.fz-st.st-cancelled{background:rgba(181,52,42,.12);color:#B5342A}
+.fz-r2{display:flex;align-items:center;gap:8px;margin-top:3px;font-size:12.5px}
+.fz-ph{color:var(--kw-muted);text-decoration:none;font-size:11.5px;direction:ltr}
+.fz-tot{margin-inline-start:auto;font-weight:900;font-size:13px}
+.fz-more{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(214,169,61,.4)}
+.fz-card.open .fz-more{display:block}
+.fz-line{display:flex;gap:8px;font-size:12px;margin-bottom:4px}
+.fz-line span{color:var(--kw-muted);min-width:52px}
+.fz-items{list-style:none;margin:8px 0;padding:8px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.fz-items li{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:3px 0}
+.fz-items small{color:var(--kw-muted);font-size:11px}
+.fz-note{font-size:12px;background:rgba(233,161,59,.12);border-radius:8px;padding:6px 9px;margin:6px 0}
+.fz-shopnote{margin:8px 0}
+.fz-shopnote label{display:block;font-size:11px;font-weight:800;color:var(--kw-muted);margin-bottom:4px}
+.fz-shopnote textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--kw-paper);color:var(--ink);
+  font:inherit;font-size:12.5px;padding:7px 9px;resize:vertical;margin-bottom:6px}
+.fz-cx{font-size:11.5px;background:rgba(181,52,42,.08);border-radius:8px;padding:7px 9px;margin:8px 0;color:#8a2b20}
+.fz-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fz-a{height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--kw-paper);color:var(--ink);
+  font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.fz-a.primary{background:var(--ink);border-color:var(--ink);color:var(--kw-paper)}
+.fz-a.ghost{background:transparent}
+.fz-empty{text-align:center;color:var(--kw-muted);font-size:13px;padding:30px 0}
+.fz-cx-modal{position:fixed;inset:0;z-index:130;background:rgba(12,10,8,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.fz-cx-box{width:100%;max-width:380px;background:var(--kw-paper);border-radius:16px;padding:14px;direction:rtl}
+.fz-cx-box h3{margin:0 0 10px;font-size:15px}
+.fz-cx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fz-cx-chip{height:32px;padding:0 11px;border:1px solid var(--line);border-radius:99px;background:var(--kw-paper);color:var(--kw-muted);
+  font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.fz-cx-chip.on{background:rgba(214,169,61,.18);border-color:#D6A93D;color:#8A6A16}
+.fz-cx-in{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--kw-paper);color:var(--ink);
+  font:inherit;font-size:13px;padding:0 11px;margin-bottom:10px}
+.fz-cx-acts{display:flex;gap:8px}
+html[data-kw-theme="dark"] .fz-sw{background:#151311;border-color:rgba(244,234,218,.14)}
+html[data-kw-theme="dark"] .fz-sw button.on{background:#2A2621;color:#F4EADA}
+html[data-kw-theme="dark"] .fz-card{background:#1E1B17;border-color:rgba(214,169,61,.4)}
+html[data-kw-theme="dark"] .fz-card.isnew{background:color-mix(in srgb,#D6A93D 12%,#1E1B17)}
+html[data-kw-theme="dark"] .fz-cx-box{background:#1E1B17}
+html[data-kw-theme="dark"] .fz-a{background:#151311;border-color:rgba(244,234,218,.18);color:#F4EADA}
+html[data-kw-theme="dark"] .fz-a.primary{background:#F4EADA;border-color:#F4EADA;color:#141210}
+html[data-kw-theme="dark"] .fz-shopnote textarea,html[data-kw-theme="dark"] .fz-cx-in,html[data-kw-theme="dark"] .fz-cx-chip{background:#151311;border-color:rgba(244,234,218,.18);color:#F4EADA}
+.fz-pend{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:800;
+  background:rgba(214,169,61,.18);color:#8A6410;border:1px solid rgba(214,169,61,.55)}
+.fz-pendbar{margin:0 0 10px;padding:8px 10px;border-radius:10px;font-size:11.5px;font-weight:700;line-height:1.5;
+  background:rgba(214,169,61,.14);border:1px dashed rgba(214,169,61,.65);color:#7A5A0E}
+.fz-pendbar[hidden]{display:none}
+html[data-kw-theme="dark"] .fz-pend{color:#F0D68C;background:rgba(214,169,61,.2)}
+html[data-kw-theme="dark"] .fz-pendbar{color:#F0D68C;background:rgba(214,169,61,.14)}
+.fz-disc{margin-top:2px;font-size:11.5px;font-weight:800;color:#2E7D32}
+.fz-codes{margin:6px 0 10px}
+.fz-ctable{display:grid;gap:6px}
+.fz-chead,.fz-crow{display:grid;grid-template-columns:1.5fr .8fr .7fr 1fr;gap:6px;align-items:center;font-size:12px}
+.fz-chead{font-weight:800;color:var(--kw-muted);font-size:11px}
+.fz-crow{border-top:1px dashed var(--line);padding-top:6px}
+.fz-cacts{display:flex;gap:8px}
+.fz-cacts button{font-size:11px;font-weight:800;color:#B07C12;background:none;border:0;padding:0;cursor:pointer}
+.fz-cform{margin-top:8px;border:1px dashed var(--line);border-radius:12px;padding:10px}
+.fz-cform .ed-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center;min-width:0}
+.fz-cform .ed-row>*{min-width:0;max-width:100%}
+.fz-cform input[type=date]{flex:1 1 120px}
+.fz-cform input,.fz-cform select{flex:1;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--kw-paper);color:var(--ink);padding:0 10px;font-size:13px}
+.fz-cbtns{display:flex;gap:8px}
+.fz-first{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.fz-first-h{font-weight:800;font-size:13px;margin-bottom:8px}
+.fz-first-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;min-width:0}
+.fz-first-row input,.fz-first-row select{flex:1;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--kw-paper);color:var(--ink);padding:0 10px;font-size:13px}
+.fz-off{color:#B3261E;font-weight:800;font-size:10px}
+.fz-dl{font-size:11px;color:var(--kw-muted);white-space:nowrap}
+html[data-kw-theme="dark"] .fz-cform input,html[data-kw-theme="dark"] .fz-cform select,html[data-kw-theme="dark"] .fz-first-row input,html[data-kw-theme="dark"] .fz-first-row select{background:#151311;color:#F4EADA;border-color:rgba(244,234,218,.18)}
+html[data-kw-theme="dark"] .fz-disc{color:#7BD88F}
+.fz-offbar{margin:0 0 10px;padding:8px 10px;border-radius:10px;font-size:11.5px;font-weight:800;line-height:1.5;
+  background:rgba(179,38,30,.12);border:1px dashed rgba(179,38,30,.5);color:#8E1F19}
+#live.fz-off{color:#B3261E}
+html[data-kw-theme="dark"] .fz-offbar{background:rgba(179,38,30,.18);color:#FFB4AB;border-color:rgba(255,180,171,.4)}
+.fzhours{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:6px;overflow:hidden}
+.fzh{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.fzh .b{width:100%;max-width:16px;background:color-mix(in srgb, var(--kw-amber) 55%, transparent);border-radius:3px 3px 0 0;
+  display:flex;align-items:flex-start;justify-content:center}
+.fzh .b span{font-size:8.5px;font-weight:800;color:var(--ink);margin-top:-12px}
+.fzh .d{font-size:8px;color:var(--kw-muted);margin-top:3px;height:10px}
+html[data-kw-theme="dark"] .fzh .b{background:rgba(214,169,61,.55)}
+.fz-bklist{display:grid;gap:6px;margin:6px 0 10px}
+.fz-bkrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:6px;font-size:12.5px;min-width:0}
+.fz-bkrow>div{min-width:0;flex:1 1 auto}
+.fz-bkrow small{overflow-wrap:anywhere}
+.fz-bkrow b{display:block;font-size:13px}
+.fz-bkrow small{color:var(--kw-muted);font-size:11px}
+.fz-bkrow button{height:32px;padding:0 12px;border-radius:9px;border:1px solid rgba(214,169,61,.6);background:rgba(214,169,61,.15);color:var(--ink);font-size:11.5px;font-weight:800}
+.fz-line select{height:32px;border-radius:8px;border:1px solid var(--line);background:var(--kw-paper);color:var(--ink);font-size:12px;padding:0 8px;max-width:150px}
+html[data-kw-theme="dark"] .fz-line select{background:#151311;color:#F4EADA;border-color:rgba(244,234,218,.18)}
+.fz-sched{margin-top:2px;font-size:11.5px;font-weight:800;color:#8A6410}
+html[data-kw-theme="dark"] .fz-sched{color:#F0D68C}
+/* تغيير كلمة السر اتنقل جوه الإعدادات */
+.top-actions #btnPw{display:none!important}
+</style>
+<style id="fzsubcss">
+#fzSubOv{position:fixed;inset:0;z-index:10001;background:#141210;display:none;align-items:center;justify-content:center;padding:18px}
+#fzSubOv.on{display:flex}
+#fzSubCard{background:#1E1B17;border:1px solid rgba(214,169,61,.5);border-radius:18px;padding:22px 18px;max-width:360px;width:100%;text-align:center;color:#F4EADA}
+.fz-sub-ic{width:52px;height:52px;border-radius:50%;background:rgba(226,86,74,.18);color:#FF9A8F;border:2px solid #E2564A;
+  display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;margin:0 auto 12px}
+#fzSubCard h2{margin:0 0 8px;font-size:20px;font-weight:900}
+#fzSubCard p{margin:0 0 16px;font-size:13px;line-height:1.7;color:#B9AC98}
+.fz-sub-b{display:block;height:46px;line-height:46px;border-radius:12px;background:#D6A93D;color:#141210;font-weight:900;font-size:14px;text-decoration:none;margin-bottom:8px}
+.fz-sub-b.ghost{background:transparent;border:1px solid rgba(244,234,218,.3);color:#F4EADA;line-height:44px}
+.fz-sub-x{margin-top:6px;background:none;border:0;color:#8B8073;font-size:12px;text-decoration:underline}
+</style>
+<style id="fzkitchencss">
+#fzkBtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--kw-muted);
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+#fzKitchen{position:fixed;inset:0;z-index:9997;background:#141210;color:#F4EADA;display:none;flex-direction:column}
+#fzKitchen.on{display:flex}
+body.fzk-lock{overflow:hidden}
+.fzk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(244,234,218,.14)}
+.fzk-top b{font-size:19px;font-weight:900}
+.fzk-top span{font-size:12px;color:#B9AC98;margin-inline-start:6px}
+#fzkClose{height:40px;padding:0 16px;border-radius:12px;background:#F4EADA;color:#141210;font-weight:900;font-size:13px}
+.fzk-grid{flex:1;overflow:auto;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-content:start}
+.fzk-card{background:#1E1B17;border:1px solid rgba(214,169,61,.45);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.fzk-card.late{border-color:#E2564A;box-shadow:0 0 0 2px rgba(226,86,74,.35) inset}
+.fzk-h{display:flex;align-items:baseline;justify-content:space-between}
+.fzk-no{font-size:30px;font-weight:900;letter-spacing:1px}
+.fzk-min{font-size:13px;font-weight:800;color:#B9AC98}
+.fzk-card.late .fzk-min{color:#FF9A8F}
+.fzk-items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fzk-items li{font-size:17px;font-weight:800;line-height:1.35}
+.fzk-items li b{font-weight:900}
+.fzk-items li i{display:block;font-style:normal;font-size:12px;font-weight:500;color:#B9AC98;margin-inline-start:22px}
+.fzk-note{font-size:13px;font-weight:700;background:rgba(214,169,61,.14);border:1px dashed rgba(214,169,61,.5);border-radius:10px;padding:7px 9px}
+.fzk-note.shop{background:rgba(244,234,218,.08);border-color:rgba(244,234,218,.3)}
+.fzk-done{margin-top:auto;height:46px;border-radius:12px;background:#D6A93D;color:#141210;font-size:15px;font-weight:900}
+.fzk-done[disabled]{opacity:.6}
+.fzk-empty{padding:40px 10px;text-align:center;color:#B9AC98;font-size:14px;grid-column:1/-1}
+</style>
+<style id="fzblockcss">
+#fzBlkBtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--kw-muted);
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+#fzBlkOv{position:fixed;inset:0;z-index:9998;background:rgba(20,18,16,.6);display:none;align-items:center;justify-content:center;padding:16px}
+#fzBlkOv.on{display:flex}
+#fzBlkCard{background:var(--card);color:var(--ink);width:100%;max-width:360px;max-height:86vh;overflow:auto;border-radius:16px;border:1px solid rgba(214,169,61,.5);padding:14px}
+#fzBlkCard h3{margin:0 0 6px;font-size:15px;font-weight:800}
+.fz-blh{margin:0 0 10px;font-size:11.5px;color:var(--kw-muted);line-height:1.5}
+.fz-blrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.fz-blrow b{font-size:13.5px;display:block}
+.fz-blrow small{font-size:11px;color:var(--kw-muted);display:block;margin-top:2px}
+.fz-blrow button{height:32px;padding:0 12px;border-radius:9px;border:1px solid rgba(214,169,61,.6);background:rgba(214,169,61,.15);color:var(--ink);font-size:11.5px;font-weight:800}
+.fz-old{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:800;
+  background:rgba(46,125,50,.14);color:#2E7D32;border:1px solid rgba(46,125,50,.35)}
+#fzBlkClose{background:#D6A93D;border-color:#D6A93D;color:#141210}
+html[data-kw-theme="dark"] #fzBlkCard{background:#1E1B17}
+html[data-kw-theme="dark"] .fz-old{background:rgba(123,216,143,.16);color:#7BD88F;border-color:rgba(123,216,143,.35)}
+</style>
+<style id="fzprintcss">
+#fzPrintBtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--kw-muted);
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+#fzPrintOv{position:fixed;inset:0;z-index:9998;background:rgba(20,18,16,.6);display:none;align-items:center;justify-content:center;padding:16px}
+#fzPrintOv.on{display:flex}
+#fzPrintCard{background:var(--card);color:var(--ink);width:100%;max-width:340px;max-height:88vh;overflow:auto;border-radius:16px;border:1px solid rgba(214,169,61,.5);padding:14px 14px 10px}
+#fzPrintCard h3{margin:0 0 8px;font-size:15px;font-weight:800}
+#fzPrintCard .fz-ph{margin:10px 0 2px;font-size:11.5px;font-weight:800;color:var(--kw-muted)}
+#fzPrintCard select{height:34px;border-radius:9px;border:1px solid var(--line);background:var(--kw-paper);color:var(--ink);padding:0 8px;font-size:12.5px}
+#pClose{background:#D6A93D;border-color:#D6A93D;color:#141210}
+html[data-kw-theme="dark"] #fzPrintCard{background:#1E1B17}
+html[data-kw-theme="dark"] #fzPrintCard select{background:#151311;color:#F4EADA;border-color:rgba(244,234,218,.18)}
+html[data-kw-theme="dark"] #pClose{background:#F4EADA;color:#141210}
+</style>
+<style id="fznotifcss">
+#fzNotifBtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--kw-muted);
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+#fzNotifBtn:hover{color:var(--ink)}
+#fzNotifOv{position:fixed;inset:0;z-index:9998;background:rgba(20,18,16,.6);display:none;align-items:center;justify-content:center;padding:16px}
+#fzNotifOv.on{display:flex}
+#fzNotifCard{background:var(--card);color:var(--ink);width:100%;max-width:340px;border-radius:16px;border:1px solid rgba(214,169,61,.5);padding:14px 14px 10px}
+#fzNotifCard h3{margin:0 0 10px;font-size:15px;font-weight:800}
+.fz-nr{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.fz-nr input{width:20px;height:20px;accent-color:#D6A93D}
+.fz-nf{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.fz-nf input[type=range]{width:120px;accent-color:#D6A93D}
+.fz-nf input[type=number]{height:32px;border-radius:8px;border:1px solid var(--line);background:var(--kw-paper);color:var(--ink);padding:0 8px;text-align:center}
+.fz-nb{display:flex;gap:8px;margin-top:10px}
+.fz-nb button{flex:1;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--kw-cream);color:var(--ink);font-size:12.5px;font-weight:800}
+#nClose{background:#D6A93D;border-color:#D6A93D;color:#141210}
+body.fz-flash{animation:fzflash .4s ease-in-out 4}
+@keyframes fzflash{0%,100%{box-shadow:inset 0 0 0 0 rgba(214,169,61,0)}50%{box-shadow:inset 0 0 0 6px rgba(214,169,61,.85)}}
+html[data-kw-theme="dark"] #fzNotifCard{background:#1E1B17}
+html[data-kw-theme="dark"] .fz-nf input[type=number]{background:#151311;color:#F4EADA;border-color:rgba(244,234,218,.18)}
+html[data-kw-theme="dark"] .fz-nb button{background:#151311;color:#F4EADA;border-color:rgba(244,234,218,.18)}
+html[data-kw-theme="dark"] #nClose{background:#F4EADA;color:#141210}
+</style>
+<style id="fzmenucss">
+#admMenu .tools{flex-wrap:wrap}
+#fzMenuBtn{order:9;flex:1 1 100%;height:40px;border-radius:11px;border:1px dashed rgba(214,169,61,.65);
+  background:rgba(214,169,61,.10);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+#board,#emptyBoard,#shiftLine{display:none !important}
+#fzMenuOv{position:fixed;inset:0;z-index:9997;background:rgba(20,18,16,.62);display:none;align-items:center;justify-content:center;padding:16px}
+#fzMenuOv.on{display:flex}
+#fzMenuCard{background:var(--card);color:var(--ink);width:100%;max-width:420px;max-height:88vh;overflow:auto;border-radius:16px;border:1px solid rgba(214,169,61,.5);padding:14px}
+.fz-mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.fz-mh b{font-size:15px;font-weight:900}
+#fzMenuClose{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px}
+.fz-mhint{font-size:11.5px;color:var(--kw-muted);line-height:1.7;margin:0 0 8px}
+.fz-mtitle{font-size:16px;font-weight:900;margin:2px 0 6px}
+.fz-msec{font-size:12px;font-weight:900;color:var(--kw-muted);margin:12px 0 6px}
+.fz-mbtn{width:100%;height:42px;border-radius:11px;border:0;background:var(--brand);color:var(--kw-cream,#fff);font:inherit;font-size:13px;font-weight:900;cursor:pointer}
+.fz-mbtn.ghost{background:transparent;border:1px dashed var(--line);color:var(--ink)}
+.fz-mback{background:none;border:0;color:var(--kw-muted);font:inherit;font-size:12px;font-weight:800;padding:0 0 8px;cursor:pointer}
+.fz-minp{width:100%;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--kw-paper);color:var(--ink);padding:0 10px;font:inherit;font-size:13px;min-width:0}
+.fz-sz{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.fz-sz .szname,.fz-sz .adname{flex:1}
+.fz-sz .szprice,.fz-sz .adprice{width:82px;flex:0 0 auto;text-align:center;font-weight:800}
+.fz-szdel{width:32px;height:32px;flex:0 0 auto;border:0;border-radius:9px;background:rgba(181,52,42,.08);color:#B5342A;font-weight:800;cursor:pointer}
+.fz-mrow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:start;padding:9px 10px;margin-bottom:6px;
+  border-radius:11px;border:1px solid var(--line);background:var(--kw-paper);color:var(--ink);font:inherit;cursor:pointer}
+.fz-mrow.on{border-color:rgba(214,169,61,.75);background:rgba(214,169,61,.10)}
+.fz-mrow b{display:block;font-size:13px}
+.fz-mrow small{display:block;font-size:11px;color:var(--kw-muted);margin-top:2px}
+.fz-mgo{color:var(--kw-muted);font-weight:900}
+.fz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.fz-chip{height:34px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.fz-chip.on{border-color:rgba(214,169,61,.8);background:rgba(214,169,61,.18)}
+.fz-macts{margin-top:14px}
+html[data-kw-theme="dark"] .fz-minp,html[data-kw-theme="dark"] .fz-mrow{background:#151311;color:#F4EADA;border-color:rgba(244,234,218,.18)}
+html[data-kw-theme="dark"] #fzMenuCard{background:#1E1B17}
+</style>
+<style id="kwfixbrand">.brand b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;line-height:1.2!important}.brand small{max-width:none!important;white-space:normal!important}</style></head>
+<body>
+
+<!-- ============ تسجيل دخول المحل ============ -->
+<div class="login" id="login">
+  <div class="login-card">
+    <div class="login-logo" id="loginLogo"><img src="img/logo.jpg" alt="ركنة كافيه"></div>
+    <p class="fz-name">ركنة كافيه</p><p class="fz-tag">منطقة أكل</p>
+    <h1>شاشة المحل</h1>
+    <p class="login-sub">ادخل باسم المستخدم وكلمة السر</p>
+
+    <div class="lf">
+      <label for="uUser">اسم المستخدم</label>
+      <input id="uUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="admin">
+    </div>
+    <div class="lf">
+      <label for="uPass">كلمة السر</label>
+      <input id="uPass" type="password" autocomplete="current-password" placeholder="••••••">
+    </div>
+    <button class="btn primary" id="uBtn" type="button">دخول</button>
+    <p class="login-err" id="uErr"></p>
+    <p class="login-note">كل واحد بيدخل بحسابه، وبيشوف اللي دوره بيسمح بيه بس.</p>
+  </div>
+</div>
+
+<!-- تغيير كلمة السر -->
+<div class="pwmodal" id="pwModal" hidden>
+  <div class="pwcard">
+    <h3>تغيير كلمة السر</h3>
+    <div class="lf"><label for="pwOld">كلمة السر الحالية</label><input id="pwOld" type="password" autocomplete="current-password"></div>
+    <div class="lf"><label for="pwNew">كلمة السر الجديدة (6 حروف على الأقل)</label><input id="pwNew" type="password" autocomplete="new-password"></div>
+    <div class="lf"><label for="pwNew2">اكتبها تاني</label><input id="pwNew2" type="password" autocomplete="new-password"></div>
+    <p class="login-err" id="pwErr"></p>
+    <div class="pwbtns">
+      <button class="btn primary" id="pwSave" type="button">حفظ</button>
+      <button class="btn" id="pwCancel" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ التطبيق ============ -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" id="logo">ن</span>
+      <div>
+        <b id="shopName">—</b>
+        <small>شاشة الطلبات · <span id="whoTag">—</span></small>
+      </div>
+    </div>
+    <span class="kw-mark"><img class="kw-icon" src="../assets/brand/svg/kawalis-icon-reverse.svg" alt="KAWALIS" height="22"><b class="kw-lat">KAWALIS</b></span><div class="top-actions">
+      <span class="live" id="live"><i></i><span>متصل</span></span>
+      <button class="ic" id="btnSound" title="صوت التنبيه" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>
+      </button>
+      <button class="ic" id="btnPw" title="تغيير كلمة السر">كلمة السر</button>
+      <button class="ic" id="btnOut" title="خروج">خروج</button>
+    </div>
+  </header>
+
+  <div class="shop-tips" id="shopTips" hidden>
+    <div class="st-h"><b>أول مرة معاك؟ 3 حاجات تخصك</b><button type="button" id="shopTipsX" aria-label="إغلاق">✕</button></div>
+    <ul>
+      <li>الطلبات بتنزل لوحدها على الشاشة دي، ومعاها صوت — مش محتاج تحدّث.</li>
+      <li>كل طلب ليه زرار <b>«التالي: …»</b> بينقله للمرحلة اللي بعدها باسمها.</li>
+      <li>الإدارة فيها: القايمة والأسعار · الإعدادات (مواعيد وحد أدنى) · المراحل · المستخدمين.</li>
+    </ul>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="on" data-tab="board">الطلبات <b class="cnt" id="cntOpen" hidden>0</b></button>
+    <button data-tab="dash">الداشبورد</button>
+    <button data-tab="crm">العملاء</button>
+    <button data-tab="hist">الهيستوري</button>
+    <button data-tab="admin">الإدارة</button>
+  </nav>
+
+  <main>
+    <!-- الطلبات -->
+    <section class="tab-pane on" id="pane-board">
+      <div class="shift" id="shiftLine" hidden></div>
+      <div class="stale-bar" id="staleBar" hidden></div>
+      <div class="board" id="board">
+        <div class="col" data-col="new">
+          <div class="col-h"><span class="dot new"></span> جديد <b class="n" id="nNew">0</b></div>
+          <div class="col-body" id="colNew"></div>
+        </div>
+        <div class="col" data-col="preparing">
+          <div class="col-h"><span class="dot prep"></span> بيتعمل <b class="n" id="nPrep">0</b></div>
+          <div class="col-body" id="colPrep"></div>
+        </div>
+        <div class="col" data-col="done">
+          <div class="col-h"><span class="dot done"></span> تم النهاردة <b class="n" id="nDone">0</b></div>
+          <div class="col-body" id="colDone"></div>
+        </div>
+      </div>
+      <div class="empty-board" id="emptyBoard" hidden>
+        <div class="eb-ic">🔔</div>
+        <b>مفيش طلبات جديدة دلوقتي</b>
+        <span>الشاشة دي هتزن لوحدها أول ما طلب يوصل</span>
+      </div>
+    </section>
+
+    <!-- الداشبورد -->
+    <section class="tab-pane" id="pane-dash">
+      <div class="kpis" id="kpis"></div>
+      <div class="panel">
+        <div class="panel-h">آخر 7 أيام</div>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="two">
+        <div class="panel">
+          <div class="panel-h">الأكثر طلبًا (30 يوم)</div>
+          <div id="topItems" class="rank"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-h">أفضل العملاء</div>
+          <div id="topCust" class="rank"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- العملاء -->
+    <section class="tab-pane" id="pane-crm">
+      <div class="tools">
+        <input id="crmSearch" class="search" placeholder="دوّر بالاسم أو التليفون…" autocomplete="off">
+        <button class="btn ghost" id="crmExport">تصدير إكسل</button>
+      </div>
+      <div class="cust-list" id="crmList"></div>
+    </section>
+
+    <!-- الهيستوري -->
+    <section class="tab-pane" id="pane-hist">
+      <div class="tools wrap">
+        <select id="histRange" class="search">
+          <option value="today">النهاردة</option>
+          <option value="yesterday">أمس</option>
+          <option value="7">آخر 7 أيام</option>
+          <option value="30" selected>آخر 30 يوم</option>
+          <option value="all">كل الطلبات</option>
+        </select>
+        <input id="histSearch" class="search" placeholder="اسم / تليفون / رقم طلب" autocomplete="off">
+        <button class="btn ghost" id="histExport">تصدير إكسل</button>
+      </div>
+      <div class="hist-list" id="histList"></div>
+    </section>
+  </main>
+
+  <div class="zio-card" id="zioCard">
+    <div class="zc-t">مساحة عمل KAWALIS</div>
+    <div class="kw-credit" id="kwCredit"></div>
+    <div class="zc-s">لو محتاج صاحب النظام — للدعم أو التعاقد</div>
+    <a class="zc-a" href="https://wa.me/201016605274" target="_blank" rel="noopener">واتساب ZIO · 01016605274</a>
+  </div>
+
+  <section class="tab-pane" id="pane-admin">
+    <div class="adm-tabs2" id="admTabs2">
+      <button class="on" data-adm="menu">القايمة</button>
+      <button data-adm="settings">الإعدادات</button>
+      <button data-adm="stages">المراحل</button>
+      <button data-adm="users">المستخدمين</button>
+      <button data-adm="log">سجل النشاط</button>
+    </div>
+    <div class="adm-sub" id="admMenu">
+      <div class="tools">
+        <input id="menuSearch" class="search" placeholder="دوّر على صنف…" autocomplete="off">
+        <input type="file" id="imgFile" accept="image/*" hidden>
+        <button class="btn primary" id="menuSave">حفظ ونشر</button>
+      </div>
+      <p class="ed-note">التعديل هنا بيظهر عند العميل على طول.</p>
+      <div id="menuEdit"></div>
+    </div>
+    <div class="adm-sub" id="admSettings" hidden>
+      <div id="setEdit"></div>
+      <button class="btn primary" id="setSave" style="width:100%;margin-top:14px">حفظ الإعدادات</button>
+    </div>
+    <div class="adm-sub" id="admStages" hidden>
+      <div id="stagesBox"></div>
+    </div>
+    <div class="adm-sub" id="admUsers" hidden>
+      <div id="usersBox"></div>
+    </div>
+    <div class="adm-sub" id="admLog" hidden>
+      <div id="logBox"></div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="../assets/api.js"></script>
+<script id="fzshopid">(function(){var q=new URLSearchParams(location.search);var s=String(q.get("shop")||q.get("c")||q.get("r")||"").toLowerCase().trim();try{if(s)SB.cfg.restaurant=s;}catch(e){}if(!s){setTimeout(function(){document.body.innerHTML='<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:inherit;color:#F4EADA;background:#141210"><div><h1 style="font-size:20px;margin:0 0 8px">محتاج كود المحل</h1><p style="font-size:14px;color:#A79C8C">افتح اللينك بالشكل ده: <b style="color:#D6A93D">shop.html?shop=كود-المحل</b></p></div></div>';},400);return;}setTimeout(function(){fetch(SB.cfg.url+"/rest/v1/restaurant_menus?restaurant_id=eq."+encodeURIComponent(s)+"&select=menu",{headers:{apikey:SB.cfg.anon,Authorization:"Bearer "+SB.cfg.anon}}).then(function(r){return r.json();}).then(function(rows){var m=(rows&&rows[0]&&rows[0].menu)||{};var lg=m.shop&&m.shop.logo;if(!lg)return;var el=document.getElementById("logo");if(!el)return;el.textContent="";var i=document.createElement("img");i.alt=(m.shop&&m.shop.name)||"";i.src=lg;i.style.cssText="width:100%;height:100%;object-fit:contain;display:block";el.appendChild(i);}).catch(function(){});},1200);})();</script><script id="fzshopid">window.FZSHOPID=(function(){try{return (window.SB&&SB.cfg&&SB.cfg.restaurant)||"foodzone"}catch(e){return "foodzone"}})();window.FZKEY=function(){return "zizo_shop_v1:"+window.FZSHOPID;};</script>
+<script src="../assets/auth.js"></script>
+<script src="../assets/brand.js"></script>
+<script src="../assets/shop.js"></script>
+<script src="../js/image-upload.js"></script>
+<script src="../js/errors.js"></script>
+<script src="../assets/shop-admin.js"></script>
+<script id="fzshoplogo">(function(){var SRC='';function go(){var l=document.getElementById("logo");if(!l||!SRC)return;if(l.querySelector("img"))return;l.textContent="";var i=document.createElement("img");i.alt="ركنة كافيه";i.src=SRC;i.style.cssText="width:100%;height:100%;object-fit:contain;display:block";l.appendChild(i);}go();setTimeout(go,700);setTimeout(go,2000);setTimeout(go,4000);setInterval(go,5000);})();</script><script id="fzloginfoot">(function(){function go(){var c=document.querySelector(".login-card");if(!c||c.querySelector(".fz-login-foot"))return;var d=document.createElement("div");d.className="fz-login-foot";d.innerHTML='<img src="../assets/brand/svg/kawalis-icon-mono.svg" alt="KAWALIS"><span>صُنع بواسطة كواليس — <a href="tel:01016605274">للتواصل: 01016605274</a></span>';c.appendChild(d);}go();setTimeout(go,800);setTimeout(go,2500);})();</script><script id="fznozoom">(function(){document.addEventListener("gesturestart",function(e){e.preventDefault();},{passive:false});document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});document.addEventListener("dblclick",function(e){e.preventDefault();},{passive:false});})();</script><script id="fzexp">(function(){
+document.addEventListener('click',function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  if(t.closest('button,a,input,select,textarea,label')) return;
+  var c=t.closest('.card[data-oid]'); if(!c) return;
+  c.classList.toggle('kw-exp');
+},false);
+})();</script><script id="fzsettings">(function(){
+  "use strict";
+  var busy = false, obs = null;
+  function q(s,r){ return (r||document).querySelector(s); }
+  function qa(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function el(t,c,h){ var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; }
+  function fire(e){ e.dispatchEvent(new Event("input",{bubbles:true})); }
+  function setS(key,val){ var i=q('#setEdit [data-s="'+key+'"]'); if(!i) return; i.value = val==null?"":val; fire(i); }
+  function getS(key){ var i=q('#setEdit [data-s="'+key+'"]'); return i?i.value:""; }
+  function hint(key,txt){ var i=q('#setEdit [data-s="'+key+'"]'); if(!i) return; var f=i.closest(".ed-f"); if(!f) return; var h=el("p","fz-hint",txt); f.appendChild(h); }
+
+  var SWATCHES = ["#141210","#D6A93D","#7C2B33","#B5342A","#1F5C3D","#1B3B6F","#7A4A12","#4A2E5A"];
+
+  function hexOf(c){ return /^#[0-9a-f]{6}$/i.test(c||"") ? c : ""; }
+
+  function dominantLogoColor(src){
+    return new Promise(function(res){
+      var im = new Image();
+      im.onload = function(){
+        try{
+          var n=64, cv=document.createElement("canvas"); cv.width=n; cv.height=n;
+          var cx=cv.getContext("2d"); cx.drawImage(im,0,0,n,n);
+          var d=cx.getImageData(0,0,n,n).data, buckets={}, best=null, bestN=0;
+          for(var i=0;i<d.length;i+=4){
+            var r=d[i],g=d[i+1],b=d[i+2],a=d[i+3];
+            if(a<140) continue;
+            var mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+            if(mx-mn < 30) continue;            // رمادي/أبيض/أسود
+            if(mx < 40) continue;
+            var k=(r>>5)+"-"+(g>>5)+"-"+(b>>5);
+            buckets[k]=buckets[k]||{n:0,r:0,g:0,b:0};
+            var o=buckets[k]; o.n++; o.r+=r; o.g+=g; o.b+=b;
+            if(o.n>bestN){ bestN=o.n; best=o; }
+          }
+          if(!best || bestN<6) return res("");
+          var f=function(v){ var s=Math.round(v/best.n).toString(16); return s.length<2?"0"+s:s; };
+          res("#"+f(best.r)+f(best.g)+f(best.b));
+        }catch(e){ res(""); }
+      };
+      im.onerror = function(){ res(""); };
+      im.src = src;
+    });
+  }
+
+  function buildLogo(box){
+    var s = document.createElement("div"); s.className = "fz-sec";
+    s.appendChild(el("p","fz-hint","PNG · خلفية معزولة (شفافة) · 512×512 بكسل. لو رفعت صورة كبيرة بنصغّرها أوتوماتيك."));
+    var pick = el("button","btn ghost fz-pick","ارفع صورة اللوجو");
+    pick.type="button";
+    var file = document.createElement("input"); file.type="file"; file.accept="image/png,image/webp,image/jpeg"; file.hidden=true; file.id="fzLogoFile";
+    var prev = el("div","fz-logo-prev",
+      '<div class="fz-mini"><div class="fz-mini-logo"><img id="fzLogoImg" alt=""></div>'+
+      '<div class="fz-mini-txt"><b>'+ (getS("name")||"اسم المحل") +'</b><span>'+(getS("tagline")||"السطر تحت الاسم")+'</span></div></div>'+
+      '<p class="fz-hint" id="fzLogoInfo">كده الكارت هيبان في صفحة العميل.</p>');
+    pick.addEventListener("click", function(){ file.click(); });
+    file.addEventListener("change", function(){
+      var f = file.files && file.files[0]; file.value="";
+      if(!f) return;
+      if(!/^image\//.test(f.type)) { alert("ارفع صورة PNG أو WebP."); return; }
+      var fr = new FileReader();
+      fr.onload = function(){
+        var im = new Image();
+        im.onload = function(){
+          var m = 512, w = im.width, h = im.height;
+          var sc = Math.min(1, m/Math.max(w,h));
+          var cw = Math.max(1, Math.round(w*sc)), ch = Math.max(1, Math.round(h*sc));
+          var cv = document.createElement("canvas"); cv.width=cw; cv.height=ch;
+          var cx = cv.getContext("2d"); cx.imageSmoothingQuality="high";
+          cx.drawImage(im,0,0,cw,ch);
+          var out = cv.toDataURL("image/png");
+          setS("logo", out);
+          var info = q("#fzLogoInfo");
+          if(info) info.textContent = "اللوجو اتظبط: " + cw + "×" + ch + " بكسل · " + Math.round(out.length*0.75/1024) + " كيلوبايت";
+          paintLogo(out);
+          if(getMode()==="logo") applyColor("logo");
+        };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(f);
+    });
+    s.appendChild(pick); s.appendChild(file); s.appendChild(prev);
+    box.appendChild(s);
+    paintLogo(getS("logo"));
+  }
+
+  function paintLogo(src){
+    var im = q("#fzLogoImg");
+    if(!im) return;
+    if(src){ im.src = src; im.style.display="block"; } else { im.removeAttribute("src"); im.style.display="none"; }
+  }
+
+  function getMode(){ var m = q('#setEdit [data-s="colorMode"]'); return m && m.value ? m.value : (hexOf(getS("brandColor"))?"custom":"default"); }
+
+  function buildColor(box){
+    var s = el("div","fz-sec");
+    var modes = el("div","fz-modes");
+    var mk = function(k,label){ var b=el("button","fz-mode"+(getMode()===k?" on":""),label); b.type="button"; b.dataset.mode=k; return b; };
+    modes.appendChild(mk("default","افتراضي"));
+    modes.appendChild(mk("logo","من اللوجو"));
+    modes.appendChild(mk("custom","مخصص"));
+    var sw = el("div","fz-sw");
+    SWATCHES.forEach(function(c){ var b=el("button","fz-swatch"+(getS("brandColor")===c?" on":"")); b.type="button"; b.style.background=c; b.dataset.c=c; sw.appendChild(b); });
+    var picker = document.createElement("input"); picker.type="color"; picker.className="fz-picker"; picker.value = hexOf(getS("brandColor"))||"#D6A93D";
+    sw.appendChild(picker);
+    s.appendChild(modes); s.appendChild(sw);
+    s.appendChild(el("p","fz-hint","افتراضي = ألوان كواليس. من اللوجو = بنجيب اللون الأساسي من صورة اللوجو (لو اللوجو أبيض/أسود/رمادي بنرجع للافتراضي). مخصص = انت تختار اللون."));
+    var chip = el("div","fz-chip","<span></span> اللون الحالي");
+    s.appendChild(chip);
+    box.appendChild(s);
+    paintChip();
+    modes.addEventListener("click", function(e){ var b=e.target.closest("[data-mode]"); if(!b) return; applyColor(b.dataset.mode); });
+    sw.addEventListener("click", function(e){ var b=e.target.closest("[data-c]"); if(!b) return; setS("brandColor", b.dataset.c); applyColor("custom"); });
+    picker.addEventListener("input", function(){ setS("brandColor", picker.value); applyColor("custom"); });
+  }
+
+  function paintChip(){
+    var c = q("#setEdit .fz-chip span"); if(!c) return;
+    var v = hexOf(getS("brandColor")) || "#D6A93D";
+    c.style.background = v;
+  }
+
+  function applyColor(mode){
+    setS("colorMode", mode);
+    if(mode==="default"){ setS("brandColor",""); }
+    else if(mode==="custom"){ if(!hexOf(getS("brandColor"))) setS("brandColor", q("#setEdit .fz-picker") ? q("#setEdit .fz-picker").value : "#D6A93D"); }
+    else if(mode==="logo"){
+      var src = getS("logo");
+      if(!src){ setS("brandColor",""); }
+      else dominantLogoColor(src).then(function(hex){
+        setS("brandColor", hex||"");
+        qa("#setEdit .fz-mode").forEach(function(b){ b.classList.toggle("on", b.dataset.mode==="logo"); });
+        paintChip();
+      });
+    }
+    qa("#setEdit .fz-mode").forEach(function(b){ b.classList.toggle("on", b.dataset.mode===mode); });
+    qa("#setEdit .fz-swatch").forEach(function(b){ b.classList.toggle("on", b.dataset.c===getS("brandColor")); });
+    paintChip();
+  }
+
+  function buildHours(box){
+    var same = el("label","fz-switch","<input type='checkbox' id='fzSame'><span>مواعيد العمل ثابتة كل أيام الأسبوع</span>");
+    var row = el("div","fz-same","<span>من</span><input type='time' id='fzHF' value='12:00'><span>لـ</span><input type='time' id='fzHT' value='02:00'>");
+    box.insertBefore(same, box.firstChild);
+    box.insertBefore(row, same.nextSibling);
+    var on = String(getS("hoursSame")||"") === "true";
+    q("#fzSame").checked = on;
+    var table = qa("#setEdit .ed-hours");
+    row.style.display = on ? "flex" : "none";
+    table.forEach(function(r){ r.style.display = on ? "none" : "flex"; });
+    var first = table[0];
+    if(first){
+      var fi = first.querySelector('[data-hf="from"]'), ti = first.querySelector('[data-hf="to"]');
+      if(fi) q("#fzHF").value = fi.value; if(ti) q("#fzHT").value = ti.value;
+    }
+    q("#fzSame").addEventListener("change", function(){
+      var v = this.checked;
+      setS("hoursSame", v ? "true" : "false");
+      row.style.display = v ? "flex" : "none";
+      qa("#setEdit .ed-hours").forEach(function(r){ r.style.display = v ? "none" : "flex"; });
+      if(v) pushSame();
+    });
+    q("#fzHF").addEventListener("change", pushSame);
+    q("#fzHT").addEventListener("change", pushSame);
+    function pushSame(){
+      var f = q("#fzHF").value, t = q("#fzHT").value;
+      qa('#setEdit [data-hd][data-hf="from"]').forEach(function(i){ i.value=f; fire(i); });
+      qa('#setEdit [data-hd][data-hf="to"]').forEach(function(i){ i.value=t; fire(i); });
+    }
+  }
+
+  var HINTS = {
+    tagline:"السطر الصغير اللي تحت اسم المحل في صفحة العميل.",
+    phone:"الرقم اللي العميل بيتصل بيه من صفحة الطلب.",
+    whatsapp:"رقم الواتساب بصيغة 2010… — زرار «ابعت الطلب على واتساب».",
+    address:"العنوان اللي بيظهر للعميل في صفحة المحل.",
+    minOrderMode:"أقل حاجة نقدر ناخد عليها طلب. العميل بيشوفها قبل ما يبعت.",
+    pickupMinutes:"مدة تجهيز الاستلام بالدقايق. سيبها فاضية لو مش عايز تعرضها.",
+    closedNote:"الكلام اللي العميل بيشوفه وقت الإغلاق."
+  };
+
+  function apply(){
+    var box = q("#setEdit");
+    if(!box || !box.children.length || busy) return;
+    if(box.dataset.fz === "1") return;
+    busy = true;
+    try{
+      box.dataset.fz = "1";
+      /* العناوين والأقسام */
+      qa(".panel-h", box).forEach(function(h){
+        var t = h.textContent.trim();
+        if(t === "بيانات المحل"){ h.textContent = "الإعدادات وبيانات المحل"; h.parentNode.insertBefore(el("p","fz-hint","التغييرات هنا بتظهر في صفحة العميل."), h.nextSibling); }
+        if(t === "حالة المحل"){ h.textContent = "مواعيد العمل"; h.parentNode.insertBefore(el("p","fz-hint","بتظهر للعميل في صفحة المحل: مفتوح / مغلق + الميعاد."), h.nextSibling); }
+        if(t === "مواعيد العمل — لكل يوم"){ h.textContent = "جدول المواعيد"; }
+        if(t === "المناطق وسعر التوصيل"){ h.parentNode.insertBefore(el("p","fz-hint","سعر واحد لكل منطقة. بيظهر للعميل لما يختار منطقته."), h.nextSibling); }
+      });
+
+      /* ١) اسم المحل: نص ثابت */
+      var nameIn = q('[data-s="name"]', box);
+      if(nameIn){
+        var ro = el("div","ed-f fz-ro","<label>اسم المحل</label><div class='fz-ro-v'>"+ (nameIn.value||"") +"<span>مش بيتغير من هنا</span></div>");
+        nameIn.closest(".ed-f").replaceWith(ro);
+      }
+
+      /* ٣) الحد الأدنى: كلام بسيط */
+      var sel = q('select[data-s="minOrderMode"]', box);
+      if(sel){
+        var map = {none:"لا يوجد حد أدنى", amount:"بمبلغ (ج.م)", pieces:"بعدد السندوتشات"};
+        qa("option", sel).forEach(function(o){ if(map[o.value]) o.textContent = map[o.value]; });
+        var note = sel.closest(".ed-f").nextElementSibling;
+        if(note && note.classList.contains("ed-note")) note.remove();
+        hint("minOrderMode", HINTS.minOrderMode);
+      }
+
+      /* ٤ + ١١) وقت التوصيل: رقم واحد بدل من/إلى */
+      var dmin = q('[data-s="dmin"]', box), dmax = q('[data-s="dmax"]', box);
+      if(dmin && dmax){
+        var v = dmin.value || dmax.value || "";
+        var one = el("div","ed-f","<label>وقت التوصيل (بالدقايق)</label><input type='number' inputmode='numeric' id='fzDm' value='"+ v +"'>");
+        var note2 = dmax.closest(".ed-f").nextElementSibling;
+        dmin.closest(".ed-f").replaceWith(one);
+        dmax.closest(".ed-f").remove();
+        if(note2 && note2.classList.contains("ed-note")) note2.remove();
+        one.appendChild(el("p","fz-hint","سيبها فاضية لو مش عايز تعرض وقت توصيل للعميل."));
+        q("#fzDm").addEventListener("change", function(){
+          var val = this.value === "" ? null : (+this.value||0);
+          var a = q('[data-s="dmin"]', box), b2 = q('[data-s="dmax"]', box);
+          if(a){ a.value = val==null?"":val; fire(a); }
+          if(b2){ b2.value = val==null?"":val; fire(b2); }
+        });
+      }
+
+      /* عندك سيستم؟ */
+      if(!q("#fzHasPos")){
+        var minF = q('[data-s="minOrderMode"]', box);
+        var host = minF ? minF.closest(".ed-f") : null;
+        var wrap = el("div","ed-f","<label>عندك سيستم بتاخد عليه الطلبات؟</label>");
+        var hid = document.createElement("input"); hid.type="hidden"; hid.setAttribute("data-s","hasPos");
+        hid.value = (getS("hasPos")==="true") ? "true" : "false";
+        var sw = el("label","ed-switch","<input type='checkbox' id='fzHasPos'><span>أيوه، عندي سيستم</span>");
+        wrap.appendChild(hid); wrap.appendChild(sw);
+        wrap.appendChild(el("p","fz-hint","لو أيوه، هيظهر للكاشير زرار «سجّل في السيستم» على كل أوردر عشان يكتب رقم الأوردر عندك، والرقم ده بيظهر للعميل في تتبع طلبه."));
+        if(host && host.parentNode) host.parentNode.insertBefore(wrap, host.nextSibling); else box.appendChild(wrap);
+        var cb = q("#fzHasPos", wrap);
+        cb.checked = (hid.value === "true");
+        cb.addEventListener("change", function(){
+          hid.value = cb.checked ? "true" : "false";
+          fire(hid);
+          if(window.FZPOS && window.FZPOS.reload) window.FZPOS.reload();
+        });
+      }
+
+      /* الحساب: تغيير كلمة السر (لو مسموح) */
+      if(!q("#fzAccount")){
+        var s0 = {};
+        try { s0 = JSON.parse(localStorage.getItem("zizo_shop_v1:rokna")||"{}"); } catch(e){}
+        var allowed = (s0.role === "manager") || !!(s0.perms && (s0.perms.passwd === true || s0.perms.passwd === "true"));
+        if(allowed){
+          var accPanel = el("div","panel","<div class='panel-h'>الحساب</div>" +
+            "<p class='fz-hint'>ده بيأثر على حسابك انت بس، مش على صفحة العميل.</p>" +
+            "<button type='button' class='btn ghost' id='fzAccount'>غيّر كلمة السر</button>");
+          box.insertBefore(accPanel, box.firstChild);
+          q("#fzAccount").addEventListener("click", function(){
+            var hb = document.getElementById("btnPw");
+            if(hb){ hb.click(); return; }
+            alert("مش لاقي شاشة تغيير كلمة السر");
+          });
+        }
+      }
+
+      /* أسباب الإلغاء */
+      if(!q("#fzCxList")){
+        var hostP = null;
+        qa(".panel-h", box).forEach(function(h){ if(h.textContent.trim()==="المناطق وسعر التوصيل") hostP = h.parentNode; });
+        var wrapCx = el("div","panel","<div class='panel-h'>أسباب الإلغاء</div>" +
+          "<p class='fz-hint'>دي الأزرار اللي بتظهر للكاشير لما يدوس «إلغاء». صاحب المحل أو المدير بس بيعدّلها.</p>" +
+          "<div id='fzCxList'></div><button type='button' class='ed-add' id='fzCxAdd'>+ أضف سبب</button>");
+        var hidCx = document.createElement("input");
+        hidCx.type="hidden"; hidCx.setAttribute("data-s","cancelReasons");
+        wrapCx.appendChild(hidCx);
+        if(hostP && hostP.parentNode) hostP.parentNode.insertBefore(wrapCx, hostP.nextSibling); else box.appendChild(wrapCx);
+        var list = [];
+        try {
+          var raw = getS("cancelReasons");
+          if(raw){ var pj = JSON.parse(raw); if(Array.isArray(pj)) list = pj.slice(); }
+        } catch(e){}
+        if(!list.length) list = ["العميل غيّر رأيه","مفيش أوردر من العميل","صنف خلص","تأخير","عنوان غلط","طلب مكرر"];
+        function paintCx(){
+          q("#fzCxList", wrapCx).innerHTML = list.map(function(r,i){
+            return '<div class="ed-row fz-cxrow"><input class="ed-name" data-cxi="'+i+'" value="'+ String(r).replace(/"/g,"&quot;") +'">' +
+              '<button type="button" class="ed-del" data-cxdel="'+i+'">✕</button></div>';
+          }).join("");
+          hidCx.value = JSON.stringify(list.filter(function(x){ return String(x).trim(); }));
+          fire(hidCx);
+        }
+        paintCx();
+        wrapCx.addEventListener("input", function(e){
+          var i = e.target.getAttribute("data-cxi");
+          if(i == null) return;
+          list[+i] = e.target.value; hidCx.value = JSON.stringify(list.filter(function(x){ return String(x).trim(); })); fire(hidCx);
+        });
+        wrapCx.addEventListener("click", function(e){
+          var del = e.target.closest("[data-cxdel]");
+          if(del){ list.splice(+del.dataset.cxdel,1); paintCx(); return; }
+          if(e.target.id === "fzCxAdd"){ list.push(""); paintCx(); var ins = qa(".fz-cxrow .ed-name", wrapCx).pop(); if(ins) ins.focus(); }
+        });
+      }
+
+      buildDiscounts(box);
+      buildBackup(box);
+
+      /* ٥) اللوجو: رفع صورة + معاينة */
+      var logoIn = q('[data-s="logo"]', box);
+      if(logoIn){ var lf = logoIn.closest(".ed-f"); lf.innerHTML = "<label>لوجو المحل</label>"; buildLogo(lf); }
+
+      /* ٦) لون الصفحة */
+      var colIn = q('[data-s="brandColor"]', box);
+      if(colIn){
+        var cf = colIn.closest(".ed-f"); cf.innerHTML = "<label>لون الصفحة</label>";
+        var cm = document.createElement("input"); cm.type="hidden"; cm.setAttribute("data-s","colorMode"); cm.value = getMode();
+        cf.appendChild(cm);
+        buildColor(cf);
+      }
+
+      /* ٧ + ٩ + ١٠) المواعيد */
+      qa(".ed-switch", box).forEach(function(l){
+        var sp = l.querySelector("span");
+        if(!sp) return;
+        if(sp.textContent.trim() === "المحل مقفول دلوقتي") sp.textContent = "مغلق الآن";
+        if(sp.textContent.trim() === "مفتوح 24 ساعة") sp.textContent = "24 ساعة";
+        if(sp.textContent.trim() === "مقفول") sp.textContent = "مغلق";
+        if(/نسخة تجريبية/.test(sp.textContent)){ l.style.display = "none"; var n = l.nextElementSibling; if(n && n.classList.contains("ed-note")) n.style.display="none"; }
+      });
+      var closedNote = q('[data-s="closedNote"]', box);
+      if(closedNote && closedNote.value === "مقفول دلوقتي"){ closedNote.value = "مغلق الآن"; fire(closedNote); }
+      var hoursPanel = null;
+      qa(".panel-h", box).forEach(function(h){ if(h.textContent.trim()==="مواعيد العمل") hoursPanel = h.parentNode; });
+      if(hoursPanel && !hoursPanel.querySelector("#fzSame")) buildHours(hoursPanel);
+
+      /* ١١) المناطق: اسم + سعر واحد */
+      qa(".ed-zone", box).forEach(function(r){
+        var mins = r.querySelector('[data-f="minutes"]');
+        if(mins) mins.remove();
+      });
+      qa(".ed-note", box).forEach(function(n){ if(/الاسم · سعر التوصيل · المدة/.test(n.textContent)) n.textContent = "الاسم · سعر التوصيل"; });
+
+      /* ١٢) هينت تحت كل حقل */
+      Object.keys(HINTS).forEach(function(k){ if(!q('.fz-hint[data-h="'+k+'"]', box)) hint(k, HINTS[k]); });
+
+      /* ٢) تأكيد الحفظ */
+      if(!window.__fzConfirm){
+        window.__fzConfirm = true;
+        document.addEventListener("click", function(e){
+          var b = e.target.closest && e.target.closest("#setSave");
+          if(!b) return;
+          if(!confirm("هل أنت متأكد من حفظ التغييرات؟")){ e.preventDefault(); e.stopImmediatePropagation(); }
+        }, true);
+      }
+    }catch(err){ if(window.console) console.warn("fzsettings", err); }
+    busy = false;
+  }
+
+  function tok(){ try{ return JSON.parse(localStorage.getItem(window.FZKEY())||"{}").token||""; }catch(e){ return ""; } }
+  function money2(n){ return String(Math.round((+n||0)*100)/100); }
+  function esc2(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+
+  function buildBackup(box){
+    if(q("#fzBackupPanel")) return;
+    var panel = el("div","panel","<div class='panel-h'>النسخ الاحتياطي</div>" +
+      "<p class='fz-hint'>نسخة يومية أوتوماتيك من الأوردرات (آخر 90 يوم) والقايمة والإعدادات وأكواد الخصم. تقدر ترجع لنسخة قديمة لو حصل غلط في القايمة أو الإعدادات.</p>" +
+      "<div id='fzBkList' class='fz-bklist'><p class='fz-hint'>بنجيب…</p></div>" +
+      "<button type='button' class='btn' id='fzBkNow'>اعمل نسخة النهاردة</button>" +
+      "<button type='button' class='btn primary' id='fzBkExport' style='margin-top:8px;width:100%'>نزّل نسخة كاملة (JSON)</button>" +
+      "<p class='fz-hint'>ملف واحد فيه كل حاجة: المحل، القايمة، الإعدادات، الأوردرات، العملاء، العناوين، أكواد الخصم، الطيارين، الموظفين (من غير كلمات السر). النسخة دي برة سوبابيز — نزّلها على جهازك أو درايف.</p>");
+    panel.id = "fzBackupPanel";
+    var hostP = null;
+    qa(".panel-h", box).forEach(function(h){ if(h.textContent.trim()==="الخصومات") hostP = h.parentNode; });
+    if(hostP && hostP.parentNode) hostP.parentNode.insertBefore(panel, hostP.nextSibling); else box.appendChild(panel);
+
+    function paint(rows){
+      var b2 = q("#fzBkList", panel);
+      if(!rows || !rows.length){ b2.innerHTML = "<p class='fz-hint'>مفيش نسخ لسه.</p>"; return; }
+      b2.innerHTML = rows.map(function(r){
+        var d = String(r.day||"").slice(0,10);
+        var kb = Math.round((+r.bytes||0)/1024);
+        return "<div class='fz-bkrow'><div><b>"+d+"</b><small>"+(r.orders||0)+" أوردر · "+kb+" كيلوبايت</small></div>" +
+          "<button type='button' data-bkrestore='"+r.id+"' data-bkday='"+d+"'>استرجاع</button></div>";
+      }).join("");
+    }
+    function load(){
+      window.SB.rpc("shop_backups_list", { p_token: tok() }).then(paint)
+        .catch(function(){ q("#fzBkList", panel).innerHTML = "<p class='fz-hint'>مش عارف أجيب النسخ دلوقتي.</p>"; });
+    }
+    panel.addEventListener("click", function(e){
+      var rb = e.target.closest("[data-bkrestore]");
+      if(rb){
+        var day = rb.getAttribute("data-bkday");
+        if(!confirm("ترجّع القايمة والإعدادات والأكواد لنسخة " + day + "؟ الأوردرات مش هتتغير.")) return;
+        rb.disabled = true;
+        window.SB.rpc("shop_backup_restore", { p_token: tok(), p_id: rb.getAttribute("data-bkrestore") })
+          .then(function(){ rb.textContent = "اترجعت ✓"; setTimeout(function(){ rb.disabled=false; rb.textContent="استرجاع"; }, 2000); })
+          .catch(function(er){ rb.disabled = false; alert(er && er.message ? er.message : "مش عارف أرجّع النسخة"); });
+        return;
+      }
+      if(e.target.id === "fzBkExport"){
+        var b4 = e.target, oldT = b4.textContent;
+        b4.disabled = true; b4.textContent = "بيجهّز النسخة…";
+        window.SB.rpc("shop_backup_export", { p_token: tok() }).then(function(data){
+          var json = JSON.stringify(data, null, 1);
+          var d = new Date();
+          var stamp = d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+          var blob = new Blob([json], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = "kawalis-"+window.FZSHOPID+"-"+stamp+".json";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 5000);
+          var mm = (data.menu && data.menu.menu) || {};
+          var msg = "النسخة جاهزة ونزلت على جهازك\n" +
+            Math.round(json.length/1024) + " كيلوبايت · " +
+            ((data.orders||[]).length) + " أوردر · " +
+            ((data.customers||[]).length) + " عميل · " +
+            ((mm.items||[]).length) + " صنف";
+          b4.disabled = false; b4.textContent = oldT;
+          alert(msg);
+        }).catch(function(er){
+          b4.disabled = false; b4.textContent = oldT;
+          alert(er && er.message ? er.message : "مش عارف أطلع النسخة");
+        });
+        return;
+      }
+      if(e.target.id === "fzBkNow"){
+        var b3 = e.target; b3.disabled = true; b3.textContent = "بنعمل نسخة…";
+        window.SB.rpc("shop_backup_maybe", { p_token: tok() }).then(function(){
+          b3.disabled = false; b3.textContent = "اعمل نسخة النهاردة"; load();
+        }).catch(function(){ b3.disabled = false; b3.textContent = "اعمل نسخة النهاردة"; });
+      }
+    });
+    /* نسخة اليوم بتتعمل لوحدها أول ما تفتح الإعدادات */
+    if(!window.__fzBkDone){
+      window.__fzBkDone = true;
+      window.SB.rpc("shop_backup_maybe", { p_token: tok() }).then(load).catch(load);
+    } else load();
+  }
+
+  function buildDiscounts(box){
+    if(q("#fzDiscPanel")) return;
+    var panel = el("div","panel","<div class='panel-h'>الخصومات</div>" +
+      "<p class='fz-hint'>أكواد خصم للعملاء، وخصم أوتوماتيك لأول طلب. الخصم بيتحسب على الأوردر ويظهر للعميل قبل ما يأكد.</p>" +
+      "<div id='fzCodes' class='fz-codes'><p class='fz-hint'>بنجيب الأكواد…</p></div>" +
+      "<button type='button' class='ed-add' id='fzCodeAdd'>+ أضف كود</button>" +
+      "<div id='fzCodeForm' class='fz-cform' hidden></div>" +
+      "<div class='fz-first'><div class='fz-first-h'>خصم أول طلب</div>" +
+        "<label class='ed-switch'><input type='checkbox' id='fzFirstOn'><span>شغّل خصم أول طلب</span></label>" +
+        "<div class='ed-row fz-first-row'><select id='fzFirstKind'><option value='percent'>نسبة %</option><option value='amount'>مبلغ ثابت</option></select>" +
+        "<input id='fzFirstValue' type='number' min='0' step='1' placeholder='القيمة'>" +
+        "<input id='fzCap' type='number' min='0' step='1' placeholder='أقصى خصم (ج.م)'></div>" +
+        "<p class='fz-hint'>«أقصى خصم» بيحد النسبة: مثلاً 15٪ بس مش أكتر من 50 جنيه.</p>" +
+        "<button type='button' class='btn' id='fzFirstSave'>حفظ خصم أول طلب</button></div>");
+    panel.id = "fzDiscPanel";
+    var hostP = null;
+    qa(".panel-h", box).forEach(function(h){ if(h.textContent.trim()==="أسباب الإلغاء") hostP = h.parentNode; });
+    if(hostP && hostP.parentNode) hostP.parentNode.insertBefore(panel, hostP.nextSibling); else box.appendChild(panel);
+
+    var form = q("#fzCodeForm", panel);
+    function openForm(row){
+      form.hidden = false;
+      var d = row || {};
+      form.innerHTML =
+        "<div class='ed-row'><input id='cCode' placeholder='الكود (مثال: WELCOME10)' value='"+esc2(d.code||"")+"'></div>" +
+        "<div class='ed-row'><select id='cKind'><option value='percent'>نسبة %</option><option value='amount'>مبلغ ثابت</option></select>" +
+        "<input id='cValue' type='number' min='1' step='1' placeholder='القيمة' value='"+(d.value!=null?d.value:"")+"'></div>" +
+        "<div class='ed-row'><input id='cMin' type='number' min='0' step='1' placeholder='الحد الأدنى للأوردر' value='"+(d.min_order!=null?d.min_order:"")+"'>" +
+        "<input id='cMax' type='number' min='0' step='1' placeholder='أقصى عدد استخدامات' value='"+(d.max_uses!=null?d.max_uses:"")+"'></div>" +
+        "<div class='ed-row'><label class='fz-dl'>من</label><input id='cFrom' type='date' value='"+(d.starts_at?String(d.starts_at).slice(0,10):"")+"'>" +
+        "<label class='fz-dl'>إلى</label><input id='cTo' type='date' value='"+(d.ends_at?String(d.ends_at).slice(0,10):"")+"'></div>" +
+        "<label class='ed-switch'><input type='checkbox' id='cOn' "+(d.active===false?"":"checked")+"><span>الكود شغال</span></label>" +
+        "<div class='fz-cbtns'><button type='button' class='btn' id='cSave'>حفظ الكود</button>" +
+        "<button type='button' class='btn ghost' id='cCancel'>إلغاء</button></div>";
+      if(d.kind) q("#cKind", form).value = d.kind;
+      q("#cCancel", form).onclick = function(){ form.hidden = true; form.innerHTML=""; };
+      q("#cSave", form).onclick = function(){
+        var body = {
+          id: d.id || "",
+          code: String(q("#cCode", form).value||"").trim().toUpperCase(),
+          kind: q("#cKind", form).value,
+          value: +q("#cValue", form).value || 0,
+          min_order: +q("#cMin", form).value || 0,
+          max_uses: q("#cMax", form).value === "" ? "" : (+q("#cMax", form).value||0),
+          starts_at: q("#cFrom", form).value ? q("#cFrom", form).value+"T00:00:00" : "",
+          ends_at: q("#cTo", form).value ? q("#cTo", form).value+"T23:59:59" : "",
+          active: q("#cOn", form).checked
+        };
+        if(!body.code){ alert("اكتب الكود"); return; }
+        if(!(body.value > 0)){ alert("اكتب قيمة الخصم"); return; }
+        q("#cSave", form).disabled = true;
+        window.SB.rpc("shop_code_save", { p_token: tok(), p_code: body }).then(function(){
+          form.hidden = true; form.innerHTML=""; loadCodes();
+        }).catch(function(e){ q("#cSave", form).disabled = false; alert(e && e.message ? e.message : "مش عارف أحفظ الكود"); });
+      };
+    }
+    function paintCodes(rows){
+      var box2 = q("#fzCodes", panel);
+      if(!rows || !rows.length){ box2.innerHTML = "<p class='fz-hint'>مفيش أكواد لسه. اضغط «أضف كود».</p>"; return; }
+      box2.innerHTML = "<div class='fz-ctable'><div class='fz-chead'><span>الكود</span><span>الخصم</span><span>استُخدم</span><span></span></div>" +
+        rows.map(function(d){
+          var val = d.kind === "percent" ? (money2(d.value) + "٪") : (money2(d.value) + " ج.م");
+          var uses = (d.used_count||0) + (d.max_uses ? (" / " + d.max_uses) : "");
+          var off = d.active ? "" : " <small class='fz-off'>موقوف</small>";
+          return "<div class='fz-crow'><span><b>"+esc2(d.code)+"</b>"+off+(d.min_order?("<small> · أقل من "+money2(d.min_order)+" ج.م</small>"):"")+"</span>"+
+                 "<span>"+val+"</span><span>"+uses+"</span>"+
+                 "<span class='fz-cacts'><button type='button' data-cedit='"+d.id+"'>تعديل</button>"+
+                 "<button type='button' data-cdel='"+d.id+"'>مسح</button></span></div>";
+        }).join("") + "</div>";
+    }
+    var CACHE = [];
+    function loadCodes(){
+      window.SB.rpc("shop_codes_list", { p_token: tok() }).then(function(rows){
+        CACHE = Array.isArray(rows) ? rows : [];
+        paintCodes(CACHE);
+      }).catch(function(){ q("#fzCodes", panel).innerHTML = "<p class='fz-hint'>مش عارف أجيب الأكواد دلوقتي.</p>"; });
+    }
+    q("#fzCodeAdd", panel).onclick = function(){ openForm(null); };
+    panel.addEventListener("click", function(e){
+      var ed = e.target.closest("[data-cedit]"), dl = e.target.closest("[data-cdel]");
+      if(ed){ var row = CACHE.filter(function(x){ return x.id === ed.dataset.cedit; })[0]; openForm(row); return; }
+      if(dl){
+        if(!confirm("تمسح الكود ده؟")) return;
+        window.SB.rpc("shop_code_delete", { p_token: tok(), p_id: dl.dataset.cdel }).then(loadCodes)
+          .catch(function(e){ alert(e && e.message ? e.message : "مش عارف أمسح"); });
+      }
+    });
+    loadCodes();
+
+    /* خصم أول طلب */
+    window.SB.rpc("shop_discounts_get", { p_token: tok() }).then(function(cfg){
+      cfg = cfg || {};
+      q("#fzFirstOn", panel).checked = !!cfg.firstOn;
+      q("#fzFirstKind", panel).value = cfg.firstKind === "amount" ? "amount" : "percent";
+      q("#fzFirstValue", panel).value = cfg.firstValue != null ? cfg.firstValue : "";
+      q("#fzCap", panel).value = cfg.maxCap != null ? cfg.maxCap : "";
+    }).catch(function(){});
+    q("#fzFirstSave", panel).onclick = function(){
+      var body = { firstOn: q("#fzFirstOn", panel).checked, firstKind: q("#fzFirstKind", panel).value,
+                   firstValue: +q("#fzFirstValue", panel).value || 0, maxCap: +q("#fzCap", panel).value || 0 };
+      var b2 = q("#fzFirstSave", panel); b2.disabled = true;
+      window.SB.rpc("shop_discounts_save", { p_token: tok(), p_cfg: body }).then(function(){
+        b2.disabled = false; b2.textContent = "اتحفظ ✓";
+        setTimeout(function(){ b2.textContent = "حفظ خصم أول طلب"; }, 1600);
+      }).catch(function(e){ b2.disabled = false; alert(e && e.message ? e.message : "مش عارف أحفظ"); });
+    };
+  }
+
+  var PERM_TEXT = {
+    orders:  ["يشوف الطلبات", "يقدر يفتح لوحة الطلبات ويشوف الأوردرات الجديدة"],
+    stats:   ["يشوف الإيراد والداشبورد", "الأرقام المالية والتقارير"],
+    crm:     ["يشوف العملاء", "قايمة العملاء وأرقامهم"],
+    hist:    ["يشوف الهيستوري", "كل الطلبات القديمة"],
+    export:  ["يصدّر Excel", "ينزّل الطلبات ملف"],
+    settings:["يعدّل القايمة والأسعار", "يضيف أصناف ويغيّر الأسعار"],
+    shop:    ["يعدّل إعدادات المحل", "الاسم واللوجو والمواعيد"],
+    users:   ["يدير المستخدمين", "يضيف موظف أو يوقف حسابه"],
+    passwd:  ["يغيّر كلمة السر بتاعته", "لو مقفولة، صاحب المحل بس اللي يغيّرها له"]
+  };
+  function decoratePerms(){
+    var box = document.getElementById("uFPerms");
+    if(!box) return;
+    Array.prototype.slice.call(box.querySelectorAll("[data-fperm]")).forEach(function(btn){
+      if(btn.dataset.fzDone === "1") return;
+      var k = btn.dataset.fperm, info = PERM_TEXT[k];
+      btn.dataset.fzDone = "1";
+      btn.classList.add("fz-perm");
+      btn.innerHTML = '<span class="fz-cb" aria-hidden="true"></span><span class="fz-perm-t"><b>' +
+        (info ? info[0] : btn.textContent.trim()) + '</b>' + (info ? '<small>' + info[1] + '</small>' : '') + '</span>';
+    });
+    if(!box.querySelector('[data-fperm="passwd"]')){
+      var nb = document.createElement("button");
+      nb.type = "button"; nb.className = "chip fz-perm"; nb.setAttribute("data-fperm", "passwd");
+      nb.dataset.fzDone = "1";
+      nb.innerHTML = '<span class="fz-cb" aria-hidden="true"></span><span class="fz-perm-t"><b>' +
+        PERM_TEXT.passwd[0] + '</b><small>' + PERM_TEXT.passwd[1] + '</small></span>';
+      box.appendChild(nb);
+    }
+  }
+  function boot(){
+    var box = q("#setEdit");
+    if(!box) return;
+    obs = new MutationObserver(function(){
+      /* أي إعادة رسم من shop-admin.js بتفضّي المحتوى — لازم نعيد التطبيق */
+      box.dataset.fz = "";
+      setTimeout(apply, 30);
+    });
+    obs.observe(box, { childList:true });
+    var pm = document.getElementById("uFPerms");
+    if(pm && !pm.dataset.fzObs){
+      pm.dataset.fzObs = "1";
+      new MutationObserver(function(){ setTimeout(decoratePerms, 10); }).observe(pm, { childList:true });
+    }
+    setTimeout(decoratePerms, 300);
+    setTimeout(apply, 400);
+    setTimeout(apply, 1500);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  setInterval(decoratePerms, 800);
+})();
+</script><script id="fzdashjs">(function(){
+  "use strict";
+  /* ================= تقويم عربي RTL ================= */
+  var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var DAYS = ["أحد","اتنين","تلات","أربع","خميس","جمعة","سبت"];
+  function q(s,r){ return (r||document).querySelector(s); }
+  function qa(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function pad(n){ return (n<10?"0":"")+n; }
+  function ymd(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+  function startOf(d){ var x=new Date(d); x.setHours(0,0,0,0); return x; }
+  function endOf(d){ var x=new Date(d); x.setHours(23,59,59,999); return x; }
+  function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
+  function sameDay(a,b){ return a && b && ymd(a)===ymd(b); }
+
+  var calEl = null, calState = null;
+
+  function buildCal(){
+    if(calEl) return calEl;
+    calEl = document.createElement("div");
+    calEl.className = "fzcal"; calEl.hidden = true;
+    calEl.innerHTML =
+      '<div class="fzcal-box" role="dialog" aria-label="اختيار التاريخ">' +
+        '<div class="fzcal-top"><button type="button" data-nav="prev" aria-label="السابق">‹</button>' +
+          '<b id="fzCalTitle"></b>' +
+          '<button type="button" data-nav="next" aria-label="التالي">›</button></div>' +
+        '<div class="fzcal-quick">' +
+          '<button type="button" data-q="today">النهاردة</button>' +
+          '<button type="button" data-q="yday">أمس</button>' +
+          '<button type="button" data-q="7">آخر 7 أيام</button>' +
+          '<button type="button" data-q="30">آخر 30 يوم</button>' +
+          '<button type="button" data-q="m0">الشهر ده</button>' +
+          '<button type="button" data-q="m1">الشهر اللي فات</button>' +
+        '</div>' +
+        '<div class="fzcal-dow">' + DAYS.map(function(d){ return "<span>"+d+"</span>"; }).join("") + '</div>' +
+        '<div class="fzcal-grid" id="fzCalGrid"></div>' +
+        '<div class="fzcal-foot"><span id="fzCalRange"></span>' +
+          '<button type="button" class="fzcal-ok" data-ok="1">تطبيق</button></div>' +
+      '</div>';
+    document.body.appendChild(calEl);
+    calEl.addEventListener("click", function(e){
+      if(e.target === calEl){ closeCal(); return; }
+      var nav = e.target.closest("[data-nav]");
+      if(nav){ calState.view.setMonth(calState.view.getMonth() + (nav.dataset.nav==="next"?1:-1)); drawCal(); return; }
+      var qk = e.target.closest("[data-q]");
+      if(qk){ calState.label = qk.textContent.trim(); quick(qk.dataset.q); return; }
+      var day = e.target.closest("[data-day]");
+      if(day){ pickDay(new Date(day.dataset.day)); return; }
+      if(e.target.closest("[data-ok]")){ closeCal(true); }
+    });
+    return calEl;
+  }
+
+  function quick(k){
+    var now = new Date(), from, to = endOf(now);
+    if(k==="today"){ from = startOf(now); to = now; }
+    else if(k==="yday"){ from = startOf(addDays(now,-1)); to = endOf(addDays(now,-1)); }
+    else if(k==="7"){ from = startOf(addDays(now,-6)); to = now; }
+    else if(k==="30"){ from = startOf(addDays(now,-29)); to = now; }
+    else if(k==="m0"){ from = new Date(now.getFullYear(), now.getMonth(), 1); to = now; }
+    else if(k==="m1"){ from = new Date(now.getFullYear(), now.getMonth()-1, 1); to = endOf(new Date(now.getFullYear(), now.getMonth(), 0)); }
+    calState.from = from; calState.to = to; calState.view = new Date(from);
+    drawCal();
+    closeCal(true);
+  }
+
+  function pickDay(d){
+    if(calState.mode === "day"){ calState.from = startOf(d); calState.to = endOf(d); closeCal(true); return; }
+    if(!calState.from || (calState.from && calState.to)){ calState.from = startOf(d); calState.to = null; }
+    else {
+      if(d < calState.from){ calState.to = calState.from; calState.from = startOf(d); }
+      else calState.to = endOf(d);
+    }
+    drawCal();
+  }
+
+  function drawCal(){
+    var st = calState, v = st.view, y = v.getFullYear(), m = v.getMonth();
+    q("#fzCalTitle", calEl).textContent = MONTHS[m] + " " + y;
+    var first = new Date(y, m, 1), start = first.getDay(), days = new Date(y, m+1, 0).getDate();
+    var today = new Date(), cells = [];
+    for(var i=0;i<start;i++) cells.push('<span class="fzcal-mut"></span>');
+    for(var d=1; d<=days; d++){
+      var dt = new Date(y, m, d), cls = "fzcal-d";
+      if(sameDay(dt, today)) cls += " today";
+      if(st.from && sameDay(dt, st.from)) cls += " from";
+      if(st.to && sameDay(dt, st.to)) cls += " to";
+      if(st.from && st.to && dt >= startOf(st.from) && dt <= startOf(st.to)) cls += " in";
+      cells.push('<button type="button" class="'+cls+'" data-day="'+ymd(dt)+'">'+d+'</button>');
+    }
+    q("#fzCalGrid", calEl).innerHTML = cells.join("");
+    var lbl = st.from ? (ymd(st.from) + (st.to && !sameDay(st.from, st.to) ? " ← " + ymd(st.to) : "")) : "اختار يوم";
+    q("#fzCalRange", calEl).textContent = lbl;
+  }
+
+  function openCal(opts){
+    buildCal();
+    calState = { mode: opts.mode || "range", from: opts.from || null, to: opts.to || null,
+      view: new Date(opts.from || new Date()), onPick: opts.onPick };
+    calEl.hidden = false;
+    document.body.classList.add("fzcal-open");
+    drawCal();
+  }
+  function closeCal(apply){
+    if(!calEl) return;
+    calEl.hidden = true;
+    document.body.classList.remove("fzcal-open");
+    if(apply && calState && calState.onPick) calState.onPick(calState.from, calState.to || endOf(calState.from || new Date()));
+  }
+  window.FZCal = { open: openCal, close: closeCal };
+
+  /* ================= xlsx حقيقي ================= */
+  var CRC = (function(){ var t=new Uint32Array(256); for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c = c&1 ? 0xEDB88320 ^ (c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+  function crc32(u8){ var c=0xFFFFFFFF; for(var i=0;i<u8.length;i++) c = CRC[(c ^ u8[i]) & 0xFF] ^ (c>>>8); return (c ^ 0xFFFFFFFF)>>>0; }
+  function zipStore(files){
+    var enc = new TextEncoder(), parts = [], central = [], offset = 0;
+    files.forEach(function(f){
+      var name = enc.encode(f.name), data = f.data, crc = crc32(data);
+      var lh = new Uint8Array(30 + name.length), dv = new DataView(lh.buffer);
+      dv.setUint32(0,0x04034b50,true); dv.setUint16(4,20,true); dv.setUint16(6,0,true); dv.setUint16(8,0,true);
+      dv.setUint16(10,0,true); dv.setUint16(12,0,true); dv.setUint32(14,crc,true);
+      dv.setUint32(18,data.length,true); dv.setUint32(22,data.length,true);
+      dv.setUint16(26,name.length,true); dv.setUint16(28,0,true);
+      lh.set(name,30);
+      parts.push(lh, data);
+      var ch = new Uint8Array(46 + name.length), cv = new DataView(ch.buffer);
+      cv.setUint32(0,0x02014b50,true); cv.setUint16(4,20,true); cv.setUint16(6,20,true);
+      cv.setUint16(8,0,true); cv.setUint16(10,0,true); cv.setUint16(12,0,true); cv.setUint16(14,0,true);
+      cv.setUint32(16,crc,true); cv.setUint32(20,data.length,true); cv.setUint32(24,data.length,true);
+      cv.setUint16(28,name.length,true); cv.setUint16(30,0,true); cv.setUint16(32,0,true);
+      cv.setUint16(34,0,true); cv.setUint16(36,0,true); cv.setUint32(38,0,true); cv.setUint32(42,offset,true);
+      ch.set(name,46);
+      central.push(ch);
+      offset += lh.length + data.length;
+    });
+    var cdSize = central.reduce(function(a,b){ return a+b.length; },0);
+    var end = new Uint8Array(22), ev = new DataView(end.buffer);
+    ev.setUint32(0,0x06054b50,true); ev.setUint16(8,files.length,true); ev.setUint16(10,files.length,true);
+    ev.setUint32(12,cdSize,true); ev.setUint32(16,offset,true);
+    return new Blob(parts.concat(central,[end]), { type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+  function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function colName(n){ var s=""; while(n>0){ var m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; }
+  function sheetXml(headers, rows){
+    var out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
+    out += '<row r="1">' + headers.map(function(h,i){
+      return '<c r="'+colName(i+1)+'1" t="inlineStr"><is><t>'+esc(h)+'</t></is></c>';
+    }).join("") + '</row>';
+    rows.forEach(function(r, ri){
+      out += '<row r="'+(ri+2)+'">' + r.map(function(v,i){
+        var ref = colName(i+1)+(ri+2);
+        if(typeof v === "number" && isFinite(v)) return '<c r="'+ref+'"><v>'+v+'</v></c>';
+        return '<c r="'+ref+'" t="inlineStr"><is><t>'+esc(v)+'</t></is></c>';
+      }).join("") + '</row>';
+    });
+    return out + '</sheetData></worksheet>';
+  }
+  function xlsxDownload(headers, rows, filename){
+    var enc = new TextEncoder();
+    var files = [
+      { name:"[Content_Types].xml", data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>') },
+      { name:"_rels/.rels", data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>') },
+      { name:"xl/workbook.xml", data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="الطلبات" sheetId="1" r:id="rId1"/></sheets></workbook>') },
+      { name:"xl/_rels/workbook.xml.rels", data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>') },
+      { name:"xl/worksheets/sheet1.xml", data: enc.encode(sheetXml(headers, rows)) }
+    ];
+    var blob = zipStore(files);
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  window.FZXlsx = xlsxDownload;
+
+  /* ================= الداشبورد ================= */
+  var range = { from: startOf(new Date()), to: new Date(), label: "النهاردة" };
+  var TOK = function(){ try { return JSON.parse(localStorage.getItem(window.FZKEY())||"{}").token || ""; } catch(e){ return ""; } };
+
+  function fmtMoney(n){ return (Math.round((+n||0)*100)/100).toLocaleString("en-EG"); }
+  function rangeLabel(){
+    if(range.label) return range.label;
+    return ymd(range.from) + " ← " + ymd(range.to);
+  }
+  function iso(d){ return new Date(d).toISOString(); }
+
+  function buildDash(){
+    var pane = q("#pane-dash");
+    if(!pane || q("#fzDash")) return;
+    qa(":scope > *", pane).forEach(function(n){ n.style.display = "none"; });
+    var box = document.createElement("div");
+    box.id = "fzDash";
+    box.innerHTML =
+      '<div class="fzr-bar">' +
+        '<button type="button" class="fzr-btn" id="fzRangeBtn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span id="fzRangeLbl">النهاردة</span></button>' +
+        '<button type="button" class="fzr-x" id="fzExport">تصدير Excel</button>' +
+      '</div>' +
+      '<div class="fzk" id="fzKpis"></div>' +
+      '<div class="panel"><div class="panel-h" id="fzChartH">الطلبات والإيراد</div><div class="fzbars" id="fzBars"></div></div>' +
+      '<div class="panel"><div class="panel-h">أوقات الزحمة بالساعة</div><p class="fz-hint" id="fzHoursCap">بيتحسب من الأوردرات الحقيقية في المدى المختار.</p><div class="fzhours" id="fzHours"></div></div>' +
+      '<div class="panel"><div class="panel-h">أفضل عميل في المدى</div><div id="fzTop" class="rank"></div></div>' +
+      '<div class="panel"><div class="panel-h">ملغي <span class="fz-badge" id="fzCancN">0</span></div><div id="fzCanc" class="rank"></div></div>';
+    pane.insertBefore(box, pane.firstChild);
+    q("#fzRangeBtn").addEventListener("click", function(){
+      window.FZCal.open({ mode: "range", from: range.from, to: range.to, onPick: function(a,b){
+        range.from = a || startOf(new Date()); range.to = b || new Date(); range.label = null;
+        q("#fzRangeLbl").textContent = rangeLabel();
+        load();
+      }});
+    });
+    q("#fzExport").addEventListener("click", exportXlsx);
+  }
+
+  function kpi(label, val, sub, dark){
+    return '<div class="kpi'+(dark?" dark":"")+'"><div class="k">'+label+'</div><div class="v">'+val+
+      (sub?' <span class="mu">'+sub+'</span>':'')+'</div></div>';
+  }
+
+
+  /* ===== أوقات الزحمة ===== */
+  function loadHours(){
+    var box = q("#fzHours"); if(!box) return;
+    window.SB.rpc("shop_hours_hist", { p_token: TOK(), p_from: iso(range.from), p_to: iso(range.to) })
+      .then(function(rows){
+        rows = Array.isArray(rows) ? rows : [];
+        var map = {}; rows.forEach(function(r){ map[+r.h] = +r.c; });
+        var max = 1; Object.keys(map).forEach(function(k){ if(map[k] > max) max = map[k]; });
+        var html = "";
+        for(var h=0; h<24; h++){
+          var c = map[h] || 0;
+          var hgt = c ? Math.max(8, Math.round((c/max)*70)) : 3;
+          var lbl = (h % 3 === 0) ? String(h) : "";
+          html += '<div class="fzh" title="' + h + ':00 — ' + c + '"><div class="b" style="height:' + hgt + 'px"><span>' + (c || "") + '</span></div><div class="d">' + lbl + '</div></div>';
+        }
+        box.innerHTML = html;
+        var top = Object.keys(map).sort(function(a,b){ return map[b]-map[a]; })[0];
+        var cap = q("#fzHoursCap");
+        if(cap) cap.textContent = (top != null && map[top]) ? ("أكتر وقت: " + top + ":00 (" + map[top] + " طلب)") : "مفيش بيانات في المدى ده";
+      }).catch(function(){ box.innerHTML = '<div class="list-empty">مش عارف أحسب أوقات الزحمة دلوقتي</div>'; });
+  }
+
+  function load(){
+    var box = q("#fzDash"); if(!box) return;
+    q("#fzKpis").innerHTML = '<div class="list-empty">بيحمّل…</div>';
+    window.SB.rpc("shop_stats_range", { p_token: TOK(), p_from: iso(range.from), p_to: iso(range.to) })
+      .then(function(res){
+        var k = (res && res.kpis) || {};
+        q("#fzKpis").innerHTML =
+          kpi("طلبات", (k.orders||0), "", false) +
+          kpi("إيراد محصّل", fmtMoney(k.revenue) + " ج.م", "", true) +
+          kpi("متوسط الطلب", fmtMoney(k.avg_order) + " ج.م", "", false) +
+          kpi("عملاء", (k.customers||0), "", false) +
+          kpi("ملغي", (k.cancelled||0), "", false);
+        window.SB.rpc("shop_discounts_total", { p_token: TOK(), p_from: iso(range.from), p_to: iso(range.to) }).then(function(d){
+          if(q("#fzKpis .kpiDisc")) return;
+          q("#fzKpis").insertAdjacentHTML("beforeend", '<div class="kpi kpiDisc"><div class="k">خصومات</div><div class="v">'+ fmtMoney((d&&d.discounts)||0) +' ج.م</div></div>');
+        }).catch(function(){});
+        var top = res && res.top_customer;
+        q("#fzTop").innerHTML = (top && top.customer_name)
+          ? '<div class="i">1</div><div style="flex:1"><b>'+ top.customer_name +'</b><div style="font-size:12px;opacity:.7">'+ (top.customer_phone||"") +'</div></div><span class="v">'+ (top.n||0) +' طلب</span>'
+          : '<div class="empty">مفيش طلبات في المدى ده</div>';
+        var s = (res && res.series) || [];
+        var max = Math.max.apply(null, s.map(function(x){ return +x.c||0; }).concat([1]));
+        q("#fzBars").innerHTML = s.length ? s.map(function(x){
+          var h = Math.max(6, Math.round((+x.c/max)*74));
+          return '<div class="fzb"><div class="b" style="height:'+h+'px"><span>'+ (+x.c) +'</span></div><div class="d">'+ x.d.slice(5) +'</div></div>';
+        }).join("") : '<div class="list-empty">مفيش بيانات في المدى ده</div>';
+        q("#fzChartH").textContent = "الطلبات والإيراد — " + rangeLabel();
+        loadHours();
+        loadCancelled();
+      })
+      .catch(function(e){
+        q("#fzKpis").innerHTML = '<div class="list-empty">'+(e && e.message ? e.message : "مش عارف أجيب الأرقام")+'</div>';
+      });
+  }
+
+  function loadCancelled(){
+    window.SB.rpc("shop_orders_rows", { p_token: TOK(), p_from: iso(range.from), p_to: iso(range.to) })
+      .then(function(rows){
+        var c = (rows||[]).filter(function(r){ return r.status === "cancelled"; });
+        q("#fzCancN").textContent = c.length;
+        q("#fzCanc").innerHTML = c.length ? c.slice(0,12).map(function(r){
+          return '<div class="fzrow"><b>#'+ r.order_no +'</b><span>'+ (r.name||"") +'</span><span class="v">'+ fmtMoney(r.total) +' ج.م</span>'+
+            (r.cancel_reason ? '<span class="fz-reason">'+ r.cancel_reason +'</span>' : '') +'</div>';
+        }).join("") : '<div class="empty">مفيش طلبات ملغية</div>';
+      }).catch(function(){ q("#fzCanc").innerHTML = '<div class="empty">—</div>'; });
+  }
+
+  function exportXlsx(){
+    var btn = q("#fzExport"); var old = btn.textContent;
+    btn.disabled = true; btn.textContent = "بيجهز…";
+    window.SB.rpc("shop_orders_rows", { p_token: TOK(), p_from: iso(range.from), p_to: iso(range.to) })
+      .then(function(rows){
+        rows = rows || [];
+        var ST = { new:"جديد", preparing:"بيتعمل", done:"تم", cancelled:"ملغي" };
+        var head = ["رقم الأوردر","الوقت","الاسم","التليفون","المنطقة","الأصناف","الإجمالي","الحالة","مدفوع؟","سبب الإلغاء"];
+        var body = rows.map(function(r){
+          return [ +r.order_no, (r.at||"").replace("T"," ").slice(0,16), r.name||"", r.phone||"", r.zone||"",
+            r.items||"", +(r.total||0), ST[r.status]||r.status||"", r.paid?"مدفوع":"لا", r.cancel_reason||"" ];
+        });
+        var name = "طلبات-" + ymd(range.from) + (sameDay(range.from, range.to) ? "" : "-" + ymd(range.to)) + ".xlsx";
+        window.FZXlsx(head, body, name);
+        btn.textContent = "اتصدّر ✓";
+        setTimeout(function(){ btn.textContent = old; btn.disabled = false; }, 1800);
+      })
+      .catch(function(e){ btn.textContent = old; btn.disabled = false; alert(e && e.message ? e.message : "فشل التصدير"); });
+  }
+
+  function boot(){
+    var pane = q("#pane-dash");
+    if(!pane) return;
+    if(!q("#fzDash")) buildDash();
+    if(q("#fzRangeLbl")) q("#fzRangeLbl").textContent = rangeLabel();
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target.closest && e.target.closest('[data-tab="dash"]');
+    if(!t) return;
+    setTimeout(function(){ boot(); if(q("#fzDash")) load(); }, 250);
+  }, false);
+  setTimeout(boot, 1200);
+})();
+</script><script id="fzposjs">(function(){
+  "use strict";
+  var HASPOS = null, busy = false;
+  function q(s,r){ return (r||document).querySelector(s); }
+  function qa(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function tok(){ try { return JSON.parse(localStorage.getItem(window.FZKEY())||"{}").token || ""; } catch(e){ return ""; } }
+  function hdr(){ return { apikey: window.SB.cfg.anon, Authorization: "Bearer " + window.SB.cfg.anon }; }
+  function loadFlag(cb){
+    if(HASPOS !== null) return cb(HASPOS);
+    fetch(window.SB.cfg.url + "/rest/v1/restaurant_menus?restaurant_id=eq." + window.SB.cfg.restaurant + "&select=menu", { headers: hdr() })
+      .then(function(r){ return r.json(); })
+      .then(function(rows){
+        var s = (rows && rows[0] && rows[0].menu && rows[0].menu.shop) || {};
+        HASPOS = (s.hasPos === true || s.hasPos === "true");
+        cb(HASPOS);
+      }).catch(function(){ cb(false); });
+  }
+  window.FZPOS = { reload: function(){ HASPOS = null; decorate(); } };
+
+  function decorate(){
+    if(busy) return;
+    var cards = qa(".card[data-oid]");
+    if(!cards.length) return;
+    loadFlag(function(on){
+      if(!on){ qa(".fz-pos-btn,.fz-pos-badge").forEach(function(e){ e.remove(); }); return; }
+      busy = true;
+      window.SB.rpc("shop_orders_pos", { p_token: tok() })
+        .then(function(map){
+          map = map || {};
+          qa(".card[data-oid]").forEach(function(c){
+            var id = c.getAttribute("data-oid"), no = map[id];
+            var foot = c.querySelector(".c-foot");
+            if(foot && !foot.querySelector(".fz-pos-btn")){
+              var b = document.createElement("button");
+              b.type = "button"; b.className = "fz-pos-btn" + (no ? " done" : "");
+              b.textContent = no ? ("اتسجل ✓ " + no) : "سجّل في السيستم";
+              b.addEventListener("click", function(ev){ ev.stopPropagation(); ask(id, no); });
+              foot.appendChild(b);
+            } else if(foot){
+              var ex = foot.querySelector(".fz-pos-btn");
+              if(ex){ ex.textContent = no ? ("اتسجل ✓ " + no) : "سجّل في السيستم"; ex.classList.toggle("done", !!no); }
+            }
+            var head = c.querySelector(".c-head");
+            if(head){
+              var bd = head.querySelector(".fz-pos-badge");
+              if(!bd){ bd = document.createElement("span"); bd.className = "fz-pos-badge"; head.appendChild(bd); }
+              bd.textContent = no ? ("اتسجل ✓ " + no) : "مش متسجل";
+              bd.classList.toggle("ok", !!no);
+            }
+          });
+          busy = false;
+        }).catch(function(){ busy = false; });
+    });
+  }
+
+  function ask(id, cur){
+    var v = window.prompt("رقم الأوردر في سيستم المحل؟", cur || "");
+    if(v === null) return;
+    v = String(v).trim();
+    window.SB.rpc("shop_set_pos_no", { p_token: tok(), p_order_id: id, p_pos_no: v })
+      .then(function(){ if(window.SHOP && window.SHOP.toast) window.SHOP.toast(v ? ("اتسجل ✓ " + v) : "اتشال التسجيل"); decorate(); })
+      .catch(function(e){ alert(e && e.message ? e.message : "مش عارف أسجّل"); });
+  }
+
+  var t = null;
+  function kick(){ clearTimeout(t); t = setTimeout(decorate, 500); }
+  function boot(){
+    var board = q("#board");
+    if(!board) return;
+    new MutationObserver(kick).observe(board, { childList:true, subtree:true });
+    kick();
+    setInterval(decorate, 4000);
+  }
+  /* حالة الاتصال تظهر في شيب «متصل» نفسه — مفيش بانر */
+  var lastOk = null;
+  function clockAr(d){
+    var h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? "ص" : "م", h12 = h % 12; if(h12 === 0) h12 = 12;
+    function ar(v){ return String(v).replace(/[0-9]/g, function(x){ return x; }); }
+    return ar(h12) + ":" + ar(m < 10 ? "0" + m : m) + " " + ap;
+  }
+  function watchLive(){
+    var live = document.getElementById("live");
+    if(!live) return;
+    var span = live.querySelector("span") || live;
+    function paint(){
+      var off = live.classList.contains("off");
+      if(off){
+        span.textContent = "أوفلاين" + (lastOk ? " · آخر تحديث " + clockAr(lastOk) : "");
+        if(!live.classList.contains("fz-off")) live.classList.add("fz-off");
+      } else {
+        lastOk = new Date();
+        span.textContent = "متصل";
+        if(live.classList.contains("fz-off")) live.classList.remove("fz-off");
+      }
+    }
+    new MutationObserver(paint).observe(live, { attributes:true, attributeFilter:["class"] });
+    paint();
+    setInterval(function(){ if(!live.classList.contains("off")) lastOk = new Date(); }, 20000);
+  }
+
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot, 1500); setTimeout(watchLive, 2000); });
+  else { setTimeout(boot, 1500); setTimeout(watchLive, 2000); }
+})();
+</script><script id="fzhdrjs">(function(){
+  "use strict";
+  var off = null;   // فرق ساعة السيرفر عن الجهاز
+  function q(s,r){ return (r||document).querySelector(s); }
+  function sess(){ try { return JSON.parse(localStorage.getItem(window.FZKEY())||"{}"); } catch(e){ return {}; } }
+  function ar(v){ return String(v).replace(/[0-9]/g, function(x){ return x; }); }
+  function timeStr(d){
+    var h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? "ص" : "م", h12 = h % 12;
+    if(h12 === 0) h12 = 12;
+    return ar(h12) + ":" + ar(m < 10 ? "0" + m : m) + " " + ap;
+  }
+  function dateStr(d){
+    var MO = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    return ar(d.getDate()) + " " + MO[d.getMonth()];
+  }
+  function syncClock(cb){
+    fetch(window.SB.cfg.url + "/rest/v1/?apikey=" + encodeURIComponent(window.SB.cfg.anon), { method:"HEAD", cache:"no-store" })
+      .then(function(r){
+        var h = r.headers.get("date");
+        if(h){ var s = Date.parse(h); if(!isNaN(s)) off = s - Date.now(); }
+        cb();
+      })
+      .catch(function(){ cb(); });
+  }
+  function paint(){
+    var el = q("#fzClock");
+    if(!el) return;
+    var s = sess();
+    var who = s.username || s.user || s.name || "";
+    var d = new Date(Date.now() + (off || 0));
+    el.innerHTML = '<b>' + (who || "—") + '</b><span>' + dateStr(d) + ' · ' + timeStr(d) + '</span>';
+  }
+  function mount(){
+    var acts = q(".top-actions");
+    if(!acts || q("#fzClock")) { paint(); return; }
+    var el = document.createElement("div");
+    el.id = "fzClock"; el.className = "fz-clock";
+    acts.insertBefore(el, acts.firstChild);
+    paint();
+    setInterval(paint, 30000);
+  }
+  /* شريط الشفت: بس الأوردرات والمبلغ */
+  function slimShift(){
+    var el = q("#shiftLine");
+    if(!el || el.hidden) return;
+    var t = el.textContent || "";
+    if(el.dataset.fzSlim === "1" && t.indexOf("أوردر") > -1) return;
+    var m = t.match(/([٠-٩\d]+)\s*طلب/), n = t.match(/([٠-٩\d]+)\s*ج\.م/);
+    if(!m && !n) return;
+    el.dataset.fzSlim = "1";
+    el.innerHTML = '<span class="fz-shift">' + (m ? m[1] : "٠") + ' أوردر · ' + (n ? n[1] : "٠") + ' ج.م</span>';
+  }
+  function boot(){
+    mount();
+    syncClock(paint);
+    slimShift();
+    var el = q("#shiftLine");
+    if(el) new MutationObserver(function(){ slimShift(); }).observe(el, { childList:true, characterData:true, subtree:true });
+    setInterval(slimShift, 3000);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot, 2500); });
+  else setTimeout(boot, 2500);
+  setTimeout(boot, 6000);
+})();
+</script><script id="fzboardjs">(function(){
+  "use strict";
+  var STAGES = [
+    { key:"new",  label:"جديد",         next:"تم الاستلام" },
+    { key:"prep", label:"تم الاستلام",  next:"خرج من المحل" },
+    { key:"road", label:"خرج من المحل", next:"تم الانتهاء" },
+    { key:"done", label:"تم الانتهاء",  next:null }
+  ];
+  var TAB = "new", DATA = [], STAGES_CFG = null, ready = false, COUR = null;
+  var DEFAULT_REASONS = ["العميل غيّر رأيه","مفيش أوردر من العميل","صنف خلص","تأخير","عنوان غلط","طلب مكرر"];
+  function q(s,r){ return (r||document).querySelector(s); }
+  function qa(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function tok(){ try { return JSON.parse(localStorage.getItem(window.FZKEY())||"{}").token || ""; } catch(e){ return ""; } }
+  function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function ar(v){ return String(v).replace(/[0-9]/g, function(x){ return x; }); }
+  function money(n){ return ar(Math.round((+n||0)*100)/100); }
+  function clockOf(iso){
+    if(!iso) return "";
+    var d = new Date(iso); if(isNaN(d)) return "";
+    var h = d.getHours(), m = d.getMinutes(), ap = h<12?"ص":"م", h12 = h%12; if(h12===0) h12=12;
+    return ar(h12)+":"+ar(m<10?"0"+m:m)+" "+ap;
+  }
+  function dayTime(iso){
+    if(!iso) return "";
+    var d = new Date(iso); if(isNaN(d)) return "";
+    return ar(d.getDate())+"/"+ar(d.getMonth()+1)+" · "+clockOf(iso);
+  }
+  function stageOf(o){
+    var s = o.stage || "";
+    if(o.status === "cancelled") return "cancelled";
+    if(s === "prep" || s === "ready") return "prep";
+    if(s === "road") return "road";
+    if(s === "done" || o.status === "done") return "done";
+    return "new";
+  }
+  function stageLabel(k){
+    for(var i=0;i<STAGES.length;i++) if(STAGES[i].key === k) return STAGES[i].label;
+    return k === "cancelled" ? "ملغي" : "جديد";
+  }
+  function nextOf(k){
+    for(var i=0;i<STAGES.length;i++) if(STAGES[i].key === k) return STAGES[i].next;
+    return null;
+  }
+  /* مفتاح المرحلة اللي بعد كده — من ترتيب المراحل نفسه، مش من الاسم */
+  function nextKeyOf(k){
+    for(var i=0;i<STAGES.length;i++){
+      if(STAGES[i].key === k){ var nx = STAGES[i+1]; return nx ? nx.key : null; }
+    }
+    return null;
+  }
+
+  /* ===== طابور الحركات وقت انقطاع النت ===== */
+  var QKEY = "fz_pending_actions";
+  function qload(){ try { return JSON.parse(localStorage.getItem(QKEY) || "[]"); } catch(e){ return []; } }
+  function qsave(list){ try { localStorage.setItem(QKEY, JSON.stringify(list)); } catch(e){} paintPending(); }
+  function pendingMap(){
+    var m = {};
+    qload().forEach(function(x){ m[x.a.p_order_id] = (m[x.a.p_order_id] || 0) + 1; });
+    return m;
+  }
+  function paintPending(){
+    var pm = pendingMap(), n = 0;
+    Object.keys(pm).forEach(function(k){ n += pm[k]; });
+    var bar = q("#fzPendBar");
+    if(!bar && n){
+      bar = document.createElement("div");
+      bar.id = "fzPendBar"; bar.className = "fz-pendbar";
+      var list = q("#fzList");
+      if(list && list.parentNode) list.parentNode.insertBefore(bar, list);
+    }
+    if(bar){ bar.hidden = !n; bar.textContent = "فيه " + ar(n) + " حركة لسه مستنية النت — هتتبعت لوحدها أول ما يرجع"; }
+    qa("#fzList .fz-card").forEach(function(c){
+      var id = c.getAttribute("data-oid"), has = !!pm[id];
+      var bd = c.querySelector(".fz-pend");
+      if(has && !bd){ bd = document.createElement("span"); bd.className = "fz-pend"; bd.textContent = "لسه مش متزامن"; c.querySelector(".fz-r1").appendChild(bd); }
+      if(!has && bd) bd.remove();
+    });
+  }
+  function isNetErr(e){
+    if(e && (e.code === "NET" || e.code === "TIMEOUT" || e.code === "OFFLINE")) return true;
+    var m = (e && (e.message || e.error_description || "")).toString();
+    return /Failed to fetch|NetworkError|Load failed|network|fetch failed/i.test(m);
+  }
+  var RPC = { stage:"shop_set_stage_guard", cancel:"shop_set_cancel", note:"shop_set_note", pos:"shop_set_pos_no" };
+  function send(kind, args, label, onOk, onErr){
+    window.SB.rpc(RPC[kind], args).then(function(r){ if(onOk) onOk(r); }).catch(function(e){
+      if(isNetErr(e)){
+        var list = qload();
+        list.push({ k:kind, a:args, l:label || "", ts:Date.now() });
+        qsave(list);
+        if(window.SHOP && window.SHOP.toast) window.SHOP.toast("النت قاطع — الحركة اتحفظت وهتتبعت لوحدها");
+        paintPending();
+      } else if(onErr) onErr(e);
+    });
+  }
+  function flush(){
+    var list = qload();
+    if(!list.length) return;
+    var next = [], busyN = 0;
+    (function step(i){
+      if(i >= list.length){
+        qsave(next);
+        if(next.length === 0) load();
+        return;
+      }
+      var it = list[i];
+      window.SB.rpc(RPC[it.k], it.a).then(function(){
+        step(i+1);
+      }).catch(function(e){
+        if(isNetErr(e)){ next.push(it); }
+        /* مرفوض (قديم/مش مسموح) → يختفي بهدوء والشاشة تتحدث */
+        step(i+1);
+      });
+    })(0);
+  }
+
+  function shell(){
+    var pane = q("#pane-board");
+    if(!pane || q("#fzBoard")) return;
+    var box = document.createElement("div");
+    box.id = "fzBoard";
+    box.innerHTML =
+      '<div class="fz-sw" id="fzSw"></div>' +
+      '<div class="fz-list" id="fzList"></div>';
+    pane.appendChild(box);
+  }
+
+  function paintSwitcher(){
+    var sw = q("#fzSw"); if(!sw) return;
+    var tabs = STAGES.map(function(s){ return { k:s.key, t:s.label }; });
+    tabs.push({ k:"cancelled", t:"ملغي" });
+    sw.innerHTML = tabs.map(function(x){
+      var n = DATA.filter(function(o){ return stageOf(o) === x.k; }).length;
+      return '<button type="button" data-k="'+x.k+'" class="'+(TAB===x.k?"on":"")+'">'+x.t+
+        (n ? ' <b>'+ar(n)+'</b>' : '')+'</button>';
+    }).join("");
+  }
+
+
+  function courierPick(o){
+    var list = COUR || [];
+    var cur = o.courier_id || "";
+    var opts = '<option value="">بدون طيار</option>' + list.map(function(c){
+      return '<option value="'+esc(c.id)+'"'+(cur===c.id?" selected":"")+'>'+esc(c.name)+'</option>';
+    }).join("");
+    return '<select data-assign="'+esc(o.id)+'">'+opts+'</select>' +
+      '<button type="button" class="fz-a ghost" data-addcourier="1" style="margin-inline-start:6px">+ طيار</button>';
+  }
+  function loadCouriers(){
+    window.SB.rpc("shop_couriers_list", { p_token: tok() }).then(function(rows){
+      COUR = Array.isArray(rows) ? rows : [];
+      if(DATA.length) paint();
+    }).catch(function(){});
+  }
+
+  function card(o){
+    var k = stageOf(o), nxt = nextOf(k);
+    var items = (o.items||[]).map(function(it){
+      var sub = [it.size].concat(it.addons||[]).filter(Boolean).join(" · ");
+      return '<li><span><bdi dir="ltr">'+ar(it.qty)+'×</bdi> '+esc(it.name)+(sub?' <small>'+esc(sub)+'</small>':'')+'</span>'+
+        '<b>'+money(it.unit_price*it.qty)+'</b></li>';
+    }).join("");
+    var cancel = k === "cancelled"
+      ? '<div class="fz-cx"><b>اتلغى</b> '+dayTime(o.status_changed_at)+
+        (o.status_by?' · بواسطة '+esc(o.status_by):'')+
+        (o.cancel_reason?'<br><span>السبب: '+esc(o.cancel_reason)+'</span>':'')+
+        '<br><span>كان في مرحلة: '+esc(stageLabel(o.stage && o.stage!=="done"? (o.stage==="road"?"road":(o.stage==="prep"||o.stage==="ready"?"prep":"new")) : "new"))+'</span></div>'
+      : '';
+    var acts = '';
+    if(k !== "cancelled" && k !== "done" && nxt){
+      acts += '<button type="button" class="fz-a primary" data-adv="'+esc(o.id)+'" data-stage="'+esc(k)+'" data-from="'+esc(o.status || "")+'">التالي: '+nxt+'</button>';
+    }
+    if(window.FZP){
+      acts += '<button type="button" class="fz-a ghost" data-print="'+esc(o.id)+'">طباعة</button>';
+    }
+    if(k !== "cancelled" && k !== "done"){
+      acts += '<button type="button" class="fz-a ghost" data-cancel="'+esc(o.id)+'">إلغاء</button>';
+    }
+    return '<article class="fz-card '+(k==="new"?"isnew":"")+'" data-oid="'+esc(o.id)+'">' +
+      '<div class="fz-r1"><b class="fz-no">#'+esc(o.order_no)+'</b>'+
+        '<span class="fz-time">'+clockOf(o.created_at)+'</span>'+
+        '<span class="fz-st st-'+k+'">'+stageLabel(k)+'</span></div>' +
+      '<div class="fz-r2"><b>'+esc(o.name||"")+'</b><a href="tel:'+esc(o.phone||"")+'" class="fz-ph">'+esc(o.phone||"")+'</a>'+
+        ((+o.phone_orders||0) > 1 ? '<span class="fz-old">عميل قديم · '+ar(o.phone_orders)+' طلب</span>' : '')+
+        '<span class="fz-tot">'+money(o.total)+' ج.م</span></div>' +
+      ((+o.discount||0) > 0 ? '<div class="fz-disc">خصم '+esc(o.discount_code||"")+' · − '+money(o.discount)+' ج.م</div>' : '') +
+      (o.scheduled_for ? '<div class="fz-sched">مجدول · '+dayTime(o.scheduled_for)+'</div>' : '') +
+      '<div class="fz-more">' +
+        '<div class="fz-line"><span>التوصيل</span><b>'+esc(o.zone_name||o.mode||"")+(o.street?' · '+esc(o.street):'')+(o.building?' · '+esc(o.building):'')+'</b></div>' +
+        (o.table_no?'<div class="fz-line"><span>ترابيزة</span><b>'+esc(o.table_no)+'</b></div>':'') +
+        (items?'<ul class="fz-items">'+items+'</ul>':'') +
+        '<div class="fz-line"><span>الطيار</span>' + courierPick(o) + '</div>' +
+        (o.note?'<div class="fz-note"><b>ملاحظة العميل:</b> '+esc(o.note)+'</div>':'') +
+        '<div class="fz-shopnote"><label>ملاحظات المحل</label>' +
+          '<textarea data-note="'+esc(o.id)+'" rows="2" placeholder="حاجة تتقال للمطبخ أو للطيار">'+esc(o.notes_shop||"")+'</textarea>' +
+          '<button type="button" class="fz-a ghost" data-savenote="'+esc(o.id)+'">حفظ الملاحظة</button></div>' +
+        cancel +
+        '<div class="fz-acts">'+acts+'</div>' +
+      '</div></article>';
+  }
+
+  function paint(){
+    var list = q("#fzList"); if(!list) return;
+    var rows = DATA.filter(function(o){ return stageOf(o) === TAB; });
+    list.innerHTML = rows.length ? rows.map(card).join("")
+      : '<div class="fz-empty">مفيش أوردرات في «'+stageLabel(TAB)+'» دلوقتي</div>';
+    paintSwitcher();
+    paintPending();
+    try { stampScheduled(); } catch(e){}
+    /* بنخفي بورد shop.js كل مرة — مش مرة واحدة بس، عشان مفيش كارت مكرر */
+    qa("#board, #emptyBoard, #shiftLine").forEach(function(n){ if(n) n.style.display = "none"; });
+    ready = true;
+  }
+
+
+  /* شارة «مجدول» على الكارت — شغالة مع كارت fz وكارت shop.js الاتنين */
+  function stampScheduled(){
+    if(!DATA || !DATA.length) return;
+    var byId = {};
+    DATA.forEach(function(o){ byId[o.id] = o; });
+    qa("[data-oid]").forEach(function(c){
+      var o = byId[c.getAttribute("data-oid")];
+      if(!o || !o.scheduled_for) return;
+      if(c.querySelector(".fz-sched")) return;
+      var el = document.createElement("div");
+      el.className = "fz-sched";
+      el.textContent = "مجدول · " + dayTime(o.scheduled_for);
+      var head = c.querySelector(".fz-r1") || c.querySelector(".c-head");
+      if(head && head.parentNode === c) head.insertAdjacentElement("afterend", el);
+      else c.insertBefore(el, c.firstChild);
+    });
+  }
+
+  window.FZB = { data: function(){ return DATA; } };
+
+  function load(){
+    window.SB.rpc("shop_board", { p_token: tok() }).then(function(rows){
+      DATA = (Array.isArray(rows) ? rows : (rows && rows.open ? rows.open.concat(rows.done||[]) : [])) || [];
+      paint();
+      try { if (window.FZN) window.FZN.feed(DATA); } catch(e){}
+      try { if (window.FZP) window.FZP.feed(DATA); } catch(e){}
+    }).catch(function(){});
+  }
+
+  function reasons(){
+    try {
+      var m = window.FZSHOP && window.FZSHOP.menu && window.FZSHOP.menu.shop;
+      var r = m && m.cancelReasons;
+      if(typeof r === "string"){ try { var pj = JSON.parse(r); if(Array.isArray(pj) && pj.length) return pj.filter(function(x){ return String(x).trim(); }); } catch(e){} }
+      if(Array.isArray(r) && r.length) return r;
+    } catch(e){}
+    return DEFAULT_REASONS;
+  }
+
+  function askCancel(id){
+    var box = document.createElement("div");
+    box.className = "fz-cx-modal";
+    box.innerHTML = '<div class="fz-cx-box"><h3>اذكر سبب الإلغاء</h3><div class="fz-cx-chips">' +
+      reasons().map(function(r){ return '<button type="button" class="fz-cx-chip" data-r="'+esc(r)+'">'+esc(r)+'</button>'; }).join("") +
+      '<button type="button" class="fz-cx-chip" data-other="1">سبب تاني</button>' +
+      '</div><textarea class="fz-cx-in" id="fzCxIn" rows="3" placeholder="اكتب السبب براحتك" hidden></textarea>' +
+      '<div class="fz-cx-acts"><button type="button" class="fz-a primary" id="fzCxOk">إلغاء الطلب</button>' +
+      '<button type="button" class="fz-a ghost" id="fzCxNo">رجوع</button></div></div>';
+    document.body.appendChild(box);
+    var chosen = "";
+    box.addEventListener("click", function(e){
+      var other = e.target.closest("[data-other]");
+      if(other){
+        chosen = "";
+        qa(".fz-cx-chip", box).forEach(function(c){ c.classList.toggle("on", c === other); });
+        var ta = q("#fzCxIn", box); ta.hidden = false; ta.focus();
+        return;
+      }
+      var chip = e.target.closest("[data-r]");
+      if(chip){
+        chosen = chip.dataset.r;
+        qa(".fz-cx-chip", box).forEach(function(c){ c.classList.toggle("on", c === chip); });
+        var tx = q("#fzCxIn", box); tx.hidden = true; tx.value = "";
+        return;
+      }
+      if(e.target === box || e.target.id === "fzCxNo"){ box.remove(); return; }
+      if(e.target.id === "fzCxOk"){
+        var txt = chosen || (q("#fzCxIn", box).value || "").trim();
+        if(!txt){ q("#fzCxIn", box).focus(); return; }
+        box.remove();
+        send("cancel", { p_token: tok(), p_order_id: id, p_reason: txt }, "إلغاء",
+          function(){ load(); }, function(er){ alert(er && er.message ? er.message : "مش عارف ألغي"); });
+      }
+    });
+  }
+
+  function onListClick(e){
+    var sw = e.target.closest("#fzSw button");
+    if(sw){ TAB = sw.dataset.k; paint(); return; }
+    var adv = e.target.closest("[data-adv]");
+    if(adv){
+      var k = adv.dataset.stage, nxt = nextOf(k), key = nextKeyOf(k);
+      if(!key){ adv.disabled = false; return; }
+      adv.disabled = true;
+      send("stage", { p_token: tok(), p_order_id: adv.dataset.adv, p_stage: key, p_from: adv.dataset.from || null }, "نقل لـ " + nxt, function(){ load(); },
+        function(er){ adv.disabled = false; alert(er && er.message ? er.message : "مش عارف أنقل"); });
+      return;
+    }
+    var as = e.target.closest("[data-assign]");
+    if(as){
+      var cid = as.value || null;
+      window.SB.rpc("shop_assign_courier", { p_token: tok(), p_order_id: as.getAttribute("data-assign"), p_courier_id: cid })
+        .then(function(){ load(); }).catch(function(er){ alert(er && er.message ? er.message : "مش عارف أسند"); });
+      return;
+    }
+    var adc = e.target.closest("[data-addcourier]");
+    if(adc){
+      var nm = prompt("اسم الطيار؟");
+      if(!nm) return;
+      var ph = prompt("رقم تليفونه (اختياري)؟") || "";
+      window.SB.rpc("shop_courier_save", { p_token: tok(), p_name: nm, p_phone: ph }).then(function(r){
+        loadCouriers();
+        var link = location.href.replace(/shop\.html.*$/, "courier.html") + "?c=" + r.code;
+        alert("اتضاف الطيار. ابعتله اللينك ده:\n" + link);
+      }).catch(function(er){ alert(er && er.message ? er.message : "مش عارف أضيف"); });
+      return;
+    }
+    var cx = e.target.closest("[data-cancel]");
+    if(cx){ askCancel(cx.dataset.cancel); return; }
+    var sn = e.target.closest("[data-savenote]");
+    if(sn){
+      var id = sn.dataset.savenote, ta = q('[data-note="'+id+'"]');
+      sn.disabled = true;
+      send("note", { p_token: tok(), p_order_id: id, p_note: ta ? ta.value : "" }, "ملاحظة",
+        function(){ sn.textContent = "اتحفظت ✓"; setTimeout(function(){ sn.textContent = "حفظ الملاحظة"; sn.disabled = false; }, 1500); load(); },
+        function(er){ sn.disabled = false; alert(er && er.message ? er.message : "مش عارف أحفظ"); });
+      return;
+    }
+    var cardEl = e.target.closest(".fz-card");
+    if(cardEl && !e.target.closest("button,a,textarea,input,label")){ cardEl.classList.toggle("open"); }
+  }
+
+  function loadMenu(){
+    try {
+      fetch(window.SB.cfg.url + "/rest/v1/restaurant_menus?restaurant_id=eq." + window.SB.cfg.restaurant + "&select=menu",
+        { headers: { apikey: window.SB.cfg.anon, Authorization: "Bearer " + window.SB.cfg.anon } })
+        .then(function(r){ return r.json(); })
+        .then(function(rows){ window.FZSHOP = { menu: (rows && rows[0] && rows[0].menu) || {} }; })
+        .catch(function(){});
+    } catch(e){}
+  }
+  function boot(){
+    if(!q("#pane-board")) return;
+    if(!window.FZSHOP) loadMenu();
+    shell();
+    var box = q("#fzBoard");
+    if(box && !box.dataset.fzObs){
+      box.dataset.fzObs = "1";
+      box.addEventListener("click", onListClick);
+    }
+    load();
+    loadCouriers();
+    paintPending();
+    flush();
+    setInterval(load, 12000);
+    setInterval(flush, 8000);
+    window.addEventListener("online", function(){ flush(); });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot, 2500); });
+  else setTimeout(boot, 2500);
+  setTimeout(boot, 7000);
+  function hideLegacy(){ qa("#board, #emptyBoard, #shiftLine").forEach(function(n){ if(n) n.style.display = "none"; }); }
+  setInterval(function(){ try { hideLegacy(); stampScheduled(); } catch(e){} }, 2500);
+})();
+</script><script id="fzsubjs">/* ===== قفل الاشتراك ===== */
+(function () {
+  "use strict";
+  function tok() { try { return JSON.parse(localStorage.getItem(window.FZKEY()) || "{}").token || ""; } catch (e) { return ""; } }
+  function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return d; }); }
+  var SHOWN = false;
+
+  function overlay(until) {
+    if (SHOWN) return;
+    SHOWN = true;
+    var ov = document.getElementById("fzSubOv");
+    if (!ov) {
+      ov = document.createElement("div"); ov.id = "fzSubOv";
+      document.body.appendChild(ov);
+    }
+    var d = until ? String(until).slice(0, 10) : "";
+    ov.innerHTML = '<div id="fzSubCard">' +
+      '<div class="fz-sub-ic">!</div>' +
+      '<h2>اشتراكك خلص</h2>' +
+      '<p>الاشتراك انتهى' + (d ? (' في ' + d) : '') + '. شاشة الطلبات واقفة مؤقتًا لحد ما تجدد — بياناتك وأوردراتك زي ما هي.</p>' +
+      '<a class="fz-sub-b" href="tel:01016605274">اتصل بنا للتجديد · 01016605274</a>' +
+      '<a class="fz-sub-b ghost" href="https://wa.me/201016605274?text=' + encodeURIComponent('عايز أجدد اشتراك كواليس — ' + ((window.SB && SB.cfg && SB.cfg.restaurant) || '')) + '" target="_blank" rel="noopener">كلمنا على واتساب</a>' +
+      '<button type="button" class="fz-sub-x" id="fzSubOut">خروج</button></div>';
+    ov.classList.add("on");
+    var out = document.getElementById("fzSubOut");
+    if (out) out.onclick = function () { try { localStorage.removeItem(window.FZKEY()); } catch (e) {} location.reload(); };
+  }
+
+  function check() {
+    if (!tok()) return;
+    window.SB.rpc("shop_sub_status", { p_token: tok() }).then(function (s) {
+      if (s && s.expired) overlay(s.until);
+    }).catch(function () {});
+  }
+
+  /* أي أمر يرجّع SUBEXPIRED → الشاشة */
+  var orig = null;
+  function wrap() {
+    if (!window.SB || !SB.rpc || SB.__fzSub) return;
+    orig = SB.rpc;
+    SB.rpc = function (name, args) {
+      var p = orig.apply(this, arguments);
+      if (p && p.catch) {
+        return p.catch(function (e) {
+          var c = (e && e.code) || "";
+          if (String(c).indexOf("SUBEXPIRED") > -1) {
+            overlay(null);
+          }
+          throw e;
+        });
+      }
+      return p;
+    };
+    SB.__fzSub = true;
+  }
+  if (!wrap()) { setTimeout(wrap, 300); setTimeout(wrap, 1200); }
+  document.addEventListener("DOMContentLoaded", check);
+  setTimeout(check, 2200); setTimeout(check, 6000);
+  window.FZSUB = { check: check, show: overlay };
+})();
+</script><script id="fzkitchenjs">/* ===== شاشة المطبخ ===== */
+(function () {
+  "use strict";
+  var T = null, OPEN = false;
+  function tok() { try { return JSON.parse(localStorage.getItem(window.FZKEY()) || "{}").token || ""; } catch (e) { return ""; } }
+  function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return d; }); }
+  function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function mins(iso) {
+    if (!iso) return 0;
+    var d = new Date(iso); if (isNaN(d)) return 0;
+    return Math.max(0, Math.round((Date.now() - d.getTime()) / 60000));
+  }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+
+  function shell() {
+    var ov = document.getElementById("fzKitchen");
+    if (!ov) {
+      ov = el("div"); ov.id = "fzKitchen";
+      ov.innerHTML = '<div class="fzk-top"><div><b>المطبخ</b><span id="fzkCount"></span></div>' +
+        '<button type="button" id="fzkClose">رجوع للطلبات</button></div>' +
+        '<div class="fzk-grid" id="fzkGrid"></div>';
+      document.body.appendChild(ov);
+      ov.querySelector("#fzkClose").onclick = function () { close(); };
+    }
+    return ov;
+  }
+  function render(rows) {
+    var grid = document.getElementById("fzkGrid");
+    if (!grid) return;
+    var list = (rows || []).filter(function (o) { return o && (o.stage === "prep" || o.stage === "ready") && o.status !== "cancelled" && o.status !== "done"; });
+    list.sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); });
+    var cnt = document.getElementById("fzkCount");
+    if (cnt) cnt.textContent = list.length ? (" · " + ar(list.length) + " أوردر في المطبخ") : " · فاضي";
+    if (!list.length) { grid.innerHTML = '<div class="fzk-empty">مفيش أوردرات في المطبخ دلوقتي</div>'; return; }
+    grid.innerHTML = list.map(function (o) {
+      var items = (o.items || []).map(function (it) {
+        var sub = [it.size].concat(it.addons || []).filter(Boolean).join(" · ");
+        return '<li><b>' + ar(it.qty || 1) + '×</b> ' + esc(it.name) + (sub ? '<i>' + esc(sub) + '</i>' : '') + '</li>';
+      }).join("");
+      var m = mins(o.created_at);
+      var late = m >= 20 ? " late" : "";
+      return '<article class="fzk-card' + late + '" data-kid="' + esc(o.id) + '">' +
+        '<div class="fzk-h"><b class="fzk-no">#' + esc(o.order_no) + '</b><span class="fzk-min">' + ar(m) + ' د</span></div>' +
+        '<ul class="fzk-items">' + items + '</ul>' +
+        (o.note ? '<div class="fzk-note">' + esc(o.note) + '</div>' : '') +
+        (o.notes_shop ? '<div class="fzk-note shop">' + esc(o.notes_shop) + '</div>' : '') +
+        '<button type="button" class="fzk-done" data-kdone="' + esc(o.id) + '" data-kfrom="' + esc(o.status || "") + '">خلص</button>' +
+        '</article>';
+    }).join("");
+  }
+  function load() {
+    if (!OPEN) return;
+    window.SB.rpc("shop_board", { p_token: tok() }).then(function (rows) {
+      render(Array.isArray(rows) ? rows : (rows && rows.open ? rows.open : []));
+    }).catch(function () { });
+  }
+  function open() {
+    shell().classList.add("on");
+    OPEN = true;
+    document.body.classList.add("fzk-lock");
+    load();
+    clearInterval(T);
+    T = setInterval(load, 15000);
+  }
+  function close() {
+    var ov = document.getElementById("fzKitchen");
+    if (ov) ov.classList.remove("on");
+    OPEN = false;
+    document.body.classList.remove("fzk-lock");
+    clearInterval(T);
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#fzkBtn")) { open(); return; }
+    var d = e.target.closest("[data-kdone]");
+    if (d) {
+      d.disabled = true;
+      window.SB.rpc("shop_set_stage_guard", { p_token: tok(), p_order_id: d.getAttribute("data-kdone"), p_stage: "done", p_from: d.getAttribute("data-kfrom") || null })
+        .then(function () { load(); })
+        .catch(function () { d.disabled = false; alert("مش عارف أقفل الأوردر"); });
+      return;
+    }
+  }, true);
+
+  function btn() {
+    if (document.getElementById("fzkBtn")) return;
+    var nb = document.getElementById("fzBlkBtn") || document.getElementById("fzPrintBtn") || document.getElementById("fzNotifBtn");
+    var host = nb ? nb.parentNode : document.getElementById("fzSw");
+    if (!host) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.id = "fzkBtn"; b.title = "شاشة المطبخ";
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v8a3 3 0 0 0 6 0V3"/><path d="M9 11v10"/><path d="M17 3c-1.5 2-2 4-2 6s.5 3 2 3 2-1 2-3-.5-4-2-6z"/><path d="M17 12v9"/></svg>';
+    if (nb && nb.nextSibling) host.insertBefore(b, nb.nextSibling); else host.appendChild(b);
+  }
+  document.addEventListener("DOMContentLoaded", btn);
+  /* يظهر مع التابات على طول: نراقب الدوم لحد ما الزرار اللي جنبه يتولد */
+  try {
+    var _mo = new MutationObserver(function () { if (!document.getElementById("fzkBtn")) btn(); });
+    _mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { _mo.disconnect(); }, 20000);
+  } catch (e) {}
+  setTimeout(btn, 0); setTimeout(btn, 300);
+  window.FZK = { open: open, close: close, reload: load };
+})();
+</script><script id="fzblockjs">/* ===== الأرقام المحظورة: عرض + فك الحظر ===== */
+(function () {
+  "use strict";
+  function tok() { try { return JSON.parse(localStorage.getItem(window.FZKEY()) || "{}").token || ""; } catch (e) { return ""; } }
+  function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return d; }); }
+  function clock(iso) {
+    if (!iso) return "";
+    var d = new Date(iso); if (isNaN(d)) return "";
+    var h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? "ص" : "م", h12 = h % 12 || 12;
+    return ar(h12) + ":" + ar(m < 10 ? "0" + m : m) + " " + ap;
+  }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+
+  function sheet() {
+    var ov = document.getElementById("fzBlkOv");
+    if (!ov) {
+      ov = el("div"); ov.id = "fzBlkOv";
+      ov.innerHTML = '<div id="fzBlkCard"><h3>أرقام محظورة</h3>' +
+        '<p class="fz-blh">الأرقام دي بعتت طلبات كتير في وقت قصير، فالسيرفر بيوقفها شوية. تقدر تفك الحظر عن أي رقم.</p>' +
+        '<div id="fzBlkList"><p class="fz-blh">بنجيب…</p></div>' +
+        '<div class="fz-nb"><button type="button" id="fzBlkClose">تمام</button></div></div>';
+      document.body.appendChild(ov);
+    }
+    var q = function (s) { return ov.querySelector(s); };
+    q("#fzBlkClose").onclick = function () { ov.classList.remove("on"); };
+    ov.classList.add("on");
+    load();
+  }
+  function load() {
+    var box = document.getElementById("fzBlkList");
+    if (!box) return;
+    box.innerHTML = '<p class="fz-blh">بنجيب…</p>';
+    window.SB.rpc("shop_blocked_list", { p_token: tok() }).then(function (rows) {
+      rows = Array.isArray(rows) ? rows : [];
+      if (!rows.length) { box.innerHTML = '<p class="fz-blh">مفيش أرقام محظورة دلوقتي.</p>'; return; }
+      box.innerHTML = rows.map(function (r) {
+        return '<div class="fz-blrow"><div><b dir="ltr">' + String(r.phone || "") + '</b>' +
+          '<small>' + ar(r.tries) + ' محاولة · آخرها ' + clock(r.last) + (r.orders ? ' · عميل قديم (' + ar(r.orders) + ' طلب)' : '') + '</small></div>' +
+          '<button type="button" data-unblock="' + String(r.phone || "") + '">فك الحظر</button></div>';
+      }).join("");
+    }).catch(function () { box.innerHTML = '<p class="fz-blh">مش عارف أجيب القايمة دلوقتي.</p>'; });
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#fzBlkBtn")) { sheet(); return; }
+    var ub = e.target.closest("[data-unblock]");
+    if (ub) {
+      var ph = ub.getAttribute("data-unblock");
+      ub.disabled = true;
+      window.SB.rpc("shop_unblock", { p_token: tok(), p_phone: ph }).then(function () { load(); })
+        .catch(function () { ub.disabled = false; alert("مش عارف أفك الحظر"); });
+      return;
+    }
+    var ov = document.getElementById("fzBlkOv");
+    if (ov && ov.classList.contains("on") && e.target === ov) ov.classList.remove("on");
+  }, true);
+
+  function btn() {
+    var nb = document.getElementById("fzPrintBtn") || document.getElementById("fzNotifBtn");
+    var host = nb ? nb.parentNode : document.getElementById("fzSw");
+    if (!host || document.getElementById("fzBlkBtn")) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.id = "fzBlkBtn"; b.title = "الأرقام المحظورة";
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>';
+    if (nb && nb.nextSibling) host.insertBefore(b, nb.nextSibling); else host.appendChild(b);
+  }
+  document.addEventListener("DOMContentLoaded", btn);
+  setTimeout(btn, 1800); setTimeout(btn, 5000);
+  window.FZBLK = { open: sheet, reload: load };
+})();
+</script><script id="fzprintjs">/* ===== طباعة تيكت الأوردر — مقاسات ٥٨ / 80 مم / A5 / A4، أبيض وأسود، عبر حوار المتصفح ===== */
+(function () {
+  "use strict";
+  var KEY = "fz_print_v1";
+  var D = {
+    auto: false, size: "80", copies: 1, font: "m", margin: "n",
+    cut: true, shop: true, no: true, time: true, items: true,
+    address: true, phone: true, note: true, shopnote: true, total: true
+  };
+  var PRINTED = "fz_printed_v1";
+  var S = { busy: false };
+
+  /* مقاس الورق: @page + عرض المحتوى + الهوامش + حجم الخط الأساسي */
+  var SIZES = {
+    "58": { label: "٥٨ مم", page: "58mm auto", width: "48mm", pad: [2, 3, 4], base: 9.5, big: 22 },
+    "80": { label: "80 مم (٧٨)", page: "80mm auto", width: "72mm", pad: [3, 4, 6], base: 11.5, big: 30 },
+    "a5": { label: "A5", page: "A5", width: "auto", pad: [8, 8, 8], base: 11, big: 34 },
+    "a4": { label: "A4", page: "A4", width: "auto", pad: [12, 12, 12], base: 13, big: 40 }
+  };
+  var FONTS = { s: 0.88, m: 1, l: 1.16 };
+  var MARGINS = { n: 1, w: 1.6, t: 0.6 };
+
+  function load() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || "{}");
+      for (var k in D) if (v[k] !== undefined) D[k] = v[k];
+    } catch (e) {}
+    if (!SIZES[D.size]) D.size = "80";
+    if (!FONTS[D.font]) D.font = "m";
+    if (!MARGINS[D.margin]) D.margin = "n";
+    D.copies = (D.copies === 2) ? 2 : 1;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+  function printed() { try { return JSON.parse(localStorage.getItem(PRINTED) || "[]"); } catch (e) { return []; } }
+  function markPrinted(id) { var a = printed(); a.push(id); try { localStorage.setItem(PRINTED, JSON.stringify(a.slice(-300))); } catch (e) {} }
+  function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return d; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function money(n) { return ar(Number(n || 0)) + " ج.م"; }
+  function shopName() {
+    try { return (window.FZSHOP && FZSHOP.menu && FZSHOP.menu.shop && FZSHOP.menu.shop.name) || (window.CONFIG && CONFIG.shop && CONFIG.shop.name) || "المحل"; }
+    catch (e) { return "المحل"; }
+  }
+  function clockOf(iso) {
+    var d = iso ? new Date(iso) : new Date(); if (isNaN(d)) d = new Date();
+    var h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? "ص" : "م", h12 = h % 12 || 12;
+    return ar(h12) + ":" + ar(m < 10 ? "0" + m : m) + " " + ap;
+  }
+  function dayOf(iso) {
+    var d = iso ? new Date(iso) : new Date(); if (isNaN(d)) d = new Date();
+    return ar(d.getDate()) + "/" + ar(d.getMonth() + 1) + "/" + ar(d.getFullYear());
+  }
+
+  /* ---------- التيكت ---------- */
+  function ticket(o) {
+    var lines = [];
+    if (D.shop) lines.push('<div class="sh">' + esc(shopName()) + "</div>");
+    if (D.no) lines.push('<div class="no">#' + esc(o.order_no) + "</div>");
+    if (D.time) lines.push('<div class="tm">' + esc(clockOf(o.created_at)) + " · " + esc(dayOf(o.created_at)) + "</div>");
+    var modeTxt = o.mode === "delivery" ? "توصيل" : o.mode === "dinein" ? "ع السفرة" : "استلام";
+    lines.push('<div class="md">' + esc(modeTxt) + (o.table ? " · ترابيزة " + esc(o.table) : "") + "</div>");
+    if (D.items) {
+      var rows = (o.items || []).map(function (it) {
+        var sub = [it.size].concat(it.addons || []).filter(Boolean).join(" · ");
+        return '<div class="it"><b>' + ar(it.qty || 1) + "×</b> " + esc(it.name) + (sub ? '<div class="sb">' + esc(sub) + "</div>" : "") + "</div>";
+      }).join("");
+      lines.push('<div class="items">' + rows + "</div>");
+    }
+    if (D.address) {
+      var addr = [];
+      if (o.zone_name || o.zone) addr.push(esc(o.zone_name || o.zone));
+      if (o.street) addr.push(esc(o.street));
+      if (o.building) addr.push(esc(o.building));
+      if (addr.length) lines.push('<div class="ad"><span>العنوان</span>' + addr.join(" · ") + "</div>");
+    }
+    if (D.phone && (o.customer_phone || o.phone)) lines.push('<div class="ad"><span>تليفون</span>' + esc(o.customer_phone || o.phone) + "</div>");
+    if (D.note && o.note) lines.push('<div class="nt"><span>ملاحظة العميل</span>' + esc(o.note) + "</div>");
+    if (D.shopnote && o.notes_shop) lines.push('<div class="nt"><span>ملاحظات المحل</span>' + esc(o.notes_shop) + "</div>");
+    if (D.total) lines.push('<div class="tt"><span>الإجمالي</span>' + money(o.total) + "</div>");
+    if (D.cut) lines.push('<div class="cut">✂ - - - - - - - - - - - -</div>');
+    return lines.join("");
+  }
+
+  /* ---------- CSS لكل مقاس ---------- */
+  function cssFor(sizeKey, fontKey, marginKey) {
+    var sz = SIZES[sizeKey] || SIZES["80"];
+    var fs = FONTS[fontKey] || 1;
+    var mg = MARGINS[marginKey] || 1;
+    var p = sz.pad.map(function (v) { return (v * mg).toFixed(2) + "mm"; });
+    var b = (sz.base * fs).toFixed(2);
+    var big = (sz.big * fs).toFixed(2);
+    var roll = (sizeKey === "58" || sizeKey === "80");
+    return '@page{size:' + sz.page + ';margin:0}' +
+      'html,body{margin:0;padding:0;background:#fff;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      'body{width:' + (roll ? sz.width : "auto") + ';padding:' + p.join(" ") + ';' +
+      'font-family:"SF Arabic","Geeza Pro",Tahoma,Arial,sans-serif;font-size:' + b + 'pt;line-height:1.42;font-weight:600}' +
+      '.tk{page-break-after:always;break-after:page}.tk:last-child{page-break-after:auto;break-after:auto}' +
+      '.sh{font-size:' + (b * 1.25).toFixed(1) + 'pt;font-weight:900;text-align:center;margin:0 0 1mm}' +
+      '.no{font-size:' + big + 'pt;font-weight:900;text-align:center;letter-spacing:.5px;margin:1mm 0;line-height:1.05}' +
+      '.tm,.md{text-align:center;font-size:' + (b * 0.9).toFixed(1) + 'pt;margin:0 0 1mm;font-weight:700}' +
+      '.items{margin:2mm 0;border-top:1.2pt dashed #000;border-bottom:1.2pt dashed #000;padding:2mm 0}' +
+      '.it{font-size:' + (b * 1.08).toFixed(1) + 'pt;font-weight:800;margin:0 0 1.4mm}' +
+      '.it b{font-weight:900}.sb{font-size:' + (b * 0.84).toFixed(1) + 'pt;font-weight:600;margin-inline-start:4mm}' +
+      '.ad,.nt{font-size:' + (b * 0.92).toFixed(1) + 'pt;margin:1mm 0;font-weight:700}' +
+      '.ad span,.nt span{font-weight:900;display:block;font-size:' + (b * 0.8).toFixed(1) + 'pt}' +
+      '.tt{margin-top:2mm;border-top:1.2pt solid #000;padding-top:1.5mm;font-size:' + (b * 1.2).toFixed(1) + 'pt;font-weight:900;display:flex;justify-content:space-between}' +
+      '.cut{margin-top:2mm;font-size:' + (b * 0.85).toFixed(1) + 'pt;text-align:center;letter-spacing:1px;color:#000}' +
+      (roll ? '' : '.sh{font-size:' + (b * 1.5).toFixed(1) + 'pt}.no{font-size:' + (big * 1.2).toFixed(1) + 'pt}.items{margin:6mm 0;padding:4mm 0}.it{margin-bottom:3mm}');
+  }
+
+  /* ---------- المستند الكامل (بيتستخدم للطباعة وللاختبار) ---------- */
+  function docHtml(o, sizeKey, fontKey, marginKey, copies) {
+    var n = copies || D.copies || 1;
+    var one = ticket(o);
+    var body = "";
+    for (var i = 0; i < n; i++) body += '<div class="tk">' + one + "</div>";
+    return '<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>#' + esc(o && o.order_no) + "</title><style>" +
+      cssFor(sizeKey || D.size, fontKey || D.font, marginKey || D.margin) + "</style></head><body>" + body + "</bo' + 'dy></html>";
+  }
+
+  function openPrint(html) {
+    var f = document.getElementById("fzPrintFrame");
+    if (f) f.remove();
+    f = document.createElement("iframe");
+    f.id = "fzPrintFrame";
+    f.style.cssText = "position:fixed;left:-9999px;top:0;width:80mm;height:200mm;border:0";
+    document.body.appendChild(f);
+    var doc = f.contentDocument || f.contentWindow.document;
+    doc.open(); doc.write(html); doc.close();
+    setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {} }, 240);
+  }
+
+  function printOrder(o) {
+    if (!o) return;
+    openPrint(docHtml(o));
+    if (o.id) markPrinted(o.id);
+  }
+  function pdfFallback(o) {
+    var w = window.open("", "_blank");
+    if (!w) { alert("المتصفح منع فتح تاب الطباعة — اسمح بالنوافذ المنبثقة"); return; }
+    w.document.write(docHtml(o) + '<scr' + 'ipt>setTimeout(function(){try{window.print()}catch(e){}},400)</scr' + 'ipt>');
+    w.document.close();
+  }
+
+  function feed(rows) {
+    if (!D.auto || S.busy) return;
+    var list = Array.isArray(rows) ? rows : [];
+    var done = printed();
+    var todo = list.filter(function (o) { return o && o.stage === "new" && o.status !== "cancelled" && o.status !== "done" && done.indexOf(o.id) === -1; });
+    if (!todo.length) return;
+    S.busy = true;
+    var i = 0;
+    (function next() {
+      if (i >= todo.length) { S.busy = false; return; }
+      printOrder(todo[i++]);
+      setTimeout(next, 1500);
+    })();
+  }
+
+  /* ---------- شيت الإعدادات ---------- */
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+
+  function testTicket() {
+    return {
+      order_no: "١٢٣", created_at: new Date().toISOString(), mode: "delivery",
+      items: [
+        { name: "تشيز كينج", qty: 2, size: "وسط", addons: ["جبنة زيادة", "بدون بصل"] },
+        { name: "برايم أوفر", qty: 1 },
+        { name: "بيبسي", qty: 3, size: "علبة" }
+      ],
+      zone: "الدقي", street: "شارع التحرير", building: "١٢",
+      phone: "01000000000", note: "من غير بصل — تيكت تجريبي",
+      total: 675
+    };
+  }
+
+  function sheet() {
+    var ov = document.getElementById("fzPrintOv");
+    if (!ov) {
+      ov = el("div"); ov.id = "fzPrintOv";
+      ov.innerHTML = '<div id="fzPrintCard"><h3>الطباعة</h3>' +
+        '<div class="fz-nf"><span>مقاس الورق</span><select id="pSize">' +
+        '<option value="58">٥٨ مم</option><option value="80">80 مم (٧٨)</option><option value="a5">A5</option><option value="a4">A4</option></select></div>' +
+        '<div class="fz-nf"><span>عدد النسخ</span><select id="pCopies"><option value="1">١</option><option value="2">٢</option></select></div>' +
+        '<div class="fz-nf"><span>حجم الخط</span><select id="pFont"><option value="s">صغير</option><option value="m">متوسط</option><option value="l">كبير</option></select></div>' +
+        '<div class="fz-nf"><span>الهوامش</span><select id="pMargin"><option value="t">ضيقة</option><option value="n">عادية</option><option value="w">واسعة</option></select></div>' +
+        '<label class="fz-nr"><span>اطبع تلقائي عند وصول أوردر</span><input type="checkbox" id="pAuto"></label>' +
+        '<label class="fz-nr"><span>خط قص بين الأوردرات</span><input type="checkbox" id="pCut"></label>' +
+        '<p class="fz-ph">اللي يطلع في التيكت</p>' +
+        '<label class="fz-nr"><span>اسم المحل</span><input type="checkbox" id="pShop"></label>' +
+        '<label class="fz-nr"><span>رقم الأوردر</span><input type="checkbox" id="pNo"></label>' +
+        '<label class="fz-nr"><span>الوقت والتاريخ</span><input type="checkbox" id="pTime"></label>' +
+        '<label class="fz-nr"><span>الأصناف بالكميات</span><input type="checkbox" id="pItems"></label>' +
+        '<label class="fz-nr"><span>العنوان</span><input type="checkbox" id="pAddress"></label>' +
+        '<label class="fz-nr"><span>تليفون العميل</span><input type="checkbox" id="pPhone"></label>' +
+        '<label class="fz-nr"><span>ملاحظة العميل</span><input type="checkbox" id="pNote"></label>' +
+        '<label class="fz-nr"><span>ملاحظات المحل</span><input type="checkbox" id="pShopnote"></label>' +
+        '<label class="fz-nr"><span>الإجمالي</span><input type="checkbox" id="pTotal"></label>' +
+        '<p class="fz-ph" style="margin-top:10px">الطباعة بتطلع من حوار الطباعة بتاع المتصفح — الطباعة الصامتة مش متاحة من صفحة ويب. اختار الطابعة مرة واحدة من الحوار، وبعدها المتصفح بيفتكرها.</p>' +
+        '<div class="fz-nb"><button type="button" id="pTest">اطبع تيكت تجريبي</button><button type="button" id="pClose">تمام</button></div>' +
+        '</div>';
+      document.body.appendChild(ov);
+    }
+    var q = function (s) { return ov.querySelector(s); };
+    var map = {
+      "#pAuto": "auto", "#pCut": "cut", "#pShop": "shop", "#pNo": "no", "#pTime": "time",
+      "#pItems": "items", "#pAddress": "address", "#pPhone": "phone", "#pNote": "note",
+      "#pShopnote": "shopnote", "#pTotal": "total"
+    };
+    Object.keys(map).forEach(function (sel) {
+      var i = q(sel), k = map[sel];
+      i.checked = !!D[k];
+      i.onchange = function () { D[k] = this.checked; save(); };
+    });
+    q("#pSize").value = D.size;
+    q("#pSize").onchange = function () { D.size = this.value; save(); };
+    q("#pCopies").value = String(D.copies);
+    q("#pCopies").onchange = function () { D.copies = this.value === "2" ? 2 : 1; save(); };
+    q("#pFont").value = D.font;
+    q("#pFont").onchange = function () { D.font = this.value; save(); };
+    q("#pMargin").value = D.margin;
+    q("#pMargin").onchange = function () { D.margin = this.value; save(); };
+    q("#pTest").onclick = function () { printOrder(testTicket()); };
+    q("#pClose").onclick = function () { ov.classList.remove("on"); };
+    ov.classList.add("on");
+  }
+
+  window.FZP = {
+    feed: feed, print: printOrder, pdf: pdfFallback, sheet: sheet, cfg: D,
+    /* للاختبار والقياس */
+    docHtml: docHtml, cssFor: cssFor, testTicket: testTicket
+  };
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#fzPrintBtn")) { sheet(); return; }
+    var pb = e.target.closest("[data-print]");
+    if (pb) {
+      var id = pb.getAttribute("data-print");
+      var rows = (window.FZB && window.FZB.data) ? window.FZB.data() : [];
+      var o = rows.filter(function (x) { return x.id === id; })[0];
+      if (o) printOrder(o); else alert("مش لاقي الأوردر");
+      return;
+    }
+    var ov = document.getElementById("fzPrintOv");
+    if (ov && ov.classList.contains("on") && e.target === ov) ov.classList.remove("on");
+  }, true);
+
+  function pbtn() {
+    var nb = document.getElementById("fzNotifBtn");
+    var host = nb ? nb.parentNode : document.getElementById("fzSw");
+    if (!host || document.getElementById("fzPrintBtn")) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.id = "fzPrintBtn"; b.title = "إعدادات الطباعة";
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>';
+    if (nb && nb.nextSibling) host.insertBefore(b, nb.nextSibling); else host.appendChild(b);
+  }
+  document.addEventListener("DOMContentLoaded", pbtn);
+  setTimeout(pbtn, 1600); setTimeout(pbtn, 4500);
+
+  load();
+})();
+</script><script id="fznotifjs">/* ===== تنبيهات لوحة المحل: صوت + عنوان التاب + فلاش ===== */
+(function () {
+  "use strict";
+  var KEY = "fz_notif_v1";
+  var SEEN = "fz_notif_seen_v1";
+  var D = { on: true, sound: "chime", vol: 70, flash: true, tabTitle: true, late: 20 };
+  var S = { ctx: null, baseTitle: document.title, lateAt: {} };
+
+  function load() {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in D) if (v[k] !== undefined) D[k] = v[k]; } catch (e) {}
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+  function seen() { try { return JSON.parse(localStorage.getItem(SEEN) || "[]"); } catch (e) { return []; } }
+  function setSeen(a) { try { localStorage.setItem(SEEN, JSON.stringify(a.slice(-400))); } catch (e) {} }
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return d; }); }
+
+  function ctx() {
+    if (!S.ctx) { var A = window.AudioContext || window.webkitAudioContext; if (!A) return null; S.ctx = new A(); }
+    if (S.ctx.state === "suspended") S.ctx.resume();
+    return S.ctx;
+  }
+  /* نغمة الأوردر الجديد: تلاتة نغمات صاعدة. نغمة المتأخر: نغمتين واطية مكررة */
+  function beep(kind) {
+    if (!D.on) return;
+    var c = ctx(); if (!c) return;
+    var v = Math.max(0, Math.min(100, +D.vol || 70)) / 100 * 0.5;
+    var notes = kind === "late"
+      ? [[392, 0, .18], [330, .22, .18], [392, .46, .18], [330, .68, .26]]
+      : [[660, 0, .12], [880, .14, .12], [1174, .3, .22]];
+    notes.forEach(function (n) {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = kind === "late" ? "triangle" : "sine";
+      o.frequency.value = n[0];
+      g.gain.setValueAtTime(0, c.currentTime + n[1]);
+      g.gain.linearRampToValueAtTime(v, c.currentTime + n[1] + .02);
+      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + n[1] + n[2]);
+      o.connect(g); g.connect(c.destination);
+      o.start(c.currentTime + n[1]); o.stop(c.currentTime + n[1] + n[2] + .02);
+    });
+  }
+  function flash() {
+    if (!D.flash) return;
+    var b = document.body;
+    b.classList.add("fz-flash");
+    setTimeout(function () { b.classList.remove("fz-flash"); }, 1600);
+    try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+  }
+  function title(n) {
+    if (!D.tabTitle) { document.title = S.baseTitle; return; }
+    document.title = n > 0 ? "(" + ar(n) + ") " + S.baseTitle : S.baseTitle;
+  }
+  function notify(count) {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    try {
+      new Notification("أوردر جديد" + (count > 1 ? " ×" + ar(count) : ""), {
+        body: "فيه " + ar(count) + " أوردر جديد مستني على شاشة الطلبات",
+        tag: "fz-orders", silent: true
+      });
+    } catch (e) {}
+  }
+
+  /* بيتنادى من البورد بعد كل تحديث */
+  function feed(rows) {
+    var list = Array.isArray(rows) ? rows : [];
+    var now = Date.now();
+    var fresh = list.filter(function (o) { return o && o.stage === "new" && o.status !== "cancelled" && o.status !== "done"; });
+    var old = seen(), ids = fresh.map(function (o) { return o.id; });
+    var added = ids.filter(function (id) { return old.indexOf(id) === -1; });
+    title(fresh.length);
+    if (added.length) {
+      beep("new"); flash(); notify(added.length);
+    }
+    /* أوردرات قعدت في «جديد» أكتر من D.late دقيقة */
+    fresh.forEach(function (o) {
+      var t = o.created_at ? new Date(o.created_at).getTime() : 0;
+      if (!t) return;
+      var mins = (now - t) / 60000;
+      if (mins >= (+D.late || 20)) {
+        var last = S.lateAt[o.id] || 0;
+        if (now - last > 5 * 60000) { S.lateAt[o.id] = now; beep("late"); }
+      }
+    });
+    setSeen(old.concat(ids).filter(function (v, i, a) { return a.indexOf(v) === i; }));
+  }
+
+  /* ===== لوحة الإعدادات ===== */
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function sheet() {
+    var ov = document.getElementById("fzNotifOv");
+    if (!ov) {
+      ov = el("div"); ov.id = "fzNotifOv";
+      ov.innerHTML = '<div id="fzNotifCard"><h3>التنبيهات</h3>' +
+        '<label class="fz-nr"><span>صوت التنبيه</span><input type="checkbox" id="nOn"></label>' +
+        '<label class="fz-nr"><span>اهتزاز / فلاش الشاشة</span><input type="checkbox" id="nFlash"></label>' +
+        '<label class="fz-nr"><span>عدد الأوردرات في عنوان التاب</span><input type="checkbox" id="nTitle"></label>' +
+        '<div class="fz-nf"><span>مستوى الصوت</span><input type="range" id="nVol" min="0" max="100" step="5"></div>' +
+        '<div class="fz-nf"><span>تنبيه الأوردر المتأخر بعد</span><input type="number" id="nLate" min="5" max="90" step="5" style="width:70px"> <span>دقيقة</span></div>' +
+        '<div class="fz-nb"><button type="button" id="nTest">جرّب الصوت</button><button type="button" id="nTestLate">جرّب صوت المتأخر</button></div>' +
+        '<div class="fz-nb"><button type="button" id="nAsk">فعّل تنبيه المتصفح</button><button type="button" id="nClose">تمام</button></div>' +
+        '</div>';
+      document.body.appendChild(ov);
+    }
+    var q = function (s) { return ov.querySelector(s); };
+    q("#nOn").checked = !!D.on; q("#nFlash").checked = !!D.flash; q("#nTitle").checked = !!D.tabTitle;
+    q("#nVol").value = D.vol; q("#nLate").value = D.late || 20;
+    q("#nOn").onchange = function () { D.on = this.checked; save(); };
+    q("#nFlash").onchange = function () { D.flash = this.checked; save(); };
+    q("#nTitle").onchange = function () { D.tabTitle = this.checked; save(); if (!this.checked) document.title = S.baseTitle; };
+    q("#nVol").oninput = function () { D.vol = +this.value; save(); };
+    q("#nVol").onchange = function () { beep("new"); };
+    q("#nLate").onchange = function () { D.late = Math.max(5, +this.value || 20); save(); };
+    q("#nTest").onclick = function () { beep("new"); };
+    q("#nTestLate").onclick = function () { beep("late"); };
+    q("#nAsk").onclick = function () {
+      if (!("Notification" in window)) { alert("المتصفح ده مش بيدعم تنبيهات النظام"); return; }
+      Notification.requestPermission().then(function (p) {
+        alert(p === "granted" ? "تمام — هنبهك حتى لو التاب في الخلفية" : "الإذن مرفوض من إعدادات المتصفح");
+      });
+    };
+    q("#nClose").onclick = function () { ov.classList.remove("on"); };
+    ov.classList.add("on");
+  }
+  window.FZN = { feed: feed, sheet: sheet, beep: beep, cfg: D };
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#fzNotifBtn")) { sheet(); return; }
+    var ov = document.getElementById("fzNotifOv");
+    if (ov && ov.classList.contains("on") && e.target === ov) ov.classList.remove("on");
+  }, true);
+
+  /* أول لمسة من المستخدم بتفتح قناة الصوت (شرط المتصفح) */
+  function unlock() { ctx(); document.removeEventListener("pointerdown", unlock, true); }
+  document.addEventListener("pointerdown", unlock, true);
+
+  function btn(){
+    var sw = document.getElementById("fzSw");
+    if (!sw || document.getElementById("fzNotifBtn")) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.id = "fzNotifBtn"; b.title = "إعدادات التنبيهات";
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+    sw.parentNode.insertBefore(b, sw.nextSibling);
+  }
+  document.addEventListener("DOMContentLoaded", btn);
+  setTimeout(btn, 1200); setTimeout(btn, 4000);
+
+  load();
+  document.title = S.baseTitle;
+})();
+</script><script id="fzmenujs">/* أحجام وإضافات مدفوعة للأصناف — بتتظبط من تاب «القايمة» جوه الإدارة */
+(function () {
+  "use strict";
+  var SB = window.SB;
+  if (!SB) return;
+  function q(s, r) { return (r || document).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function ar(t) { return String(t == null ? "" : t).replace(/[0-9]/g, function (d) { return d; }); }
+  function tok() { return window.SHOP && window.SHOP.token ? window.SHOP.token() : null; }
+  function toast(m) { if (window.SHOP && window.SHOP.toast) window.SHOP.toast(m); }
+  function canEdit() {
+    var s = window.SHOP && window.SHOP.sess ? window.SHOP.sess() : null;
+    return !!(s && s.perms && s.perms.settings);
+  }
+  function newId(p) { return (p || "x") + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+
+  var MENU = null;          /* نسخة القايمة من السيرفر — قراءة */
+  var W = null;             /* الصنف اللي بنعدّله دلوقتي */
+  var A = null;             /* الإضافات اللي بنعدّلها دلوقتي */
+  var curIdx = null;
+  var pendingItem = null;   /* { i, sizes, addons } */
+  var pendingAddons = null; /* [ {id,name,price} ] */
+
+  /* ---------- الحفظ: بنحقن تعديلاتنا في القايمة اللي الإدارة بتبعتها ---------- */
+  (function () {
+    var _rpc = SB.rpc;
+    SB.rpc = function (fn, body) {
+      if (fn === "shop_save_menu" && body && body.p_menu) {
+        var m = body.p_menu;
+        if (!m.items) m.items = [];
+        if (!m.addons) m.addons = [];
+        if (pendingAddons) m.addons = pendingAddons.map(function (a) { return { id: a.id, name: a.name, price: +a.price || 0 }; });
+        if (pendingItem) {
+          var it = m.items[pendingItem.i];
+          if (it) {
+            if (pendingItem.sizes && pendingItem.sizes.length) {
+              it.sizes = pendingItem.sizes.map(function (s) { return { id: s.id, name: s.name, price: +s.price || 0 }; });
+            } else { delete it.sizes; }
+            if (pendingItem.addons && pendingItem.addons.length && pendingItem.addons.length < (m.addons || []).length) {
+              it.addons = pendingItem.addons.slice();
+            } else { delete it.addons; }
+          }
+        }
+      }
+      return _rpc.apply(SB, arguments);
+    };
+  })();
+
+  function fetchMenu() {
+    var url = SB.cfg.url + "/rest/v1/restaurant_menus?restaurant_id=eq." +
+      encodeURIComponent(SB.cfg.restaurant) + "&select=menu,version";
+    return fetch(url, { cache: "no-store", headers: { apikey: SB.cfg.anon, Authorization: "Bearer " + SB.cfg.anon } })
+      .then(function (r) { return r.json(); })
+      .then(function (rows) {
+        if (!rows || !rows.length) throw new Error("مفيش قايمة");
+        var m = rows[0].menu || {};
+        ["items", "categories", "zones", "addons"].forEach(function (k) { if (!m[k]) m[k] = []; });
+        MENU = m;
+        return m;
+      });
+  }
+
+  /* ---------- الشيت ---------- */
+  function ensureSheet() {
+    if (q("#fzMenuOv")) return;
+    var d = document.createElement("div");
+    d.id = "fzMenuOv";
+    d.innerHTML = '<div id="fzMenuCard" role="dialog" aria-modal="true" aria-label="أحجام وإضافات">' +
+      '<div class="fz-mh"><b id="fzMenuTitle">أحجام وإضافات</b>' +
+      '<button type="button" id="fzMenuClose" aria-label="إغلاق">✕</button></div>' +
+      '<div id="fzMenuBody"></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener("click", function (e) { if (e.target === d) closeSheet(); });
+    q("#fzMenuClose").addEventListener("click", closeSheet);
+  }
+  function openSheet() { ensureSheet(); q("#fzMenuOv").classList.add("on"); }
+  function closeSheet() {
+    var ov = q("#fzMenuOv");
+    if (ov) ov.classList.remove("on");
+    pendingItem = null;
+    W = null; A = null; curIdx = null;
+  }
+
+  function open() {
+    if (!canEdit()) { toast("مش مسموح لك تعدّل القايمة"); return; }
+    openSheet();
+    q("#fzMenuTitle").textContent = "أحجام وإضافات";
+    q("#fzMenuBody").innerHTML = '<p class="fz-mhint">بيحمّل…</p>';
+    fetchMenu().then(renderList).catch(function (e) {
+      q("#fzMenuBody").innerHTML = '<p class="fz-mhint">' + esc(e.message || "مش عارف يحمّل القايمة") + '</p>';
+    });
+  }
+
+  /* ---------- لستة الأصناف ---------- */
+  function renderList() {
+    q("#fzMenuTitle").textContent = "أحجام وإضافات";
+    q("#fzMenuBody").innerHTML =
+      '<button type="button" class="fz-mbtn ghost" id="fzAddonsGo">الإضافات المدفوعة وأسعارها</button>' +
+      '<input id="fzMenuQ" class="fz-minp" placeholder="دوّر على صنف…" autocomplete="off" style="margin:10px 0">' +
+      '<div id="fzMenuList"></div>';
+    q("#fzAddonsGo").addEventListener("click", openAddons);
+    q("#fzMenuQ").addEventListener("input", paintList);
+    paintList();
+  }
+
+  function itemSummary(it) {
+    var n = (it.sizes || []).length, sel = (it.addons || []).length, all = (MENU.addons || []).length;
+    var out = n ? ar(n) + " أحجام · من " + ar(Math.min.apply(null, it.sizes.map(function (s) { return +s.price || 0; }))) + " ج.م" : "حجم واحد";
+    if (all) out += " · " + (!sel ? "كل الإضافات" : ar(sel) + " إضافة");
+    return out;
+  }
+
+  function paintList() {
+    var box = q("#fzMenuList");
+    if (!box) return;
+    var term = (q("#fzMenuQ").value || "").trim();
+    var rows = MENU.items.map(function (it, i) { return { it: it, i: i }; })
+      .filter(function (x) { return !term || (x.it.name || "").indexOf(term) > -1; });
+    if (!rows.length) { box.innerHTML = '<p class="fz-mhint">مفيش صنف بالاسم ده</p>'; return; }
+    box.innerHTML = rows.map(function (x) {
+      var on = (x.it.sizes || []).length || (x.it.addons || []).length;
+      return '<button type="button" class="fz-mrow' + (on ? " on" : "") + '" data-item="' + x.i + '">' +
+        '<span><b>' + esc(x.it.name) + '</b><small>' + itemSummary(x.it) + '</small></span>' +
+        '<span class="fz-mgo">‹</span></button>';
+    }).join("");
+    qa("[data-item]", box).forEach(function (b) {
+      b.addEventListener("click", function () { openItem(+b.getAttribute("data-item")); });
+    });
+  }
+
+  /* ---------- صنف واحد ---------- */
+  function openItem(i) {
+    var it = MENU.items[i];
+    if (!it) { toast("الصنف مش موجود"); return; }
+    curIdx = i;
+    W = {
+      sizes: (it.sizes || []).map(function (s) { return { id: s.id || newId("sz"), name: s.name || "", price: +s.price || 0 }; }),
+      addons: (it.addons || []).slice()
+    };
+    paintItem();
+  }
+
+  function addonOn(id) { return !W.addons.length || W.addons.indexOf(id) > -1; }
+
+  function paintItem() {
+    var it = MENU.items[curIdx];
+    var all = MENU.addons || [];
+    q("#fzMenuTitle").textContent = "أحجام وإضافات";
+    var html = '<button type="button" class="fz-mback" id="fzBack">‹ رجوع للأصناف</button>' +
+      '<div class="fz-mtitle">' + esc(it.name) + '</div>' +
+      '<p class="fz-mhint">لو الصنف له أحجام، العميل بيختار الحجم والسعر بيتغيّر معاه. لو مفيش أحجام، بياخد السعر الأساسي (' +
+      ar(it.price || 0) + ' ج.م).</p>' +
+      '<div class="fz-msec">الأحجام</div><div id="fzSzRows"></div>' +
+      '<button type="button" class="fz-mbtn ghost" id="fzSzAdd">+ أضف حجم</button>' +
+      '<div class="fz-msec" style="margin-top:16px">الإضافات المدفوعة</div>';
+    if (!all.length) {
+      html += '<p class="fz-mhint">مفيش إضافات متعرّفة لسه — ضيفها من «الإضافات المدفوعة وأسعارها».</p>';
+    } else {
+      html += '<div class="fz-chips">' + all.map(function (a) {
+        return '<button type="button" class="fz-chip' + (addonOn(a.id) ? " on" : "") + '" data-fzadd="' + esc(a.id) + '">' +
+          esc(a.name) + ' +' + ar(a.price || 0) + '</button>';
+      }).join("") + '</div><p class="fz-mhint">دوس على الإضافة تشيلها من الصنف ده بس.</p>';
+    }
+    html += '<div class="fz-macts"><button type="button" class="fz-mbtn" id="fzItemSave">حفظ الصنف</button></div>';
+    q("#fzMenuBody").innerHTML = html;
+
+    q("#fzBack").addEventListener("click", renderList);
+    q("#fzSzAdd").addEventListener("click", function () {
+      W.sizes.push({ id: newId("sz"), name: "", price: 0 });
+      paintSizes();
+    });
+    qa("[data-fzadd]").forEach(function (b) {
+      b.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var id = b.getAttribute("data-fzadd");
+        var allIds = all.map(function (a) { return a.id; });
+        if (addonOn(id)) {
+          var base = W.addons.length ? W.addons.slice() : allIds.slice();
+          W.addons = base.filter(function (x) { return x !== id; });
+        } else {
+          var nx = (W.addons.length ? W.addons : allIds).slice();
+          if (nx.indexOf(id) < 0) nx.push(id);
+          W.addons = nx.length >= allIds.length ? [] : nx;
+        }
+        paintItem();
+      });
+    });
+    q("#fzItemSave").addEventListener("click", saveItem);
+    paintSizes();
+  }
+
+  function paintSizes() {
+    var box = q("#fzSzRows");
+    if (!box) return;
+    if (!W.sizes.length) { box.innerHTML = '<p class="fz-mhint">مفيش أحجام — الصنف بسعر واحد.</p>'; return; }
+    box.innerHTML = W.sizes.map(function (s, i) {
+      return '<div class="fz-sz"><input class="fz-minp szname" data-si="' + i + '" value="' + esc(s.name) + '" placeholder="الحجم (١٠٠ جم)" autocomplete="off">' +
+        '<input class="fz-minp szprice" data-si="' + i + '" inputmode="numeric" value="' + (s.price || 0) + '" placeholder="السعر">' +
+        '<button type="button" class="fz-szdel" data-szdel="' + i + '" aria-label="امسح الحجم">✕</button></div>';
+    }).join("");
+    qa(".szname", box).forEach(function (inp) {
+      inp.addEventListener("input", function () { W.sizes[+inp.getAttribute("data-si")].name = inp.value; });
+    });
+    qa(".szprice", box).forEach(function (inp) {
+      inp.addEventListener("input", function () { W.sizes[+inp.getAttribute("data-si")].price = +inp.value || 0; });
+    });
+    qa("[data-szdel]", box).forEach(function (b) {
+      b.addEventListener("click", function () {
+        W.sizes.splice(+b.getAttribute("data-szdel"), 1);
+        paintSizes();
+      });
+    });
+  }
+
+  function saveItem() {
+    if (!canEdit()) { toast("مش مسموح لك"); return; }
+    for (var i = 0; i < W.sizes.length; i++) {
+      if (!String(W.sizes[i].name || "").trim()) { toast("اكتب اسم كل حجم"); return; }
+      if (!(+W.sizes[i].price > 0)) { toast("اكتب سعر كل حجم"); return; }
+    }
+    var names = W.sizes.map(function (s) { return String(s.name).trim(); });
+    for (var j = 0; j < names.length; j++) {
+      if (names.indexOf(names[j]) !== j) { toast("فيه حجمين بنفس الاسم"); return; }
+    }
+    pendingItem = { i: curIdx, sizes: W.sizes, addons: W.addons };
+    pendingAddons = null;
+    doSave(q("#fzItemSave"), "أحجام وإضافات «" + MENU.items[curIdx].name + "» اتحفظت");
+  }
+
+  /* ---------- الإضافات المدفوعة ---------- */
+  function openAddons() {
+    A = (MENU.addons || []).map(function (a) { return { id: a.id || newId("a"), name: a.name || "", price: +a.price || 0 }; });
+    paintAddons();
+  }
+
+  function paintAddons() {
+    q("#fzMenuTitle").textContent = "الإضافات المدفوعة";
+    var html = '<button type="button" class="fz-mback" id="fzBack">‹ رجوع للأصناف</button>' +
+      '<p class="fz-mhint">دي الإضافات اللي تظهر للعميل قبل ما يضيف للسلة، وسعرها بيتزود على سعر الصنف.</p>' +
+      '<div id="fzAdRows"></div><button type="button" class="fz-mbtn ghost" id="fzAdAdd">+ أضف إضافة</button>' +
+      '<div class="fz-macts"><button type="button" class="fz-mbtn" id="fzAdSave">حفظ الإضافات</button></div>';
+    q("#fzMenuBody").innerHTML = html;
+    q("#fzBack").addEventListener("click", renderList);
+    q("#fzAdAdd").addEventListener("click", function () { A.push({ id: newId("a"), name: "", price: 0 }); paintAdRows(); });
+    q("#fzAdSave").addEventListener("click", saveAddons);
+    paintAdRows();
+  }
+
+  function paintAdRows() {
+    var box = q("#fzAdRows");
+    if (!box) return;
+    if (!A.length) { box.innerHTML = '<p class="fz-mhint">مفيش إضافات لسه.</p>'; return; }
+    box.innerHTML = A.map(function (a, i) {
+      return '<div class="fz-sz"><input class="fz-minp adname" data-ai="' + i + '" value="' + esc(a.name) + '" placeholder="إضافة جبنة" autocomplete="off">' +
+        '<input class="fz-minp adprice" data-ai="' + i + '" inputmode="numeric" value="' + (a.price || 0) + '" placeholder="السعر">' +
+        '<button type="button" class="fz-szdel" data-addel="' + i + '" aria-label="امسح الإضافة">✕</button></div>';
+    }).join("");
+    qa(".adname", box).forEach(function (inp) {
+      inp.addEventListener("input", function () { A[+inp.getAttribute("data-ai")].name = inp.value; });
+    });
+    qa(".adprice", box).forEach(function (inp) {
+      inp.addEventListener("input", function () { A[+inp.getAttribute("data-ai")].price = +inp.value || 0; });
+    });
+    qa("[data-addel]", box).forEach(function (b) {
+      b.addEventListener("click", function () { A.splice(+b.getAttribute("data-addel"), 1); paintAdRows(); });
+    });
+  }
+
+  function saveAddons() {
+    if (!canEdit()) { toast("مش مسموح لك"); return; }
+    for (var i = 0; i < A.length; i++) {
+      if (!String(A[i].name || "").trim()) { toast("اكتب اسم كل إضافة"); return; }
+      if (!(+A[i].price > 0)) { toast("اكتب سعر كل إضافة"); return; }
+    }
+    pendingAddons = A;
+    pendingItem = null;
+    doSave(q("#fzAdSave"), "الإضافات المدفوعة اتحفظت");
+  }
+
+  /* ---------- الحفظ الفعلي: بنستخدم زرار «حفظ ونشر» بتاع الإدارة ---------- */
+  function doSave(btn, okMsg) {
+    var b = q("#menuSave");
+    if (!b) { toast("افتح تاب القايمة الأول"); return; }
+    var old = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "بيحفظ…"; }
+    var t0 = Date.now();
+    b.click();
+    var iv = setInterval(function () {
+      var txt = b.textContent || "";
+      if (/اتحفظ/.test(txt)) {
+        clearInterval(iv);
+        pendingItem = null; pendingAddons = null;
+        if (btn) { btn.disabled = false; btn.textContent = old; }
+        toast(okMsg);
+        fetchMenu().then(function () { if (q("#fzMenuOv") && q("#fzMenuOv").classList.contains("on")) renderList(); }).catch(function () {});
+      } else if (Date.now() - t0 > 9000) {
+        clearInterval(iv);
+        if (btn) { btn.disabled = false; btn.textContent = old; }
+        toast("مش عارف يحفظ — جرّب تاني");
+      }
+    }, 120);
+  }
+
+  /* ---------- زرار في تاب القايمة ---------- */
+  function inject() {
+    var tools = q("#admMenu .tools");
+    if (!tools) return;
+    if (q("#fzMenuBtn")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "fzMenuBtn";
+    b.textContent = "أحجام وإضافات";
+    tools.appendChild(b);
+    b.addEventListener("click", open);
+  }
+  setInterval(inject, 1200);
+  if (document.readyState !== "loading") inject();
+  else document.addEventListener("DOMContentLoaded", inject);
+})();
+</script><script id="fzfeatjs">/* مزايا المحل — بتقرا من السيرفر وتخفي اللي مقفول (والسيرفر بيرفض أوامره كمان) */
+(function () {
+  "use strict";
+  if (!window.SB) return;
+  var F = null;
+  function q(s, r) { return (r || document).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function hide(el) {
+    if (!el) return;
+    if (el.length !== undefined && !el.nodeType) { Array.prototype.forEach.call(el, hide); return; }
+    el.style.display = "none"; el.setAttribute("data-fz-hidden", "1");
+  }
+  function show(el) {
+    if (!el) return;
+    if (el.length !== undefined && !el.nodeType) { Array.prototype.forEach.call(el, show); return; }
+    if (el.getAttribute("data-fz-hidden") === "1") { el.style.display = ""; el.removeAttribute("data-fz-hidden"); }
+  }
+  function rid() { try { return SB.cfg.restaurant; } catch (e) { return ""; } }
+  function isCustomer() { return !!q("#cartbar") || !!q("#isBody"); }
+  function isShop() { return !!q("#tabs") && !!q("#pane-board"); }
+
+  /* ---------- صفحة العميل ---------- */
+  function applyCustomer(f) {
+    var menuOnly = (f.mode === "menu");
+    if (menuOnly) {
+      hide(q("#cartbar"));
+      document.body.classList.remove("has-cart");
+      if (!q("#fzMenuOnly")) {
+        var note = document.createElement("div");
+        note.id = "fzMenuOnly";
+        note.style.cssText = "margin:12px 16px 0;padding:10px 14px;border-radius:12px;background:rgba(214,169,61,.14);" +
+          "border:1px solid rgba(214,169,61,.5);font-size:12.5px;font-weight:800;text-align:center";
+        note.textContent = "المحل ده للعرض بس — القايمة والأسعار، والطلب من الفرع";
+        var host = q("#menu") || q("main") || document.body;
+        if (host && host.parentNode) host.parentNode.insertBefore(note, host);
+      }
+      var add = q("#isAdd");
+      if (add && !add.disabled) { add.textContent = "الطلب من الفرع"; add.disabled = true; }
+    } else {
+      show(q("#cartbar"));
+      var n2 = q("#fzMenuOnly"); if (n2) n2.parentNode.removeChild(n2);
+    }
+    /* أنواع الطلب جوه سلة الطلب */
+    if (f.modes) {
+      qa("#cartSheet [data-mode]").forEach(function (b) {
+        var m = b.getAttribute("data-mode");
+        if (f.modes[m] === false) hide(b); else show(b);
+      });
+    }
+    /* أكواد الخصم */
+    var code = q("#fzCode");
+    if (code) {
+      var row = code.closest(".fz-code, .sum-row, .row, div");
+      if (f.marketing && f.marketing.coupons === false) { hide(code); hide(q("#fzCodeBtn")); hide(q("#fzCodeMsg")); }
+      else { show(code); show(q("#fzCodeBtn")); show(q("#fzCodeMsg")); }
+    }
+    /* أوردر مجدول */
+    if (f.orders && f.orders.scheduled === false) { hide(q("#fzSubCard")); hide(q("#fzSubOut")); }
+    else { show(q("#fzSubCard")); show(q("#fzSubOut")); }
+    /* حساب العميل */
+    if (f.customer && f.customer.account === false) { hide(q("#fzAccBtn")); hide(q("#accPill")); }
+    else { show(q("#fzAccBtn")); show(q("#accPill")); }
+  }
+
+  /* ---------- لوحة المحل ---------- */
+  function applyShop(f) {
+    if (f.ops) {
+      if (f.ops.kitchen === false) hide(q("#fzkBtn")); else show(q("#fzkBtn"));
+      if (f.ops.print === false) hide(q("#fzPrintBtn")); else show(q("#fzPrintBtn"));
+      if (f.ops.sound === false) { hide(q("#fzNotifBtn")); hide(q("#btnSound")); }
+      else { show(q("#fzNotifBtn")); show(q("#btnSound")); }
+      if (f.ops.board === false) hide(q('[data-tab="board"]')); else show(q('[data-tab="board"]'));
+    }
+    if (f.admin) {
+      if (f.admin.dashboard === false) hide(q('[data-tab="dash"]')); else show(q('[data-tab="dash"]'));
+      if (f.admin.reports === false) hide(q('[data-tab="hist"]')); else show(q('[data-tab="hist"]'));
+      if (f.admin.users === false) hide(q('#admTabs2 [data-adm="users"]')); else show(q('#admTabs2 [data-adm="users"]'));
+      if (f.admin.backup === false) hide(q("#fzBackupPanel")); else show(q("#fzBackupPanel"));
+    }
+  }
+
+  function apply(f) {
+    if (!f) return;
+    F = f; window.__fzFeat = f;
+    if (isCustomer()) applyCustomer(f);
+    if (isShop()) applyShop(f);
+  }
+
+  /* إعادة التطبيق لما الشيتات تتبني من جديد */
+  function watch() {
+    var mo = new MutationObserver(function () {
+      if (!F) return;
+      if (isCustomer()) {
+        if (F.mode === "menu") {
+          var add = q("#isAdd");
+          if (add && !add.disabled) { add.textContent = "الطلب من الفرع"; add.disabled = true; }
+          hide(q("#cartbar"));
+        }
+        if (F.modes) qa("#cartSheet [data-mode]").forEach(function (b) {
+          if (F.modes[b.getAttribute("data-mode")] === false) hide(b);
+        });
+        if (F.customer && F.customer.account === false) { hide(q("#fzAccBtn")); hide(q("#accPill")); }
+        if (F.marketing && F.marketing.coupons === false) { hide(q("#fzCode")); hide(q("#fzCodeBtn")); }
+      }
+      if (isShop()) applyShop(F);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function load() {
+    var r = rid();
+    if (!r) return;
+    SB.rpc("shop_features", { p_restaurant: r }).then(apply).catch(function () {});
+    setInterval(function () {
+      SB.rpc("shop_features", { p_restaurant: r }).then(function (f) {
+        if (JSON.stringify(f) !== JSON.stringify(F)) apply(f);
+      }).catch(function () {});
+    }, 60000);
+  }
+
+  function start() { load(); watch(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script><script id="fzerrjs">/* رسائل الخطأ بالعربي — أي فشل من السيرفر يطلع رسالة مفهومة، مش نص إنجليزي تقني */
+(function () {
+  "use strict";
+
+  function txt(e) {
+    if (!e) return "";
+    if (typeof e === "string") return e;
+    return String(e.message || e.msg || e.error_description || e.details || e.hint || "");
+  }
+  function code(e) { return String((e && (e.code || e.status || e.statusCode)) || ""); }
+
+  function isNet(e) {
+    var m = txt(e);
+    return !e || e.name === "TypeError" || /Failed to fetch|NetworkError|Load failed|fetch failed|ERR_NETWORK|network error/i.test(m) || code(e) === "NET";
+  }
+  function isAscii(m) { return /^[\x09\x0a\x0d\x20-\x7e]*$/.test(m); }
+
+  function msg(e) {
+    var m = txt(e).trim(), c = code(e);
+    if (/SESSION|الجلسة انتهت|jwt expired|invalid token/i.test(m) || c === "PGRST301" || c === "401") return "الجلسة انتهت — ادخل تاني";
+    if (isNet(e)) return "مش قادرين نوصل للسيرفر — اتأكد من النت وجرّب تاني";
+    if (c === "42501" || /permission denied|row-level security/i.test(m)) return "مش مسموح لك بالحركة دي";
+    if (c === "23505" || /duplicate key/i.test(m)) return "مسجل قبل كده";
+    if (c === "57014" || /timeout|canceling statement/i.test(m)) return "السيرفر اتأخر — جرّب تاني بعد شوية";
+    if (/SUBEXPIRED|اشتراك/i.test(m)) return "اشتراك المحل خلص — كلّم الدعم للتجديد";
+    if (/RATELIMIT|حد الطلبات|كتير قوي/i.test(m)) return "حاولت كتير في وقت قصير — استنى شوية وجرّب";
+    if (!m) return "حصلت مشكلة — جرّب تاني";
+    if (isAscii(m)) return "حصلت مشكلة — جرّب تاني";
+    return m;
+  }
+
+  function say(t) {
+    try {
+      if (window.SHOP && typeof window.SHOP.toast === "function") return window.SHOP.toast(t);
+      var n = document.getElementById("toast");
+      if (n) {
+        n.textContent = t; n.classList.add("on");
+        clearTimeout(window.__fzErrT);
+        window.__fzErrT = setTimeout(function () { n.classList.remove("on"); }, 3200);
+        return;
+      }
+      if (window.FZACC && window.FZACC.toast) return window.FZACC.toast(t);
+    } catch (e) {}
+  }
+
+  /* كل نداء RPC: أي خطأ بيتحوّل لرسالة عربي مفهومة (مع الحفاظ على الكود) */
+  function wrap() {
+    if (!window.SB || typeof SB.rpc !== "function" || SB.rpc.__fzerr) return !!window.SB;
+    var orig = SB.rpc;
+    var w = function () {
+      var pr = orig.apply(SB, arguments);
+      if (!pr || typeof pr.then !== "function") return pr;
+      return pr.catch(function (e) {
+        try { if (e && !e.__fz) { e.__fz = 1; e.rawMessage = e.message; e.message = msg(e); } } catch (_) {}
+        throw e;
+      });
+    };
+    w.__fzerr = 1;
+    SB.rpc = w;
+    return true;
+  }
+  if (!wrap()) {
+    var tries = 0;
+    var iv = setInterval(function () { if (wrap() || ++tries > 60) clearInterval(iv); }, 120);
+  }
+
+  /* الجلسة انتهت في لوحة المحل: شريط واضح */
+  function sessionBar() {
+    if (document.getElementById("fzSessBar")) return;
+    var d = document.createElement("div");
+    d.id = "fzSessBar";
+    d.style.cssText = "position:fixed;inset-inline:10px;bottom:12px;z-index:9999;background:#B5342A;color:#fff;border-radius:12px;" +
+      "padding:11px 14px;font:800 13px/1.5 inherit;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)";
+    d.textContent = "الجلسة انتهت — ادخل تاني من شاشة الدخول";
+    document.body.appendChild(d);
+    setTimeout(function () { try { d.remove(); } catch (e) {} }, 9000);
+  }
+
+  window.addEventListener("unhandledrejection", function (ev) {
+    var e = ev && ev.reason, m = msg(e);
+    if (/الجلسة انتهت/.test(m) && window.SHOP) { sessionBar(); return; }
+    say(m);
+  });
+  window.addEventListener("error", function (ev) {
+    var e = ev && (ev.error || ev.message);
+    if (isNet(e)) say("مش قادرين نوصل للسيرفر — اتأكد من النت وجرّب تاني");
+  });
+
+  window.FZERR = { msg: msg, say: say };
+})();
+</script><style id="kwtabsfit">@media (max-width:430px){#tabs{gap:4px;padding:8px 8px}#tabs>button{flex:1 1 auto;min-width:0;padding:0 8px;font-size:13px}}</style></body>
+</html>
