@@ -1219,6 +1219,8 @@ document.addEventListener("click", function (ev) {
       scheduled_for: (window.FZWHEN ? window.FZWHEN.get() : "")
     };
     if (mode === "delivery") {
+      var __zok = (CONFIG.zones || []).some(function (z) { return z.id === form.zone; });
+      if (!__zok) form.zone = "";
       if (!form.zone) { toast("اختار المنطقة"); return; }
       if (!String(form.street || "").trim()) { toast("اكتب اسم الشارع"); return; }
       if (!String(form.building || "").trim()) { toast("اكتب رقم العمارة أو اسم المحل"); return; }
@@ -2287,5 +2289,21 @@ window.__refreshMenu=function(){ try{ if(old) old.apply(this,arguments); }catch(
 [300,900,1600,2600,4000].forEach(function(t){setTimeout(fix,t);});
 })();
 </script>
+<script id="fzzonefix">(function(){
+function zones(){try{return (window.CONFIG&&CONFIG.zones)||[];}catch(e){return [];}}
+function key(){try{return String(SB&&SB.cfg&&SB.cfg.restaurant||"")+"::zizo_form_v1";}catch(e){return "";}}
+function sync(){
+  try{
+    var k=key(); if(!k) return;
+    var raw=localStorage.getItem(k); if(!raw) return;
+    var f=JSON.parse(raw); if(!f||!f.zone) return;
+    var ok=zones().some(function(z){return z.id===f.zone;});
+    if(!ok){ f.zone=""; localStorage.setItem(k,JSON.stringify(f)); document.dispatchEvent(new CustomEvent("fzpickzone",{detail:""})); }
+  }catch(e){}
+}
+var old=window.__refreshMenu;
+window.__refreshMenu=function(){ try{ if(old) old.apply(this,arguments); }catch(e){} sync(); };
+[600,1500,3000].forEach(function(t){setTimeout(sync,t);});
+})();</script>
 </body>
 </html>
