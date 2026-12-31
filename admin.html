@@ -337,18 +337,30 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
           '<button data-code="' + esc(s.restaurant_id) + '">كود الدخول</button>' +
           '<button data-edit="' + esc(s.restaurant_id) + '">تعديل</button>' +
           '<button data-copy="' + esc(shopLink(s.restaurant_id, s.custom_domain)) + '">انسخ اللينك</button>' +
+          '<button data-del="' + esc(s.restaurant_id) + '" style="color:#B3261E">حذف المحل</button>' +
         '</div></div>';
     }).join("");
     qa("[data-enter]", box).forEach(function (b) { b.onclick = function () { enter(b.getAttribute("data-enter")); }; });
     qa("[data-edit]", box).forEach(function (b) { b.onclick = function () { openEdit(b.getAttribute("data-edit")); }; });
     qa("[data-code]", box).forEach(function (b) { b.onclick = function () { openCode(b.getAttribute("data-code")); }; });
     qa("[data-feat]", box).forEach(function (b) { b.onclick = function () { openFeatures(b.getAttribute("data-feat")); }; });
+    qa("[data-del]", box).forEach(function (b) { b.onclick = function () { delShop(b.getAttribute("data-del")); }; });
     qa("[data-copy]", box).forEach(function (b) {
       b.onclick = function () {
         var v = b.getAttribute("data-copy");
         try { navigator.clipboard.writeText(v); toast("اتنسخ"); } catch (e) { toast(v); }
       };
     });
+  }
+
+  function delShop(rid) {
+    var typed = prompt("لتأكيد حذف المحل اكتب الكود: " + rid + "\nالحذف بيرجعش — القايمة والأوردرات والعملاء بيتمسحوا.");
+    if (typed === null) return;
+    if (String(typed).trim() !== rid) { toast("الكود مش مطابق — مفيش حذف"); return; }
+    rpc("admin_shop_delete", { p_token: T, p_restaurant: rid }).then(function () {
+      toast("اتحذف المحل");
+      loadShops(); loadStats();
+    }).catch(function (e) { toast(errMsg(e)); });
   }
 
   function enter(rid) {
