@@ -527,8 +527,31 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
       '<label>الدومين الرئيسي لكواليس</label><input id="mDom" value="' + esc(MAIN_DOMAIN) + '" dir="ltr" placeholder="kawalis.com">' +
       '<p class="hint">بيستخدم في النصوص والفوتر. لازم يتظبط في DNS الأول.</p>' +
       '<div class="err" id="mErr" hidden></div>' +
-      '<div class="row" style="margin-top:14px"><button class="primary" id="mSave">حفظ</button><button class="ghost" id="mNo">إغلاق</button></div>');
+      '<hr style="border:0;border-top:1px solid rgba(255,255,255,.14);margin:18px 0">' +
+      '<h3 style="margin:0 0 8px;font-size:14px">تغيير باسورد الأدمن</h3>' +
+      '<label>الباسورد الحالي</label><input id="pwOld" type="password" autocomplete="current-password">' +
+      '<label>الباسورد الجديد</label><input id="pwNew" type="password" autocomplete="new-password">' +
+      '<label>تأكيد الباسورد الجديد</label><input id="pwNew2" type="password" autocomplete="new-password">' +
+      '<div class="err" id="pwErr" hidden></div>' +
+      '<div class="row" style="margin-top:10px"><button class="primary" id="pwSave">غيّر الباسورد</button></div>' +
+      '<div class="row" style="margin-top:14px"><button class="primary" id="mSave">حفظ الدومين</button><button class="ghost" id="mNo">إغلاق</button></div>');
     q("#mNo").onclick = closeSheet;
+    q("#pwSave").onclick = function () {
+      var er = q("#pwErr"); er.hidden = true;
+      var o = q("#pwOld").value, n1 = q("#pwNew").value, n2 = q("#pwNew2").value;
+      function bad(m) { er.textContent = m; er.hidden = false; }
+      if (!o || !n1) return bad("اكتب الباسورد الحالي والجديد");
+      if (n1 !== n2) return bad("الجديد والتأكيد مش زي بعض");
+      if (n1.length < 6) return bad("الباسورد الجديد ٦ حروف على الأقل");
+      var btn = this; btn.disabled = true; btn.textContent = "بيغيّر…";
+      rpc("admin_change_password", { p_token: T, p_old: o, p_new: n1 }).then(function () {
+        toast("الباسورد اتغيّر ✓"); closeSheet();
+      }).catch(function (e) {
+        btn.disabled = false; btn.textContent = "غيّر الباسورد";
+        var m = (e && e.message) || "";
+        bad(/BADPASS/.test(m) ? "الباسورد الحالي غلط" : (/PASSSHORT/.test(m) ? "الباسورد الجديد ٦ حروف على الأقل" : (m || "حصل خطأ")));
+      });
+    };
     q("#mSave").onclick = function () {
       var btn = this; btn.disabled = true; btn.textContent = "بيحفظ…";
       rpc("admin_set_main_domain", { p_token: T, p_domain: q("#mDom").value.trim() }).then(function () {
