@@ -275,10 +275,10 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
   }
   function codeSheet(c) {
     return '<h2>كود دخول المحل</h2>' +
-      '<p class="hint">ده اللي بتديه لصاحب المحل: اسم المستخدم والكود. الكود بيتشاف من هنا بس.</p>' +
+      '<p class="hint">ده اللي بتديه لصاحب المحل. الدخول موحّد لكل المحلات: <b>admin</b> / <b>admin</b>.</p>' +
       '<label>اسم المستخدم</label><input id="cUser" readonly value="' + esc(c.username || "") + '">' +
       '<label>الكود</label><input id="cCode" readonly value="' + esc(c.code || "") + '" style="font-size:22px;letter-spacing:3px;text-align:center;font-weight:800">' +
-      '<div class="row" style="margin-top:10px"><button id="cCopy">انسخ الكود</button><button id="cNew" class="ghost">ولّد كود جديد</button></div>' +
+      '<div class="row" style="margin-top:10px"><button id="cCopy">انسخ الكود</button><button id="cNew" class="ghost">إعادة ضبط الدخول</button></div>' +
       '<p class="hint" id="cMsg"></p>';
   }
   function bindCode(rid, code) {
@@ -301,7 +301,7 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
   function openCode(rid) {
     rpc("admin_shop_code_get", { p_token: T, p_restaurant: rid }).then(function (c) {
       if (!c || !c.known) {
-        openSheet('<h2>كود دخول المحل</h2><p class="hint">المحل ده اتفتح قبل النظام الجديد، فمفيش كود متسجل له. لو ولّدت كود جديد، الباسورد القديم بيبطل فورًا — فمتولّدش لمحل شغال غير لما تكون عايز تغيّره فعلًا.</p><div class="row"><button id="cNew">ولّد كود جديد</button></div><p class="hint" id="cMsg"></p>');
+        openSheet('<h2>كود دخول المحل</h2><p class="hint">المحل ده مفيش له مدير متسجل. اضغط «إعادة ضبط الدخول» وهيتعمل مدير بـ admin / admin.</p><div class="row"><button id="cNew">إعادة ضبط الدخول</button></div><p class="hint" id="cMsg"></p>');
         bindCode(rid, "");
       } else {
         openSheet(codeSheet(c));
