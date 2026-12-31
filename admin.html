@@ -91,12 +91,12 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
   function loadTok() { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
 
   function shopLink(rid, dom) {
-    if (dom) return "https://" + dom + "/index.html";
-    return BASE + rid + "/index.html";
+    if (dom) return "https://" + dom + "/?shop=" + encodeURIComponent(rid);
+    return BASE + "c/?shop=" + encodeURIComponent(rid);
   }
   function panelLink(rid, dom) {
-    if (dom) return "https://" + dom + "/shop.html";
-    return BASE + rid + "/shop.html";
+    if (dom) return "https://" + dom + "/shop.html?shop=" + encodeURIComponent(rid);
+    return BASE + "shop.html?shop=" + encodeURIComponent(rid);
   }
   function errMsg(e) {
     var m = String((e && (e.message || e.error_description)) || e || "");
@@ -358,7 +358,7 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
         localStorage.setItem("zizo_shop_tips_v1:" + rid, "1");
       } catch (e) {}
       toast("فاتح لوحة " + rid);
-      window.open(BASE + rid + "/shop.html", "_blank");
+      window.open(panelLink(rid), "_blank");
     }).catch(function (e) { toast(e.message); });
   }
 
