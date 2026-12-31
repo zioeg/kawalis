@@ -26,17 +26,29 @@
     } catch (e) { /* الحجم كبير أو التخزين مقفول — مش مشكلة */ }
   }
 
+
+  function siteRoot(){var p=location.pathname,i=p.indexOf("/kawalis/");return i>=0?"/kawalis/":"/";}
+  function absUrl(u){ if(!u||typeof u!=="string")return u; if(/^(https?:|data:|blob:|\/)/i.test(u))return u; return siteRoot()+u.replace(/^\.?\//,""); }
+  function fixPathsIn(m){ try{ if(!m)return; if(m.shop&&m.shop.logo)m.shop.logo=absUrl(m.shop.logo);
+    if(m.photos)Object.keys(m.photos).forEach(function(k){m.photos[k]=absUrl(m.photos[k]);});
+    (m.items||[]).forEach(function(it){ if(it&&it.img)it.img=absUrl(it.img); }); }catch(e){} }
   function applyMenu(m, version) {
     if (!m) return false;
+    fixPathsIn(m);
     keys.forEach(function (k) {
       if (m[k] === undefined || m[k] === null) return;
       if (k === "shop" && typeof m.shop === "object") {
+        /* صفحة واحدة لكل المحلات: بنستبدل بيانات المحل كلها من الداتابيز
+           عشان مفيش محل يورّث اسم أو ألوان أو مواعيد محل تاني */
+        var base = { currency: (C.shop && C.shop.currency) || "ج.م" };
         Object.keys(m.shop).forEach(function (p) {
           var v = m.shop[p];
-          /* فاضي في الداتابيز مش معناه امسح اللي متسجل في الصفحة */
-          if (v === "" && C.shop[p]) return;
-          C.shop[p] = v;
+          if (v === "" || v === null || v === undefined) return;
+          base[p] = v;
         });
+        if (m.hours && m.hours.length) base.hours = m.hours;
+        if (!base.modes || !base.modes.length) base.modes = ["delivery"];
+        C.shop = base;
       } else {
         C[k] = m[k];
       }
