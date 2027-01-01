@@ -43,7 +43,7 @@
   <div class="card" id="s1">
     <h2>١) دخول الأدمن</h2>
     <label>اسم المستخدم</label>
-    <input id="u" value="ZIO" autocomplete="username">
+    <input id="u" value="admin" autocomplete="username">
     <label>الباسورد</label>
     <input id="p" type="password" autocomplete="current-password">
     <div class="row" style="margin-top:12px"><button id="login">دخول</button></div>
@@ -106,7 +106,7 @@
     rpc("admin_customer_lookup",{p_token:T,p_phone:ph})
       .then(function(r){
         PHONE=ph;
-        q("#res").innerHTML="<div>حساب عميل: <b>"+r.customers+"</b></div><div>أوردرات: <b>"+r.orders+"</b></div><div>عناوين: <b>"+r.addresses+"</b></div>";
+        q("#res").innerHTML = (r.customers||r.orders||r.addresses) ? ("<div>حساب عميل: <b>"+r.customers+"</b></div><div>أوردرات: <b>"+r.orders+"</b></div><div>عناوين: <b>"+r.addresses+"</b></div>") : "";
         msg("#m2", (r.customers||r.orders)?"دي البيانات اللي هتتمسح":"مفيش أي بيانات بالرقم ده","ok");
         q("#s3").classList.toggle("hide", !(r.customers||r.orders));
       })
