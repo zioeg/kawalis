@@ -572,7 +572,8 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
     };
   }
 
-  var ACT = { login: "دخول", setup: "إعداد أول مرة", shop_create: "محل جديد", shop_update: "تعديل محل", impersonate: "دخول لمحل", main_domain: "الدومين الرئيسي" };
+  var ACT = { login: "دخول", setup: "إعداد أول مرة", shop_create: "محل جديد", shop_update: "تعديل محل", impersonate: "دخول لمحل", main_domain: "الدومين الرئيسي", admin_password: "تغيير كلمة سر الأدمن", customer_erase: "مسح بيانات عميل", shop_code_reset: "إعادة ضبط دخول محل", shop_features: "تعديل مزايا محل", shop_menu_set: "تحميل قايمة محل", shop_provision: "تجهيز محل جديد", shop_delete: "حذف محل", shop_code_get: "عرض كود محل", customer_lookup: "بحث عن عميل" };
+  function actName(k){ if(ACT[k]) return ACT[k]; var s=String(k||"").replace(/_/g," ").trim(); return s?("حركة إدارية: "+s):"حركة إدارية"; }
 
   function openLog() {
     openSheet('<h2>السجل</h2><div id="logBox" class="hint">بيحمّل…</div><div class="row" style="margin-top:12px"><button class="ghost" id="lgNo">إغلاق</button></div>');
@@ -582,7 +583,7 @@ th{color:var(--muted);font-weight:700;font-size:11.5px}
       q("#logBox").innerHTML = '<table><tr><th>الوقت</th><th>مين</th><th>إيه</th><th>المحل</th></tr>' +
         rows.map(function (r) {
           return '<tr><td>' + dtime(r.at) + '</td><td>' + esc(r.admin || "—") + '</td><td>' +
-            esc(ACT[r.action] || r.action) + '</td><td class="mono">' + esc(r.restaurant_id || "—") + '</td></tr>';
+            esc(actName(r.action)) + '</td><td class="mono">' + esc(r.restaurant_id || "—") + '</td></tr>';
         }).join("") + '</table>';
     }).catch(function (e) { q("#logBox").innerHTML = '<span class="err">' + esc(e.message) + '</span>'; });
   }
