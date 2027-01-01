@@ -3454,29 +3454,7 @@ function fill(){
 }
 [0,600,1500].forEach(function(t){setTimeout(fill,t);});
 })();</script>
-<script id="fzsetsave">(function(){
-function tok(){try{var k=localStorage.getItem("zizo_shop_v1:"+SB.cfg.restaurant);return k?(JSON.parse(k).token||""):"";}catch(e){return "";}}
-function val(k){var i=document.querySelector('#setEdit [data-s="'+k+'"]');return i?i.value:undefined;}
-function toast(m){var t=document.getElementById("toast");if(t){t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on");},2400);}}
-document.addEventListener("click",function(e){
-  var b=e.target.closest&&e.target.closest("#setSave"); if(!b) return;
-  e.preventDefault(); e.stopImmediatePropagation();
-  var old=b.textContent; b.disabled=true; b.textContent="بيحفظ…";
-  var t=tok();
-  if(!t){ b.disabled=false; b.textContent=old; toast("الجلسة انتهت — ادخل تاني"); return; }
-  fetch(SB.cfg.url+"/rest/v1/restaurant_menus?restaurant_id=eq."+encodeURIComponent(SB.cfg.restaurant)+"&select=menu",{headers:{apikey:SB.cfg.anon,Authorization:"Bearer "+SB.cfg.anon}})
-    .then(function(r){return r.json();})
-    .then(function(rows){
-      var menu=(rows&&rows[0]&&rows[0].menu)||{}; menu.shop=menu.shop||{};
-      ["name","tagline","phone","whatsapp","address","minOrderMode","minOrder","minPieces","pickupMinutes","closedNote","brandColor","logo"].forEach(function(k){
-        var v=val(k); if(v!==undefined) menu.shop[k]=v;
-      });
-      return SB.rpc("shop_save_menu",{p_token:t,p_menu:menu});
-    })
-    .then(function(){ b.textContent="اتحفظ ✓"; b.disabled=false; toast("الإعدادات اتحفظت"); setTimeout(function(){ b.textContent=old; },1600); })
-    .catch(function(er){ b.disabled=false; b.textContent=old; toast(String((er&&(er.message||er.code))||"مش قادر أحفظ")); });
-},true);
-})();</script>
+
 <script id="fzsetsave2">(function(){
 function tok(){try{var k=localStorage.getItem("zizo_shop_v1:"+SB.cfg.restaurant);return k?(JSON.parse(k).token||""):"";}catch(e){return "";}}
 function val(k){var i=document.querySelector('#setEdit [data-s="'+k+'"]');return i?i.value:undefined;}
