@@ -146,8 +146,13 @@
     $("#setEdit").innerHTML =
       '<div class="panel"><div class="panel-h">بيانات المحل</div>' +
       f("اسم المحل", "name", s.name) + f("السطر تحت الاسم", "tagline", s.tagline) +
-      f("التليفون", "phone", s.phone, "tel") + f("واتساب (2010…)", "whatsapp", s.whatsapp) +
-      f("العنوان", "address", s.address) +
+      f("لوجو المحل (لينك صورة)", "logo", s.logo) +
+      f("لون المحل", "brandColor", s.brandColor || "#B5342A") + '</div>' +
+      '<div class="panel"><div class="panel-h">التليفون</div>' +
+      f("تليفون المحل", "phone", s.phone, "tel") + f("واتساب (2010…)", "whatsapp", s.whatsapp) + '</div>' +
+      '<div class="panel"><div class="panel-h">العنوان</div>' +
+      f("العنوان", "address", s.address) + '</div>' +
+      '<div class="panel"><div class="panel-h">التوصيل والحد الأدنى</div>' +
       (function () {
         var mo = minMode(s);
         var h = '<div class="ed-f"><label>الحد الأدنى للطلب</label><select data-s="minOrderMode">' +
@@ -157,25 +162,21 @@
           '</select></div>';
         if (mo === "amount") h += '<div class="ed-f"><label>الحد الأدنى (ج.م)</label><input data-s="minOrder" type="number" inputmode="numeric" value="' + esc(+(s.minOrder || 0) || "") + '"></div>';
         if (mo === "pieces") h += '<div class="ed-f"><label>أقل عدد ساندوتشات</label><input data-s="minPieces" type="number" inputmode="numeric" value="' + esc(+(s.minPieces || 0) || "") + '"></div>';
-        h += '<p class="ed-note">المحل هو اللي بيحدد: مفيش حد أدنى، أو مبلغ، أو عدد ساندوتشات. العميل بيشوف السبب بكلام المحل، والسيرفر بيرفض بنفس القاعدة.</p>';
         return h;
       })() +
       '<div class="ed-f"><label>التوصيل من (دقيقة) — سيبه فاضي لو مش عايز تعرض وقت</label><input data-s="dmin" type="number" inputmode="numeric" value="' + esc(dm0(s)) + '"></div>' +
       '<div class="ed-f"><label>التوصيل لـ (دقيقة)</label><input data-s="dmax" type="number" inputmode="numeric" value="' + esc(dm1(s)) + '"></div>' +
-      '<p class="ed-note">لو الاتنين فاضيين، الصفحة مش هتقول للعميل وقت توصيل خالص.</p>' +
       f("الاستلام (دقيقة) — فاضي = مش بيظهر", "pickupMinutes", (s.pickupMinutes ? s.pickupMinutes : ""), "number") +
-      f("لوجو المحل (لينك صورة أو assets/img/logo.png)", "logo", s.logo) +
-      f("لون المحل (مثلاً #B5342A)", "brandColor", s.brandColor || "#B5342A") + '</div>' +
+      '' +
       '<div class="panel"><div class="panel-h">حالة المحل</div>' +
       '<label class="ed-switch"><input type="checkbox" id="swClosed" ' + (s.closed ? "checked" : "") + '><span>المحل مقفول دلوقتي</span></label>' +
       '<div class="ed-f"><label>نص يظهر للعميل وهو مقفول</label><input data-s="closedNote" value="' + esc(s.closedNote || "مقفول دلوقتي") + '"></div>' +
       '<label class="ed-switch"><input type="checkbox" id="sw24" ' + (s.open24 ? "checked" : "") + '><span>مفتوح ٢٤ ساعة</span></label>' +
       '<label class="ed-switch"><input type="checkbox" id="swFee" ' + (s.showDeliveryFee ? "checked" : "") + '><span>العميل يشوف سعر التوصيل</span></label>' +
       '<label class="ed-switch"><input type="checkbox" id="swDemo" ' + (s.showDemoBar === false ? "" : "checked") + '><span>شريط «نسخة تجريبية» فوق الصفحة</span></label>' +
-      '<p class="ed-note">شريط النسخة التجريبية بيقول للعميل إن دي نسخة تجريبية مش الصفحة الرسمية — اقفله قبل ما تسلّم الصفحة للمطعم.</p>' +
       '</div>' +
-      '<div class="panel"><div class="panel-h">مواعيد العمل — لكل يوم</div>' +
-      '<p class="ed-note">لو «مفتوح ٢٤ ساعة» شغال، ده بيتجاهل. الوقت اللي بعد نص الليل اكتبه زي 02:00.</p>' +
+      '<div class="panel"><div class="panel-h">أوقات العمل</div>' +
+      '<p class="ed-note">الوقت اللي بعد نص الليل اكتبه زي 02:00.</p>' +
       (function () {
         var st = hoursState();
         return HORDER.map(function (d) {
@@ -187,7 +188,7 @@
         }).join("");
       })() +
       '</div>' +
-      '<div class="panel"><div class="panel-h">المناطق وسعر التوصيل</div>' +
+      '<div class="panel"><div class="panel-h">مناطق التوصيل</div>' +
       (m.zones || []).map(function (z, zi) {
         return '<div class="ed-row ed-zone"><input class="ed-name" data-z="' + zi + '" data-f="name" value="' + esc(z.name) + '">' +
           '<input class="ed-price num" inputmode="numeric" data-z="' + zi + '" data-f="fee" value="' + (z.fee || 0) + '">' +
