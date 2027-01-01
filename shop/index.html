@@ -771,7 +771,7 @@ document.addEventListener('click',function(e){
   function fire(e){ e.dispatchEvent(new Event("input",{bubbles:true})); }
   function setS(key,val){ var i=q('#setEdit [data-s="'+key+'"]'); if(!i) return; i.value = val==null?"":val; fire(i); }
   function getS(key){ var i=q('#setEdit [data-s="'+key+'"]'); return i?i.value:""; }
-  function hint(key,txt){ var i=q('#setEdit [data-s="'+key+'"]'); if(!i) return; var f=i.closest(".ed-f"); if(!f) return; var h=el("p","fz-hint",txt); f.appendChild(h); }
+  function hint(key,txt){ /* الشرح اتشال — الأسماء واضحة */ }
 
   var SWATCHES = ["#141210","#D6A93D","#7C2B33","#B5342A","#1F5C3D","#1B3B6F","#7A4A12","#4A2E5A"];
 
@@ -952,10 +952,10 @@ document.addEventListener('click',function(e){
       /* العناوين والأقسام */
       qa(".panel-h", box).forEach(function(h){
         var t = h.textContent.trim();
-        if(t === "بيانات المحل"){ h.textContent = "الإعدادات وبيانات المحل"; h.parentNode.insertBefore(el("p","fz-hint","التغييرات هنا بتظهر في صفحة العميل."), h.nextSibling); }
-        if(t === "حالة المحل"){ h.textContent = "مواعيد العمل"; h.parentNode.insertBefore(el("p","fz-hint","بتظهر للعميل في صفحة المحل: مفتوح / مغلق + الميعاد."), h.nextSibling); }
+        if(t === "بيانات المحل"){ h.textContent = "بيانات المحل"; }
+        if(t === "حالة المحل"){ h.textContent = "أوقات العمل"; }
         if(t === "مواعيد العمل — لكل يوم"){ h.textContent = "جدول المواعيد"; }
-        if(t === "المناطق وسعر التوصيل"){ h.parentNode.insertBefore(el("p","fz-hint","سعر واحد لكل منطقة. بيظهر للعميل لما يختار منطقته."), h.nextSibling); }
+        if(t === "المناطق وسعر التوصيل"){ h.textContent = "التوصيل"; }
       });
 
       /* ١) اسم المحل: نص ثابت */
