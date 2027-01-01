@@ -541,8 +541,8 @@ html[data-kw-theme="dark"] #fzMenuCard{background:#1E1B17}
 <!-- ============ تسجيل دخول المحل ============ -->
 <div class="login" id="login">
   <div class="login-card">
-    <div class="login-logo" id="loginLogo"><img src="img/logo.jpg" alt="ركنة كافيه"></div>
-    <p class="fz-name">ركنة كافيه</p><p class="fz-tag">منطقة أكل</p>
+    <div class="login-logo" id="loginLogo"></div>
+    <p class="fz-name" id="fzLoginName">شاشة المحل</p><p class="fz-tag" id="fzLoginTag"></p>
     <h1>شاشة المحل</h1>
     <p class="login-sub">ادخل باسم المستخدم وكلمة السر</p>
 
@@ -3379,5 +3379,26 @@ document.addEventListener('click',function(e){
 
   window.FZERR = { msg: msg, say: say };
 })();
-</script><style id="kwtabsfit">@media (max-width:430px){#tabs{gap:4px;padding:8px 8px}#tabs>button{flex:1 1 auto;min-width:0;padding:0 8px;font-size:13px}}</style></body>
+</script><style id="kwtabsfit">@media (max-width:430px){#tabs{gap:4px;padding:8px 8px}#tabs>button{flex:1 1 auto;min-width:0;padding:0 8px;font-size:13px}}</style><script id="fzshopname">(function(){
+function esc(x){return String(x==null?"":x);}
+function fill(){
+  try{
+    var q=new URLSearchParams(location.search);
+    var s=(q.get("shop")||q.get("r")||"").toLowerCase().trim();
+    if(!s||!window.SB||!SB.cfg) return;
+    fetch(SB.cfg.url+"/rest/v1/restaurant_menus?restaurant_id=eq."+encodeURIComponent(s)+"&select=menu",{headers:{apikey:SB.cfg.anon,Authorization:"Bearer "+SB.cfg.anon}})
+      .then(function(r){return r.json();})
+      .then(function(rows){
+        var m=(rows&&rows[0]&&rows[0].menu)||{}; var sh=m.shop||{};
+        var n=document.getElementById("fzLoginName"); if(n&&sh.name) n.textContent=sh.name;
+        var g=document.getElementById("fzLoginTag"); if(g) g.textContent=sh.tagline||sh.area||"";
+        var lg=document.getElementById("loginLogo");
+        if(lg&&sh.logo){ lg.innerHTML=""; var im=document.createElement("img"); im.alt=sh.name||""; im.src=sh.logo; lg.appendChild(im); }
+        if(sh.name) document.title=sh.name+" — شاشة الطلبات";
+      }).catch(function(){});
+  }catch(e){}
+}
+[0,600,1500].forEach(function(t){setTimeout(fill,t);});
+})();</script>
+</body>
 </html>
