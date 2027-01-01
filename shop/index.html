@@ -3468,7 +3468,7 @@ function zonesFrom(menu){
   });
   Object.keys(idx).forEach(function(k){
     var z=idx[k], base=(menu.zones||[])[z.i]||{};
-    out.push({ id: base.id || ("z"+z.i), name:(z.name||"").trim(), fee: Math.max(0, +z.fee||0), minutes: Math.max(0, +z.minutes||0) });
+    out.push({ id: base.id || ("z"+z.i), name:(z.name||base.name||"").trim(), fee: (z.fee!==undefined? Math.max(0,+z.fee||0) : (+base.fee||0)), minutes: (z.minutes!==undefined? Math.max(0,+z.minutes||0) : (+base.minutes||0)) });
   });
   return out;
 }
